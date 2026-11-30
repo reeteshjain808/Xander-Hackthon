@@ -1,0 +1,68 @@
+Insight Reports - deploying to IIS
+==================================
+
+IIS PHYSICAL PATH
+  Point the IIS site (or application) at the  app  folder - the one that contains
+  web.config, ReportingDashboard.API.exe and the wwwroot folder. For example:
+
+      G:\Hackthon\Reetesh Jain\ReportingDashboard\build\app
+
+  Not the "build" folder and not "app\wwwroot".
+  Better: copy the app folder to a server folder such as C:\inetpub\InsightReports
+  and point IIS there, so a rebuild does not overwrite the running site.
+
+1. ONE-TIME SERVER SETUP
+   * Install the ASP.NET Core 9 Hosting Bundle (adds the "AspNetCoreModuleV2" IIS module),
+     then run  iisreset  in an administrator command prompt.
+
+2. APPLICATION POOL
+   * IIS Manager > Application Pools > Add: name "InsightReports",
+     .NET CLR version = "No Managed Code", pipeline = Integrated.
+   * Advanced Settings: Load User Profile = True.
+
+3. SITE
+   * Sites > Add Website (or right-click a site > Add Application):
+       Application pool : InsightReports
+       Physical path    : ...\app   (see above)
+       Binding          : https with a certificate (recommended) or http
+   * Folder permissions (folder Properties > Security):
+       IIS AppPool\InsightReports  -> Read & execute on the app folder
+       IIS AppPool\InsightReports  -> Modify on app\logs
+
+4. DATABASE  (the usual cause of "HTTP Error 500.30")
+   The package's app\appsettings.json already points to SQL Server 192.168.92.172 with a SQL
+   login, so no Windows login is needed for the app pool. The IIS server only has to reach
+   192.168.92.172 on port 1433 (check firewalls). Set Auth__DemoUserPassword in web.config if the
+   demo accounts should get a new password (otherwise the stored ones keep working).
+
+   To use a different server with Windows authentication instead:
+   * In SQL Server Management Studio: Security > Logins > New Login
+       Login name : IIS APPPOOL\InsightReports   (Windows authentication)
+       Server roles: dbcreator  (the app creates and updates its own database on first start;
+                     after that you can reduce it to db_owner on ReportingDashboard)
+   * In app\web.config, uncomment and set:
+       ConnectionStrings__ReportingDb = Server=.;Database=ReportingDashboard;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true
+         (Server=.\SQLEXPRESS for an Express instance, or a SQL login with User ID/Password)
+       Auth__DemoUserPassword = the password the demo accounts should use
+   Quick demo without SQL Server: set Database__Provider = InMemory instead
+   (data resets whenever the app pool recycles).
+
+5. HTTP ONLY?
+   The session cookie is HTTPS-only in Production. If the site has no https binding and is opened
+   by host name or IP, sign-in will not stick. Either add an https binding (recommended) or set
+   Auth__CookieSecurePolicy = SameAsRequest in web.config (intranet only - the session cookie then
+   travels unencrypted).
+
+SUB-PATH (IIS APPLICATION, e.g. https://host/Reportinsights)
+   Add it as an Application under an existing site (alias Reportinsights). The app detects the
+   path itself - no rebuild or setting needed. When updating, copy the new app folder over the old
+   one but keep your edited web.config (the build ships the template version).
+
+6. START AND CHECK
+   * Recycle the app pool, open the site: you should see the login page.
+   * Still HTTP 500.30?  Open app\logs\stdout_*.log - the first error line says what failed,
+     e.g. which database/server could not be opened and as which account.
+   * Health check: /api/health  ·  API documentation: /swagger
+   * When it works, set stdoutLogEnabled="false" in web.config.
+
+Sign in: demo.admin / demo.manager / demo.user (or their emails) with the password set in step 4.

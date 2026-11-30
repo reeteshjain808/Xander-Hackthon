@@ -1,0 +1,84 @@
+<div class="grid-wrap">
+  <div class="progress">@if (loading()) { <mat-progress-bar mode="indeterminate" /> }</div>
+  <div class="grid-scroll" [style.max-height]="maxHeight()" role="region" aria-label="Report results" tabindex="0">
+    <table class="data-table" [style.width.px]="tableWidth()" [attr.aria-rowcount]="total()">
+      <colgroup>
+        @for (c of gridColumns(); track c.def.key) { <col [style.width.px]="width(c)" /> }
+      </colgroup>
+      <thead>
+        <tr>
+          @for (c of gridColumns(); track c.def.key) {
+            <th
+              scope="col"
+              [style.width.px]="width(c)"
+              [style.min-width.px]="width(c)"
+              [style.max-width.px]="width(c)"
+              [attr.aria-sort]="ariaSort(c.def.key)"
+              [class.num]="isNumeric(c.def)"
+              [class.dragging]="dragKey() === c.def.key"
+              [class.drop-target]="dropKey() === c.def.key"
+              [attr.draggable]="resizingKey() ? 'false' : 'true'"
+              (dragstart)="onDragStart(c.def.key, $event)"
+              (dragover)="onDragOver(c.def.key, $event)"
+              (dragleave)="dropKey.set(null)"
+              (drop)="onDrop(c.def.key, $event)"
+              (dragend)="onDragEnd()"
+              [attr.data-col]="c.def.key">
+              <button type="button" class="th-btn" [class.sortable]="c.def.sortable" (click)="toggleSort(c.def, $event)" (keydown)="onHeaderKey(c.def, $event)"
+                [matTooltip]="(c.def.description ? c.def.description + ' · ' : '') + (c.def.sortable ? 'Click to sort (Shift+click for multi-sort). ' : '') + 'Drag to reorder (Alt+←/→).'" matTooltipShowDelay="700">
+                <mat-icon class="grip" aria-hidden="true">drag_indicator</mat-icon>
+                <span class="th-label">{{ c.def.header }}</span>
+                @if (sortDir(c.def.key); as dir) {
+                  <mat-icon class="sort-icon">{{ dir === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+                  @if (sort().length > 1) { <span class="sort-idx">{{ sortIndex(c.def.key) + 1 }}</span> }
+                } @else if (c.def.sortable) {
+                  <mat-icon class="sort-icon ghost">unfold_more</mat-icon>
+                }
+              </button>
+              <span class="resize-handle" role="separator" aria-orientation="vertical" tabindex="0" draggable="false"
+                (mousedown)="$event.preventDefault(); $event.stopPropagation()" (dragstart)="$event.preventDefault(); $event.stopPropagation()"
+                [attr.aria-label]="'Resize ' + c.def.header + ' column'" [attr.aria-valuenow]="width(c)"
+                title="Drag to resize · double-click to auto-fit"
+                (pointerdown)="startResize(c, $event)" (dblclick)="autoFit(c, $event)" (click)="$event.stopPropagation()"
+                (keydown)="onResizeKey(c, $event)"></span>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track trackRow($index, row)) {
+          <tr>
+            @for (c of gridColumns(); track c.def.key) {
+              <td [class.num]="isNumeric(c.def)">
+                @if (c.def.type === 'Enum' && row[c.def.key]) {
+                  <span class="chip" [class]="tone(row[c.def.key])">{{ row[c.def.key] }}</span>
+                } @else if (c.def.key === 'daysRemaining') {
+                  <span class="days" [class]="daysTone(row[c.def.key])">{{ display(c.def, row) }}</span>
+                } @else {
+                  <span class="cell" [title]="display(c.def, row)">{{ display(c.def, row) }}</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (!loading() && rows().length === 0) {
+      <div class="empty-state">
+        <mat-icon>search_off</mat-icon>
+        <h3>No matching records</h3>
+        <p>Try removing a filter or changing your search.</p>
+      </div>
+    }
+  </div>
+  @if (showPaginator()) {
+    <mat-paginator
+      [length]="total()"
+      [pageIndex]="page() - 1"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions()"
+      [showFirstLastButtons]="true"
+      (page)="onPage($event)"
+      aria-label="Select page" />
+  }
+</div>

@@ -1,0 +1,77 @@
+<mat-sidenav-container class="shell" [class.collapsed]="collapsed() && !isMobile()">
+  <mat-sidenav class="sidebar" [mode]="sideMode()" [opened]="sidenavOpen()" (closedStart)="closeMobile()" (transitionend)="syncContentMargin($event)" fixedInViewport="false">
+    <div class="brand">
+      <div class="logo"><mat-icon>insights</mat-icon></div>
+      <div class="brand-text">
+        <strong>Insight Reports</strong>
+        <span>AI Reporting Dashboard</span>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      @for (group of groups; track group.title) {
+        <div class="nav-group">
+          <div class="nav-title">{{ group.title }}</div>
+          @for (item of group.items; track item.link) {
+            <a class="nav-item" [routerLink]="item.link" routerLinkActive="active" [matTooltip]="collapsed() && !isMobile() ? item.label : ''" matTooltipPosition="right">
+              <mat-icon>{{ item.icon }}</mat-icon><span class="label">{{ item.label }}</span>
+            </a>
+          }
+          @if (group.title === 'Overview' && reports().length) {
+            <div class="sub-nav">
+              @for (r of reports(); track r.id) {
+                <a class="nav-item sub" [routerLink]="['/reports', r.id]" routerLinkActive="active" [matTooltip]="collapsed() && !isMobile() ? r.name : ''" matTooltipPosition="right">
+                  <mat-icon>{{ r.icon }}</mat-icon><span class="label">{{ r.name.replace(' Report', '') }}</span>
+                </a>
+              }
+            </div>
+          }
+        </div>
+      }
+    </nav>
+
+    <div class="sidebar-foot">
+      @if (ai.status(); as s) {
+        <div class="ai-pill" [class.live]="s.mode === 'live'" [matTooltip]="s.message">
+          <mat-icon>{{ s.mode === 'live' ? 'bolt' : 'science' }}</mat-icon>
+          <span class="label">{{ s.mode === 'live' ? 'Live AI · ' + (s.model ?? 'Claude') : 'AI demo mode' }}</span>
+        </div>
+      }
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <header class="topbar no-print">
+      <button mat-icon-button (click)="toggleNav()" aria-label="Toggle navigation"><mat-icon>menu</mat-icon></button>
+      <form class="ask" (ngSubmit)="ask()" role="search">
+        <mat-icon>auto_awesome</mat-icon>
+        <input name="ask" [(ngModel)]="askText" placeholder="Ask AI: “Find non-compliant vendors in Construction Services”" aria-label="Ask the AI assistant" autocomplete="off" />
+        <a mat-icon-button routerLink="/voice" matTooltip="Voice search" aria-label="Voice search"><mat-icon>mic</mat-icon></a>
+      </form>
+      <span class="spacer"></span>
+      @if (ai.status(); as s) {
+        <span class="mode-badge top" [class.live]="s.mode === 'live'" [class.demo]="s.mode === 'demo'" [matTooltip]="s.message">
+          <mat-icon>{{ s.mode === 'live' ? 'bolt' : 'science' }}</mat-icon>{{ s.mode === 'live' ? 'Live AI' : 'Demo AI' }}
+        </span>
+      }
+      <button mat-icon-button (click)="prefs.toggleTheme()" [matTooltip]="prefs.isDark() ? 'Switch to light theme' : 'Switch to dark theme'" aria-label="Toggle theme">
+        <mat-icon>{{ prefs.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+      <button mat-icon-button [matMenuTriggerFor]="userMenu" [attr.aria-label]="'Account menu for ' + (auth.user()?.displayName ?? '')" class="avatar-btn">
+        <span class="avatar">{{ initials() }}</span>
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        @if (auth.user(); as u) {
+          <div class="menu-user"><strong>{{ u.displayName }}</strong><span>{{ u.email }}</span><span class="role">{{ u.role }}</span></div>
+        }
+        <a mat-menu-item routerLink="/preferences"><mat-icon>tune</mat-icon>Preferences</a>
+        <a mat-menu-item routerLink="/saved"><mat-icon>bookmarks</mat-icon>Saved reports</a>
+        <a mat-menu-item routerLink="/settings"><mat-icon>settings</mat-icon>Settings</a>
+        <button mat-menu-item (click)="signOut()" class="signout"><mat-icon>logout</mat-icon>Sign out</button>
+      </mat-menu>
+    </header>
+    <main class="main">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

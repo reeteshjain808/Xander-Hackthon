@@ -1,0 +1,118 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>{{ greeting() }}{{ auth.user() ? ", " + auth.user()!.displayName : "" }}</h1>
+      <p>Insurance compliance overview — defaults, active accounts, vendor compliance and waivers.
+        <span class="chip warn demo" matTooltip="Deterministic sample records shaped like the ODS Pro tables — not a production database"><mat-icon>science</mat-icon>Demo data</span></p>
+    </div>
+    <div class="actions">
+      <a mat-stroked-button routerLink="/assistant"><mat-icon>auto_awesome</mat-icon>Ask AI</a>
+      <a mat-flat-button routerLink="/reports"><mat-icon>table_chart</mat-icon>All reports</a>
+      <button mat-icon-button (click)="load()" matTooltip="Refresh" aria-label="Refresh dashboard"><mat-icon>refresh</mat-icon></button>
+    </div>
+  </div>
+
+  @if (loading() && !data()) { <mat-progress-bar mode="indeterminate" /> }
+  @if (error()) {
+    <div class="card empty-state">
+      <mat-icon>cloud_off</mat-icon><h3>Dashboard unavailable</h3><p>{{ error() }}</p>
+      <button mat-stroked-button (click)="load()">Try again</button>
+    </div>
+  }
+
+  @if (data(); as d) {
+    @let c = charts();
+    <div class="cards">
+      @for (card of d.cards; track card.key) {
+        <button class="kcard card" [class]="card.tone" (click)="openCard(card)" [attr.aria-label]="card.label + ': ' + card.display + '. Open report.'">
+          <span class="ic"><mat-icon>{{ card.icon }}</mat-icon></span>
+          <span class="txt">
+            <span class="label">{{ card.label }}</span>
+            <span class="value">{{ card.display }}</span>
+            @if (card.hint) { <span class="hint">{{ card.hint }}</span> }
+          </span>
+          <mat-icon class="go">arrow_forward</mat-icon>
+        </button>
+      }
+    </div>
+
+    <div class="row-a">
+      <section class="card card-pad">
+        <div class="card-title">Monthly report trends <span class="sub">Last 12 months · click a point to open those records</span></div>
+        <app-chart type="line" [labels]="c.trendLabels" [series]="c.trendSeries" [height]="280" [clickable]="true" (pointClick)="onTrendClick($event)" ariaLabel="Monthly trends" />
+      </section>
+      <section class="card card-pad">
+        <div class="card-title">Compliance rate trend <span class="sub">Monthly snapshots</span></div>
+        <app-chart type="line" [labels]="c.trendLabels" [series]="c.rateSeries" [percent]="true" [legend]="false" [height]="280" ariaLabel="Compliance rate trend" />
+      </section>
+    </div>
+
+    <section class="card card-pad bu">
+      <div class="card-title">Business unit statistics <span class="sub">Click a bar or a number to open the matching records</span></div>
+      <app-chart type="bar" [labels]="c.buLabels" [series]="c.buSeries" [height]="300" [clickable]="true" (pointClick)="onBuClick($event)" ariaLabel="Business unit statistics" />
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Business unit</th><th>Region</th><th class="num">Defaults</th><th class="num">Active accounts</th><th class="num">Compliant</th><th class="num">Non-compliant</th><th class="num">Compliance %</th><th class="num">Waivers</th></tr></thead>
+          <tbody>
+            @for (b of d.businessUnits; track b.businessUnit) {
+              <tr>
+                <td><strong>{{ b.businessUnit }}</strong></td>
+                <td class="muted">{{ b.masterBusinessUnit }}</td>
+                <td class="num"><button class="lnk" (click)="openBu(b.businessUnit, 'insurance-default')">{{ b.defaults }}</button></td>
+                <td class="num"><button class="lnk" (click)="openBu(b.businessUnit, 'active-accounts')">{{ b.activeAccounts }}</button></td>
+                <td class="num"><button class="lnk" (click)="openBu(b.businessUnit, 'compliance')">{{ b.compliantVendors }}</button></td>
+                <td class="num"><button class="lnk" (click)="openBu(b.businessUnit, 'compliance', nonCompliantFilter)">{{ b.nonCompliantVendors }}</button></td>
+                <td class="num"><span class="chip" [class.good]="b.complianceRate >= 85" [class.warn]="b.complianceRate < 85 && b.complianceRate >= 70" [class.bad]="b.complianceRate < 70">{{ b.complianceRate }}%</span></td>
+                <td class="num"><button class="lnk" (click)="openBu(b.businessUnit, 'waived-deficiencies')">{{ b.waivedDeficiencies }}</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="row-c">
+      <section class="card card-pad">
+        <div class="card-title">Recently accessed reports <a routerLink="/history" class="link">History</a></div>
+        <div class="list">
+          @for (r of d.recentlyAccessed; track r.id) {
+            <button class="li" (click)="open(r.reportId, [], 'data', r.query)">
+              <span class="chip" [class.primary]="r.source === 'ai' || r.source === 'voice'">{{ sourceLabel(r.source) }}</span>
+              <div class="li-main"><strong>{{ r.reportName }}</strong>
+                <span class="muted">{{ r.naturalLanguageQuery ? '“' + r.naturalLanguageQuery + '”' : r.recordCount.toLocaleString() + ' records' }}</span></div>
+              <span class="muted when">{{ ago(r.runAt) }}</span>
+            </button>
+          } @empty { <div class="muted">No reports opened yet.</div> }
+        </div>
+      </section>
+      <section class="card card-pad">
+        <div class="card-title">Recently generated reports <span class="sub">Downloads</span></div>
+        <div class="list">
+          @for (r of d.recentlyGenerated; track r.id) {
+            <button class="li" (click)="open(r.reportId, [], 'data', r.query)">
+              <span class="chip info"><mat-icon>download</mat-icon>{{ r.exportFormat?.toUpperCase() }}</span>
+              <div class="li-main"><strong>{{ r.reportName }}</strong><span class="muted">{{ r.naturalLanguageQuery || 'Report data' }} · {{ r.recordCount.toLocaleString() }} rows</span></div>
+              <span class="muted when">{{ ago(r.runAt) }}</span>
+            </button>
+          } @empty { <div class="muted">No exports yet.</div> }
+        </div>
+      </section>
+      <section class="card card-pad recs">
+        <div class="card-title"><span class="row"><mat-icon class="spark">auto_awesome</mat-icon>Needs attention</span><app-mode-badge mode="demo" label="Rule-based" /></div>
+        @if (prefs.prefs().showRecommendations) {
+          @for (r of d.recommendations; track r.title) {
+            <button class="rec" [class]="r.severity" (click)="open(r.reportId, [], 'data', r.query)">
+              <div class="ic"><mat-icon>{{ r.icon }}</mat-icon></div>
+              <div class="txt"><strong>{{ r.title }}</strong><span>{{ r.detail }}</span></div>
+              <span class="count">{{ r.count }}</span>
+            </button>
+          } @empty { <div class="muted">Nothing needs attention right now.</div> }
+        } @else {
+          <div class="muted">Recommendations are turned off in <a routerLink="/preferences">Preferences</a>.</div>
+        }
+        <div class="card-title mt">Report usage <span class="sub">30 days</span></div>
+        <app-chart type="bar" [horizontal]="true" [labels]="c.usageLabels" [series]="c.usageSeries" [legend]="false" [height]="150" ariaLabel="Report usage" />
+      </section>
+    </div>
+  }
+</div>

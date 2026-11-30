@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+# Playwright
+test-results/
+e2e-report/
+e2e-screenshots/
+e2e/.auth/
+# Packaged build output
+/build/
+
+# Logs & local secrets
+*.log
+appsettings.*.local.json
+.env
+*.zip*.zip
+/build/

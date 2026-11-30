@@ -1,0 +1,172 @@
+<mat-drawer-container class="drawer-container" [hasBackdrop]="true">
+  <mat-drawer position="end" mode="over" [opened]="columnsOpen()" (closedStart)="columnsOpen.set(false)" class="col-drawer">
+    @if (meta()) {
+      <div class="drawer-inner">
+        <div class="drawer-head">
+          <span>Customize columns</span>
+          <button mat-icon-button (click)="columnsOpen.set(false)" aria-label="Close column settings"><mat-icon>close</mat-icon></button>
+        </div>
+        <app-column-manager [columns]="columns()" [layout]="layout()" [saveState]="saveState()"
+          (layoutChange)="onLayout($event)" (reset)="resetLayout()" (autoFit)="autoFit()" />
+      </div>
+    }
+  </mat-drawer>
+
+  <mat-drawer-content class="drawer-content">
+    <div class="page">
+      @if (meta(); as m) {
+        <div class="page-header">
+          <div class="title-block">
+            <a routerLink="/reports" class="crumb"><mat-icon>arrow_back</mat-icon>All reports</a>
+            <div class="title-row">
+              <div class="ricon"><mat-icon>{{ m.icon }}</mat-icon></div>
+              <div>
+                <h1>{{ m.name }}</h1>
+                <p>{{ m.description }}</p>
+              </div>
+            </div>
+            <div class="row wrap">
+              <span class="chip warn" matTooltip="Deterministic sample records — not a production database"><mat-icon>science</mat-icon>Demo data</span>
+              @if (savedReportName()) { <span class="chip primary saved-chip"><mat-icon>bookmark</mat-icon>{{ savedReportName() }}</span> }
+            </div>
+          </div>
+          <div class="actions">
+            <button mat-stroked-button (click)="askAssistant()" matTooltip="Open the AI assistant with this report as context"><mat-icon>auto_awesome</mat-icon>Ask AI</button>
+            <button mat-stroked-button (click)="columnsOpen.set(true)"><mat-icon>view_column</mat-icon>Columns <span class="pill">{{ visibleCount() }}/{{ m.columns.length }}</span></button>
+            <button mat-stroked-button (click)="saveReport()"><mat-icon>bookmark_add</mat-icon>Save</button>
+            <app-export-menu [disabled]="!result()" (pick)="export($event)" />
+          </div>
+        </div>
+
+        <!-- Shared filter state: applies to Overview, Report Data and AI Analysis -->
+        <div class="card card-pad filters">
+          <div class="quick">
+            @if (buColumn(); as bu) {
+              <mat-form-field appearance="outline" class="dense q-bu">
+                <mat-label>Business unit</mat-label>
+                <mat-select [value]="buValue()" (selectionChange)="setQuick(bu, $event.value)">
+                  <mat-option value="">All business units</mat-option>
+                  @for (o of lookupOptions(bu); track o) { <mat-option [value]="o">{{ o }}</mat-option> }
+                  @if (buValue() === '__other') { <mat-option value="__other" disabled>Custom filter</mat-option> }
+                </mat-select>
+              </mat-form-field>
+            }
+            @if (dateColumn(); as d) {
+              <mat-form-field appearance="outline" class="dense q-date">
+                <mat-label>{{ d.header }}</mat-label>
+                <mat-select [value]="periodValue()" (selectionChange)="setQuick(d.key, $event.value, 'period')">
+                  <mat-option value="">Any time</mat-option>
+                  @for (p of periods; track p.label) { <mat-option [value]="p.label">{{ p.label }}</mat-option> }
+                  @if (periodValue() === 'custom') { <mat-option value="custom" disabled>Custom range</mat-option> }
+                </mat-select>
+              </mat-form-field>
+            }
+            @if (statusColumn(); as s) {
+              <mat-form-field appearance="outline" class="dense q-status">
+                <mat-label>{{ s.header }}</mat-label>
+                <mat-select [value]="statusValue()" (selectionChange)="setQuick(s.key, $event.value)">
+                  <mat-option value="">All</mat-option>
+                  @for (o of s.options ?? []; track o) { <mat-option [value]="o">{{ o }}</mat-option> }
+                  @if (statusValue() === '__other') { <mat-option value="__other" disabled>Custom filter</mat-option> }
+                </mat-select>
+              </mat-form-field>
+            }
+          </div>
+          <app-filter-bar [columns]="m.columns" [filters]="query().filters" [search]="query().search" [lookups]="lookups()"
+            [dateFormat]="prefs.prefs().dateFormat" (filtersChange)="onFilters($event)" (searchChange)="onSearch($event)" />
+        </div>
+
+        <mat-tab-group class="tabs" [selectedIndex]="tab()" (selectedIndexChange)="onTab($event)" animationDuration="150ms" mat-stretch-tabs="false">
+          <!-- ===================== OVERVIEW ===================== -->
+          <mat-tab>
+            <ng-template mat-tab-label><mat-icon>dashboard</mat-icon>&nbsp;Overview</ng-template>
+            <div class="tab-body">
+              @if (analytics(); as a) {
+                <div class="summary-line card card-pad" [class.dim]="analyticsLoading()">
+                  <mat-icon>info</mat-icon>
+                  <div>
+                    <strong>{{ a.totalRecords.toLocaleString() }}</strong> records · {{ a.filterSummary }}
+                    @if (a.sourceRule) { <div class="muted rule">Report rule: {{ a.sourceRule }}</div> }
+                  </div>
+                </div>
+                <div class="kpis" [class.dim]="analyticsLoading()">
+                  @for (k of a.kpis; track k.key) { <app-report-kpi [kpi]="k" (drill)="drill($event)" /> }
+                </div>
+                <div class="charts" [class.dim]="analyticsLoading()">
+                  @for (c of a.charts; track c.key) {
+                    <app-analytics-chart [chart]="c" [class.wide]="c.type === 'line'" (drill)="drill($event)" />
+                  }
+                </div>
+              } @else {
+                <div class="skeleton card"></div>
+              }
+            </div>
+          </mat-tab>
+
+          <!-- ===================== REPORT DATA ===================== -->
+          <mat-tab>
+            <ng-template mat-tab-label><mat-icon>table_view</mat-icon>&nbsp;Report Data @if (result()) { <span class="tab-count">{{ result()!.total.toLocaleString() }}</span> }</ng-template>
+            <div class="tab-body">
+              <section class="card grid-card">
+                <div class="grid-toolbar">
+                  <div class="count">
+                    @if (result(); as r) {
+                      <strong>{{ r.total.toLocaleString() }}</strong> records
+                      <span class="muted">· page {{ r.page }} of {{ r.totalPages || 1 }} · {{ r.durationMs }} ms</span>
+                    } @else { <span class="muted">Loading…</span> }
+                  </div>
+                  <span class="spacer"></span>
+                  <span class="muted hint-text">Drag headers to reorder · drag edges to resize · double-click an edge to auto-fit</span>
+                  <button mat-icon-button (click)="autoFit()" matTooltip="Auto-fit all columns" aria-label="Auto-fit all columns"><mat-icon>fit_width</mat-icon></button>
+                  <button mat-icon-button (click)="refreshAll(false)" matTooltip="Refresh" aria-label="Refresh"><mat-icon>refresh</mat-icon></button>
+                </div>
+                @if (error()) {
+                  <div class="error-box"><mat-icon>error</mat-icon><span>{{ error() }}</span><button mat-button (click)="refreshAll(false)">Retry</button></div>
+                }
+                <app-report-grid
+                  [columns]="m.columns" [layout]="layout()" [rows]="result()?.rows ?? []" [total]="result()?.total ?? 0"
+                  [page]="query().page" [pageSize]="query().pageSize" [sort]="query().sort" [loading]="loading()"
+                  (layoutChange)="onLayout($event)" (sortChange)="onSort($event)" (pageChange)="onPage($event)" />
+              </section>
+            </div>
+          </mat-tab>
+
+          <!-- ===================== AI ANALYSIS ===================== -->
+          <mat-tab>
+            <ng-template mat-tab-label><mat-icon>auto_awesome</mat-icon>&nbsp;AI Analysis</ng-template>
+            <div class="tab-body">
+              <form class="followup card" (ngSubmit)="askFollowUp()">
+                <mat-icon>forum</mat-icon>
+                <input name="fu" [ngModel]="followUp()" (ngModelChange)="followUp.set($event)" placeholder="Ask about this report, e.g. “only major deficiencies” or “compare business units”" aria-label="Ask a follow-up question about this report" maxlength="500" />
+                <button mat-button type="button" (click)="askFollowUp('Summarize the currently opened report')" [disabled]="followUpBusy()">Summarize</button>
+                <button mat-flat-button type="submit" [disabled]="!followUp().trim() || followUpBusy()"><mat-icon>send</mat-icon>Ask</button>
+              </form>
+              @if (followUpAnswer(); as r) {
+                <div class="card card-pad answer">
+                  <div class="row wrap"><span class="chip primary"><mat-icon>auto_awesome</mat-icon>{{ r.intent === 'analysis' ? 'Analysis' : r.intent === 'followUp' ? 'Follow-up' : 'Answer' }}</span>
+                    <span class="mode-badge" [class.live]="r.mode === 'live'" [class.demo]="r.mode !== 'live'">{{ r.mode === 'live' ? 'Live AI' : 'Demo AI' }}</span></div>
+                  <p>{{ r.interpretation }} @if (r.result) { <strong>{{ r.result.total.toLocaleString() }} matching records.</strong> }</p>
+                  @if (r.analytics) { <app-analytics-view [analytics]="r.analytics" /> }
+                  @for (w of r.warnings; track w) { <div class="muted small">{{ w }}</div> }
+                  @if (r.intent !== 'analysis' && r.query) {
+                    <button mat-stroked-button (click)="applyAnswer(r)"><mat-icon>filter_alt</mat-icon>{{ r.reportId === m.id ? 'Apply to this report' : 'Open ' + r.reportName }}</button>
+                  }
+                </div>
+              }
+              <app-ai-analysis [analysis]="analysis()" [loading]="analysisLoading()" (refresh)="refreshAnalysis()" (drill)="drill($event)" />
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+      } @else if (error()) {
+        <div class="card empty-state">
+          <mat-icon>error</mat-icon>
+          <h3>Could not load this report</h3>
+          <p>{{ error() }}</p>
+          <a mat-stroked-button routerLink="/reports">Back to reports</a>
+        </div>
+      } @else {
+        <div class="skeleton card"></div>
+      }
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

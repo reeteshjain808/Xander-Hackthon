@@ -1,0 +1,54 @@
+.demo { margin-left: 8px; vertical-align: middle; }
+.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.kcard {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+  background: var(--rd-surface); border: 1px solid var(--rd-border); border-radius: var(--rd-radius); box-shadow: var(--rd-shadow);
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+  &:hover, &:focus-visible { transform: translateY(-2px); border-color: var(--rd-primary); box-shadow: var(--rd-shadow-lg); }
+  .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--rd-surface-2); color: var(--rd-muted); }
+  &.good .ic { background: var(--rd-good-bg); color: var(--rd-good); } &.bad .ic { background: var(--rd-bad-bg); color: var(--rd-bad); }
+  &.warn .ic { background: var(--rd-warn-bg); color: var(--rd-warn); } &.info .ic { background: var(--rd-info-bg); color: var(--rd-info); }
+  .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .label { font-size: 12.5px; color: var(--rd-muted); font-weight: 500; }
+  .value { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+  .hint { font-size: 11.5px; color: var(--rd-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .go { color: var(--rd-muted); opacity: 0; transition: opacity .15s; }
+  &:hover .go { opacity: 1; }
+}
+.row-a { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+.bu { margin-bottom: 16px; }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px;
+  th { text-align: left; font-size: 12px; color: var(--rd-muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--rd-border); }
+  td { padding: 6px 10px; border-bottom: 1px solid var(--rd-border); }
+  .num { text-align: right; }
+  tr:hover td { background: var(--rd-surface-2); } }
+.lnk { all: unset; cursor: pointer; color: var(--rd-primary); font-weight: 600; padding: 2px 6px; border-radius: 6px; font-variant-numeric: tabular-nums;
+  &:hover, &:focus-visible { background: var(--rd-primary-soft); } }
+.row-c { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.spark { color: var(--rd-primary); }
+.link { font-size: 12.5px; font-weight: 500; text-decoration: none; }
+.list { display: flex; flex-direction: column; }
+.li {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-bottom: 1px solid var(--rd-border); border-radius: 6px;
+  &:hover, &:focus-visible { background: var(--rd-surface-2); }
+  &:last-child { border-bottom: 0; }
+}
+.li-main { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 13px; span { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+.when { font-size: 11.5px; white-space: nowrap; }
+.recs { display: flex; flex-direction: column; gap: 8px; }
+.rec {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+  border-radius: 12px; border: 1px solid var(--rd-border); background: var(--rd-surface-2);
+  &:hover, &:focus-visible { border-color: var(--rd-primary); background: var(--rd-primary-soft); }
+  .ic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--rd-info-bg); color: var(--rd-info); flex: none; }
+  &.warning .ic { background: var(--rd-warn-bg); color: var(--rd-warn); } &.critical .ic { background: var(--rd-bad-bg); color: var(--rd-bad); }
+  .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 13px; span { color: var(--rd-muted); font-size: 12px; } }
+  .count { font-weight: 700; font-size: 16px; }
+}
+.mt { margin-top: 10px; }
+
+@media (max-width: 1400px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .row-a, .row-c { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 440px) { .cards { grid-template-columns: 1fr; } }

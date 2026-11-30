@@ -1,0 +1,179 @@
+<div class="login" [class.reduced]="reducedMotion">
+  <!-- ======================= Showcase panel ======================= -->
+  <section class="showcase" aria-label="About Insight Reports">
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+    <svg class="network" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="lk" x1="0" x2="1"><stop offset="0" stop-color="#8b7bff" stop-opacity=".0" /><stop offset=".5" stop-color="#8b7bff" stop-opacity=".55" /><stop offset="1" stop-color="#22d3ee" stop-opacity=".0" /></linearGradient>
+      </defs>
+      <g class="links">
+        <path d="M60 140 L230 210 L410 120 L620 230 L760 160" />
+        <path d="M30 420 L190 360 L360 470 L560 380 L780 470" />
+        <path d="M90 760 L260 640 L470 720 L650 610 L790 700" />
+        <path d="M230 210 L190 360 L260 640" />
+        <path d="M410 120 L360 470 L470 720" />
+        <path d="M620 230 L560 380 L650 610" />
+      </g>
+      <g class="flows">
+        <path class="flow f1" d="M60 140 L230 210 L410 120 L620 230 L760 160" />
+        <path class="flow f2" d="M30 420 L190 360 L360 470 L560 380 L780 470" />
+        <path class="flow f3" d="M90 760 L260 640 L470 720 L650 610 L790 700" />
+      </g>
+      <g class="nodes">
+        @for (n of [[60,140],[230,210],[410,120],[620,230],[760,160],[30,420],[190,360],[360,470],[560,380],[780,470],[90,760],[260,640],[470,720],[650,610],[790,700]]; track $index) {
+          <circle [attr.cx]="n[0]" [attr.cy]="n[1]" r="3.2" [style.animation-delay.s]="$index * 0.37" />
+        }
+      </g>
+    </svg>
+
+    <div class="showcase-inner">
+      <header class="brand">
+        <div class="logo"><mat-icon>insights</mat-icon></div>
+        <div class="brand-text"><strong>Insight Reports</strong><span>AI Insurance Intelligence</span></div>
+        <span class="ai-live" role="status"><span class="dot"></span>AI Intelligence Active</span>
+      </header>
+
+      <div class="pitch">
+        <h1>Smarter Insurance Intelligence.<br /><span class="grad">Powered by AI.</span></h1>
+        <p>Turn insurance defaults, account activity, vendor compliance and waived deficiencies into clear, actionable insight — with natural-language questions, interactive analytics and one-click reporting.</p>
+      </div>
+
+      <!-- Product preview: illustrative sample figures, clearly labelled -->
+      <figure class="preview" aria-label="Illustrative dashboard preview with sample figures">
+        <div class="pv-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="pv-title">Insight Reports · Overview</span>
+          <span class="pv-tag">Sample preview</span>
+        </div>
+        <div class="pv-kpis">
+          <div class="pv-kpi"><span class="k-label"><mat-icon>report</mat-icon>Insurance Defaults</span><strong>141</strong><span class="k-trend down">−8% vs last month</span></div>
+          <div class="pv-kpi"><span class="k-label"><mat-icon>how_to_reg</mat-icon>Active Accounts</span><strong>368</strong><span class="k-trend up">+28 this month</span></div>
+          <div class="pv-kpi"><span class="k-label"><mat-icon>verified</mat-icon>Compliance Rate</span><strong>79.6%</strong><span class="k-trend up">+3.4 pts</span></div>
+          <div class="pv-kpi"><span class="k-label"><mat-icon>verified_user</mat-icon>Waived Deficiencies</span><strong>89</strong><span class="k-trend">61 active</span></div>
+        </div>
+        <div class="pv-charts">
+          <div class="pv-chart line-card">
+            <span class="c-title">Compliance trend</span>
+            <svg viewBox="0 0 220 80" aria-hidden="true">
+              <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".45" /><stop offset="1" stop-color="#7c5cff" stop-opacity="0" /></linearGradient></defs>
+              <path class="grid" d="M0 20 H220 M0 40 H220 M0 60 H220" />
+              <path class="area" d="M0 62 C20 58 30 50 45 52 S70 40 85 44 S110 30 125 34 S150 22 165 26 S195 12 220 10 V80 H0 Z" fill="url(#area)" />
+              <path class="line" d="M0 62 C20 58 30 50 45 52 S70 40 85 44 S110 30 125 34 S150 22 165 26 S195 12 220 10" />
+              <circle class="pt" cx="220" cy="10" r="3.5" />
+            </svg>
+          </div>
+          <div class="pv-chart donut-card">
+            <span class="c-title">Vendor compliance</span>
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="28" class="track" />
+              <circle cx="40" cy="40" r="28" class="arc ok" pathLength="100" stroke-dasharray="79.6 100" />
+              <circle cx="40" cy="40" r="28" class="arc bad" pathLength="100" stroke-dasharray="20.4 100" stroke-dashoffset="-79.6" />
+              <text x="40" y="44" text-anchor="middle">80%</text>
+            </svg>
+          </div>
+          <div class="pv-chart bar-card">
+            <span class="c-title">Defaults by unit</span>
+            <div class="bars" aria-hidden="true">
+              @for (h of [62, 88, 46, 74, 38, 56]; track $index) { <i [style.height.%]="h" [style.animation-delay.s]="0.1 * $index"></i> }
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <div class="insight" aria-live="polite">
+        <div class="ai-avatar"><mat-icon>auto_awesome</mat-icon></div>
+        <div class="insight-body">
+          <span class="insight-label">AI insight</span>
+          @let i = insight();
+          <p class="insight-text" [attr.data-key]="insightIndex()"><mat-icon>{{ i.icon }}</mat-icon>{{ i.text }}</p>
+        </div>
+      </div>
+
+      <ul class="trust" aria-label="Platform safeguards">
+        <li><mat-icon>lock</mat-icon>Encrypted sessions</li>
+        <li><mat-icon>admin_panel_settings</mat-icon>Role-based access</li>
+        <li><mat-icon>history</mat-icon>Audit history</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= Sign-in panel ======================= -->
+  <main class="panel">
+    <div class="mobile-brand">
+      <div class="logo"><mat-icon>insights</mat-icon></div>
+      <div class="brand-text"><strong>Insight Reports</strong><span>AI Insurance Intelligence</span></div>
+    </div>
+
+    <div class="card">
+      @if (view() === 'signin') {
+        <div class="card-head">
+          <span class="ai-chip"><span class="dot"></span>AI Intelligence Active</span>
+          <h2>Welcome Back</h2>
+          <p>Sign in to access your AI-powered insurance intelligence platform.</p>
+        </div>
+
+        @if (notice()) { <div class="banner info" role="status"><mat-icon>info</mat-icon><span>{{ notice() }}</span></div> }
+        @if (error()) { <div class="banner error" role="alert"><mat-icon>error</mat-icon><span>{{ error() }}</span></div> }
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <mat-form-field appearance="outline" class="field">
+            <mat-label>Email or user name</mat-label>
+            <mat-icon matPrefix>person</mat-icon>
+            <input matInput formControlName="userNameOrEmail" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+            @if (fieldError('userNameOrEmail'); as e) { <mat-error>{{ e }}</mat-error> }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="field">
+            <mat-label>Password</mat-label>
+            <mat-icon matPrefix>lock</mat-icon>
+            <input matInput [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" required
+              (keyup)="onPasswordKey($event)" (keydown)="onPasswordKey($event)" />
+            <button mat-icon-button matSuffix type="button" (click)="showPassword.set(!showPassword())"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'" [attr.aria-pressed]="showPassword()" [matTooltip]="showPassword() ? 'Hide password' : 'Show password'">
+              <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            @if (fieldError('password'); as e) { <mat-error>{{ e }}</mat-error> }
+            @else if (capsLock()) { <mat-hint class="caps"><mat-icon>keyboard_capslock</mat-icon>Caps Lock is on</mat-hint> }
+          </mat-form-field>
+
+          <div class="row-between">
+            <mat-checkbox formControlName="rememberMe" [matTooltip]="'Keep me signed in on this device for ' + (config()?.rememberMeDays ?? 14) + ' days'">Remember me</mat-checkbox>
+            <button type="button" class="link" (click)="view.set('forgot')">Forgot password?</button>
+          </div>
+
+          <button mat-flat-button class="submit" type="submit" [disabled]="submitting()">
+            <span class="btn-content">@if (submitting()) { <mat-spinner diameter="18" class="spin" />Signing in… } @else { Sign in<mat-icon class="arrow">arrow_forward</mat-icon> }</span>
+          </button>
+        </form>
+
+        <div class="secure"><mat-icon>verified_user</mat-icon>
+          <span>Secure, encrypted session · accounts lock after {{ config()?.maxFailedAttempts ?? 5 }} failed attempts</span>
+        </div>
+        <p class="help">Can’t access your account?
+          @if (adminMailto('Insight Reports access request'); as href) { <a [href]="href">Contact your administrator</a> }
+          @else { Contact your administrator. }
+        </p>
+      } @else {
+        <div class="card-head">
+          <div class="reset-icon"><mat-icon>key</mat-icon></div>
+          <h2>Reset your password</h2>
+          <p>For security, passwords are reset by your administrator. Send a request and you will receive a temporary password once your identity is confirmed.</p>
+        </div>
+        <ol class="steps">
+          <li>Email your administrator from your work address.</li>
+          <li>Include your user name or email.</li>
+          <li>Sign in with the temporary password and choose a new one.</li>
+        </ol>
+        @if (adminMailto('Insight Reports password reset request'); as href) {
+          <a mat-flat-button class="submit" [href]="href"><mat-icon>mail</mat-icon> Email {{ adminEmail() }}</a>
+        } @else {
+          <div class="banner info"><mat-icon>info</mat-icon><span>Contact your administrator to reset your password.</span></div>
+        }
+        <button type="button" class="link back" (click)="view.set('signin')"><mat-icon>arrow_back</mat-icon>Back to sign in</button>
+      }
+    </div>
+
+    <footer class="foot">© {{ year }} Insight Reports · Demo environment with sample insurance data</footer>
+  </main>
+</div>

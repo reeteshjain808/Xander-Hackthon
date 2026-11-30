@@ -1,0 +1,3741 @@
+{
+  "capturedAt": "2026-11-30T12:29:06.967Z",
+  "reports": [
+    {
+      "id": "insurance-default",
+      "name": "Insurance Default Report",
+      "category": "Insurance Compliance",
+      "description": "Insureds in default (status ACC) past their notice period, with each outstanding insurance deficiency, producer and waiver status.",
+      "icon": "report",
+      "columnCount": 25,
+      "defaultVisibleColumns": 9,
+      "totalRecords": 141,
+      "lastRunAt": "2026-11-30T12:28:34.6219471",
+      "runCount": 33
+    },
+    {
+      "id": "active-accounts",
+      "name": "Active Account Report",
+      "category": "Accounts",
+      "description": "Insured vendor accounts with their account status, customer, business unit, producer and compliance.",
+      "icon": "account_balance",
+      "columnCount": 18,
+      "defaultVisibleColumns": 8,
+      "totalRecords": 432,
+      "lastRunAt": "2026-11-30T12:28:37.9203152",
+      "runCount": 32
+    },
+    {
+      "id": "compliance",
+      "name": "Compliance Report",
+      "category": "Insurance Compliance",
+      "description": "Vendor insurance compliance for active accounts: outstanding and waived deficiencies, certificate expirations and risk.",
+      "icon": "gpp_maybe",
+      "columnCount": 17,
+      "defaultVisibleColumns": 8,
+      "totalRecords": 368,
+      "lastRunAt": "2026-11-30T12:29:01.7278436",
+      "runCount": 54
+    },
+    {
+      "id": "waived-deficiencies",
+      "name": "Waived Deficiency Report",
+      "category": "Insurance Compliance",
+      "description": "Deficiency waivers: vendor, deficiency, waiver period, reason code, authoriser and remarks.",
+      "icon": "verified_user",
+      "columnCount": 20,
+      "defaultVisibleColumns": 9,
+      "totalRecords": 89,
+      "lastRunAt": "2026-11-30T12:28:53.9185883",
+      "runCount": 40
+    }
+  ],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "defaults",
+        "label": "Insurance default records",
+        "value": 141,
+        "display": "141",
+        "icon": "report",
+        "tone": "bad",
+        "reportId": "insurance-default",
+        "filters": [],
+        "hint": "49 insureds in default"
+      },
+      {
+        "key": "active",
+        "label": "Active accounts",
+        "value": 368,
+        "display": "368",
+        "icon": "how_to_reg",
+        "tone": "good",
+        "reportId": "active-accounts",
+        "filters": [
+          {
+            "field": "accountStatus",
+            "operator": "in",
+            "values": [
+              "Active",
+              "Default",
+              "Referral",
+              "Pending"
+            ]
+          }
+        ],
+        "hint": "of 432 accounts (excludes ARC/CRP)"
+      },
+      {
+        "key": "compliant",
+        "label": "Compliant vendors",
+        "value": 293,
+        "display": "293",
+        "icon": "verified",
+        "tone": "good",
+        "reportId": "compliance",
+        "filters": [
+          {
+            "field": "complianceStatus",
+            "operator": "eq",
+            "value": "Compliant"
+          }
+        ],
+        "hint": "79.6% compliance rate"
+      },
+      {
+        "key": "nonCompliant",
+        "label": "Non-compliant vendors",
+        "value": 75,
+        "display": "75",
+        "icon": "gpp_bad",
+        "tone": "warn",
+        "reportId": "compliance",
+        "filters": [
+          {
+            "field": "complianceStatus",
+            "operator": "eq",
+            "value": "Non-Compliant"
+          }
+        ],
+        "hint": "major deficiency not waived"
+      },
+      {
+        "key": "waived",
+        "label": "Waived deficiencies",
+        "value": 89,
+        "display": "89",
+        "icon": "verified_user",
+        "tone": "info",
+        "reportId": "waived-deficiencies",
+        "filters": [],
+        "hint": "61 currently active"
+      }
+    ],
+    "trendLabels": [
+      "Dec 25",
+      "Jan 26",
+      "Feb 26",
+      "Mar 26",
+      "Apr 26",
+      "May 26",
+      "Jun 26",
+      "Jul 26",
+      "Aug 26",
+      "Sep 26",
+      "Oct 26",
+      "Nov 26"
+    ],
+    "trendMonths": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "monthlyTrends": [
+      {
+        "name": "Default records",
+        "reportId": "insurance-default",
+        "values": [
+          0,
+          5,
+          8,
+          4,
+          13,
+          17,
+          14,
+          13,
+          1,
+          22,
+          14,
+          30
+        ],
+        "format": "number"
+      },
+      {
+        "name": "Account activations",
+        "reportId": "active-accounts",
+        "values": [
+          10,
+          13,
+          13,
+          11,
+          8,
+          10,
+          14,
+          9,
+          12,
+          11,
+          23,
+          28
+        ],
+        "format": "number"
+      },
+      {
+        "name": "Waivers added",
+        "reportId": "waived-deficiencies",
+        "values": [
+          2,
+          4,
+          0,
+          3,
+          3,
+          10,
+          14,
+          15,
+          10,
+          7,
+          8,
+          13
+        ],
+        "format": "number"
+      },
+      {
+        "name": "Compliance rate %",
+        "reportId": "compliance",
+        "values": [
+          69.2,
+          71.1,
+          71.8,
+          69.4,
+          75.5,
+          72,
+          77.7,
+          72.9,
+          75.2,
+          74.4,
+          76.2,
+          79.6
+        ],
+        "format": "percent"
+      }
+    ],
+    "businessUnits": [
+      {
+        "businessUnit": "Healthcare Facilities",
+        "masterBusinessUnit": "Northeast Region",
+        "defaults": 13,
+        "activeAccounts": 45,
+        "compliantVendors": 36,
+        "nonCompliantVendors": 9,
+        "waivedDeficiencies": 7,
+        "complianceRate": 80
+      },
+      {
+        "businessUnit": "Residential Development",
+        "masterBusinessUnit": "Southeast Region",
+        "defaults": 15,
+        "activeAccounts": 42,
+        "compliantVendors": 31,
+        "nonCompliantVendors": 11,
+        "waivedDeficiencies": 15,
+        "complianceRate": 73.8
+      },
+      {
+        "businessUnit": "Energy & Utilities",
+        "masterBusinessUnit": "Central Region",
+        "defaults": 18,
+        "activeAccounts": 38,
+        "compliantVendors": 31,
+        "nonCompliantVendors": 7,
+        "waivedDeficiencies": 7,
+        "complianceRate": 81.6
+      },
+      {
+        "businessUnit": "Construction Services",
+        "masterBusinessUnit": "Northeast Region",
+        "defaults": 11,
+        "activeAccounts": 32,
+        "compliantVendors": 27,
+        "nonCompliantVendors": 5,
+        "waivedDeficiencies": 6,
+        "complianceRate": 84.4
+      },
+      {
+        "businessUnit": "Public Works",
+        "masterBusinessUnit": "Northeast Region",
+        "defaults": 9,
+        "activeAccounts": 32,
+        "compliantVendors": 28,
+        "nonCompliantVendors": 4,
+        "waivedDeficiencies": 12,
+        "complianceRate": 87.5
+      },
+      {
+        "businessUnit": "Technology Campuses",
+        "masterBusinessUnit": "West Region",
+        "defaults": 18,
+        "activeAccounts": 32,
+        "compliantVendors": 24,
+        "nonCompliantVendors": 8,
+        "waivedDeficiencies": 10,
+        "complianceRate": 75
+      },
+      {
+        "businessUnit": "Transportation & Logistics",
+        "masterBusinessUnit": "Southeast Region",
+        "defaults": 10,
+        "activeAccounts": 29,
+        "compliantVendors": 24,
+        "nonCompliantVendors": 5,
+        "waivedDeficiencies": 7,
+        "complianceRate": 82.8
+      },
+      {
+        "businessUnit": "Manufacturing Plants",
+        "masterBusinessUnit": "Central Region",
+        "defaults": 3,
+        "activeAccounts": 28,
+        "compliantVendors": 22,
+        "nonCompliantVendors": 6,
+        "waivedDeficiencies": 3,
+        "complianceRate": 78.6
+      },
+      {
+        "businessUnit": "Hospitality Properties",
+        "masterBusinessUnit": "Southeast Region",
+        "defaults": 9,
+        "activeAccounts": 27,
+        "compliantVendors": 22,
+        "nonCompliantVendors": 5,
+        "waivedDeficiencies": 6,
+        "complianceRate": 81.5
+      },
+      {
+        "businessUnit": "Infrastructure Projects",
+        "masterBusinessUnit": "West Region",
+        "defaults": 6,
+        "activeAccounts": 25,
+        "compliantVendors": 21,
+        "nonCompliantVendors": 4,
+        "waivedDeficiencies": 3,
+        "complianceRate": 84
+      },
+      {
+        "businessUnit": "Retail Centers",
+        "masterBusinessUnit": "Central Region",
+        "defaults": 13,
+        "activeAccounts": 21,
+        "compliantVendors": 16,
+        "nonCompliantVendors": 5,
+        "waivedDeficiencies": 10,
+        "complianceRate": 76.2
+      },
+      {
+        "businessUnit": "Commercial Real Estate",
+        "masterBusinessUnit": "West Region",
+        "defaults": 16,
+        "activeAccounts": 17,
+        "compliantVendors": 11,
+        "nonCompliantVendors": 6,
+        "waivedDeficiencies": 3,
+        "complianceRate": 64.7
+      }
+    ],
+    "recentlyAccessed": [
+      {
+        "id": 159,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "ai",
+        "naturalLanguageQuery": "Find non-compliant vendors",
+        "query": {
+          "filters": [
+            {
+              "field": "complianceStatus",
+              "operator": "eq",
+              "value": "Non-Compliant"
+            }
+          ],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 75,
+        "durationMs": 171,
+        "runAt": "2026-11-30T12:29:01.7278436Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 158,
+        "reportId": "waived-deficiencies",
+        "reportName": "Waived Deficiency Report",
+        "source": "grid",
+        "query": {
+          "filters": [
+            {
+              "field": "businessUnit",
+              "operator": "eq",
+              "value": "Construction Services"
+            }
+          ],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 6,
+        "durationMs": 49,
+        "runAt": "2026-11-30T12:28:53.9185883Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 157,
+        "reportId": "waived-deficiencies",
+        "reportName": "Waived Deficiency Report",
+        "source": "grid",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 89,
+        "durationMs": 52,
+        "runAt": "2026-11-30T12:28:44.3603018Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 156,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "grid",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 368,
+        "durationMs": 60,
+        "runAt": "2026-11-30T12:28:41.0986674Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 155,
+        "reportId": "active-accounts",
+        "reportName": "Active Account Report",
+        "source": "grid",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 432,
+        "durationMs": 54,
+        "runAt": "2026-11-30T12:28:37.9203152Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 154,
+        "reportId": "insurance-default",
+        "reportName": "Insurance Default Report",
+        "source": "grid",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 141,
+        "durationMs": 78,
+        "runAt": "2026-11-30T12:28:34.6219471Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 73,
+        "reportId": "active-accounts",
+        "reportName": "Active Account Report",
+        "source": "grid",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 157,
+        "durationMs": 226,
+        "runAt": "2026-11-30T01:02:45.1612391Z",
+        "userName": "demo.user"
+      },
+      {
+        "id": 136,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "ai",
+        "naturalLanguageQuery": "Find non-compliant vendors",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 65,
+        "durationMs": 48,
+        "runAt": "2026-11-29T23:13:45.1621775Z",
+        "userName": "demo.user"
+      }
+    ],
+    "recentlyGenerated": [
+      {
+        "id": 66,
+        "reportId": "insurance-default",
+        "reportName": "Insurance Default Report",
+        "source": "export",
+        "exportFormat": "csv",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 231,
+        "durationMs": 61,
+        "runAt": "2026-11-30T01:44:45.1611281Z",
+        "userName": "demo.manager"
+      },
+      {
+        "id": 89,
+        "reportId": "waived-deficiencies",
+        "reportName": "Waived Deficiency Report",
+        "source": "export",
+        "exportFormat": "pdf",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 299,
+        "durationMs": 47,
+        "runAt": "2026-11-29T08:11:45.1614231Z",
+        "userName": "demo.manager"
+      },
+      {
+        "id": 59,
+        "reportId": "waived-deficiencies",
+        "reportName": "Waived Deficiency Report",
+        "source": "export",
+        "exportFormat": "pdf",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 138,
+        "durationMs": 81,
+        "runAt": "2026-11-29T03:48:45.1609949Z",
+        "userName": "demo.user"
+      },
+      {
+        "id": 70,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "export",
+        "exportFormat": "pdf",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 307,
+        "durationMs": 131,
+        "runAt": "2026-11-26T04:49:45.161195Z",
+        "userName": "demo.manager"
+      },
+      {
+        "id": 51,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "export",
+        "exportFormat": "pdf",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 221,
+        "durationMs": 134,
+        "runAt": "2026-11-19T22:34:45.1608853Z",
+        "userName": "demo.user"
+      },
+      {
+        "id": 102,
+        "reportId": "insurance-default",
+        "reportName": "Insurance Default Report",
+        "source": "export",
+        "exportFormat": "pdf",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 77,
+        "durationMs": 255,
+        "runAt": "2026-11-17T17:27:45.1617261Z",
+        "userName": "demo.manager"
+      },
+      {
+        "id": 6,
+        "reportId": "active-accounts",
+        "reportName": "Active Account Report",
+        "source": "export",
+        "exportFormat": "xlsx",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 199,
+        "durationMs": 86,
+        "runAt": "2026-11-15T17:47:45.1599506Z",
+        "userName": "demo.user"
+      },
+      {
+        "id": 126,
+        "reportId": "insurance-default",
+        "reportName": "Insurance Default Report",
+        "source": "export",
+        "exportFormat": "xlsx",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 60,
+        "durationMs": 89,
+        "runAt": "2026-11-13T22:47:45.1620103Z",
+        "userName": "demo.manager"
+      }
+    ],
+    "usageByReport": [
+      {
+        "reportId": "insurance-default",
+        "reportName": "Insurance Default Report",
+        "runs": 33
+      },
+      {
+        "reportId": "active-accounts",
+        "reportName": "Active Account Report",
+        "runs": 32
+      },
+      {
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "runs": 54
+      },
+      {
+        "reportId": "waived-deficiencies",
+        "reportName": "Waived Deficiency Report",
+        "runs": 40
+      }
+    ],
+    "recentActivity": [
+      {
+        "id": 159,
+        "icon": "auto_awesome",
+        "title": "AI query on Compliance Report",
+        "detail": "“Find non-compliant vendors” · 75 records",
+        "at": "2026-11-30T12:29:01.7278436Z",
+        "reportId": "compliance",
+        "source": "ai"
+      },
+      {
+        "id": 158,
+        "icon": "table_view",
+        "title": "Viewed Waived Deficiency Report",
+        "detail": "6 records",
+        "at": "2026-11-30T12:28:53.9185883Z",
+        "reportId": "waived-deficiencies",
+        "source": "grid"
+      },
+      {
+        "id": 157,
+        "icon": "table_view",
+        "title": "Viewed Waived Deficiency Report",
+        "detail": "89 records",
+        "at": "2026-11-30T12:28:44.3603018Z",
+        "reportId": "waived-deficiencies",
+        "source": "grid"
+      },
+      {
+        "id": 156,
+        "icon": "table_view",
+        "title": "Viewed Compliance Report",
+        "detail": "368 records",
+        "at": "2026-11-30T12:28:41.0986674Z",
+        "reportId": "compliance",
+        "source": "grid"
+      },
+      {
+        "id": 155,
+        "icon": "table_view",
+        "title": "Viewed Active Account Report",
+        "detail": "432 records",
+        "at": "2026-11-30T12:28:37.9203152Z",
+        "reportId": "active-accounts",
+        "source": "grid"
+      },
+      {
+        "id": 154,
+        "icon": "table_view",
+        "title": "Viewed Insurance Default Report",
+        "detail": "141 records",
+        "at": "2026-11-30T12:28:34.6219471Z",
+        "reportId": "insurance-default",
+        "source": "grid"
+      },
+      {
+        "id": 153,
+        "icon": "table_view",
+        "title": "Viewed Compliance Report",
+        "detail": "368 records",
+        "at": "2026-11-30T12:28:05.9613773Z",
+        "reportId": "compliance",
+        "source": "grid"
+      },
+      {
+        "id": 152,
+        "icon": "table_view",
+        "title": "Viewed Compliance Report",
+        "detail": "368 records",
+        "at": "2026-11-30T12:25:09.8374205Z",
+        "reportId": "compliance",
+        "source": "grid"
+      },
+      {
+        "id": 151,
+        "icon": "table_view",
+        "title": "Viewed Compliance Report",
+        "detail": "368 records",
+        "at": "2026-11-30T12:24:23.7424969Z",
+        "reportId": "compliance",
+        "source": "grid"
+      },
+      {
+        "id": 150,
+        "icon": "table_view",
+        "title": "Viewed Compliance Report",
+        "detail": "368 records",
+        "at": "2026-11-30T12:23:49.2456676Z",
+        "reportId": "compliance",
+        "source": "grid"
+      }
+    ],
+    "recommendations": [
+      {
+        "title": "Resolve open major deficiencies in default",
+        "detail": "68 default records are major deficiencies without a waiver.",
+        "severity": "critical",
+        "icon": "priority_high",
+        "reportId": "insurance-default",
+        "query": {
+          "filters": [
+            {
+              "field": "defaultStatus",
+              "operator": "eq",
+              "value": "Open – Major"
+            }
+          ],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "count": 68
+      },
+      {
+        "title": "Request renewal certificates",
+        "detail": "47 vendors have a certificate expiring within 30 days.",
+        "severity": "warning",
+        "icon": "event",
+        "reportId": "compliance",
+        "query": {
+          "filters": [
+            {
+              "field": "daysToExpiration",
+              "operator": "between",
+              "value": "0",
+              "valueTo": "30"
+            }
+          ],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "count": 47
+      },
+      {
+        "title": "Review waivers expiring soon",
+        "detail": "4 waivers expire within 30 days.",
+        "severity": "warning",
+        "icon": "verified_user",
+        "reportId": "waived-deficiencies",
+        "query": {
+          "filters": [
+            {
+              "field": "daysUntilExpiry",
+              "operator": "between",
+              "value": "0",
+              "valueTo": "30"
+            }
+          ],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "count": 4
+      },
+      {
+        "title": "Escalate long-running defaults",
+        "detail": "75 default records have been in default for 90+ days.",
+        "severity": "info",
+        "icon": "hourglass_bottom",
+        "reportId": "insurance-default",
+        "query": {
+          "filters": [
+            {
+              "field": "daysInDefault",
+              "operator": "gte",
+              "value": "90"
+            }
+          ],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "count": 75
+      }
+    ],
+    "savedReports": 0,
+    "runsLast30Days": 159,
+    "generatedAt": "2026-11-30T12:29:07.0385064Z",
+    "isDemoData": true
+  },
+  "compliance": {
+    "charts": [
+      {
+        "key": "byStatus",
+        "title": "Compliance distribution",
+        "type": "donut",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Compliant",
+            "values": [
+              293
+            ],
+            "drillDown": [
+              {
+                "field": "complianceStatus",
+                "operator": "eq",
+                "value": "Compliant"
+              }
+            ]
+          },
+          {
+            "label": "Non-Compliant",
+            "values": [
+              75
+            ],
+            "drillDown": [
+              {
+                "field": "complianceStatus",
+                "operator": "eq",
+                "value": "Non-Compliant"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "complianceStatus"
+      },
+      {
+        "key": "byBu",
+        "title": "Compliance by business unit",
+        "type": "bar",
+        "seriesNames": [
+          "Compliant",
+          "Non-Compliant"
+        ],
+        "points": [
+          {
+            "label": "Healthcare Facilities",
+            "values": [
+              36,
+              9
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Healthcare Facilities"
+              }
+            ]
+          },
+          {
+            "label": "Residential Development",
+            "values": [
+              31,
+              11
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Residential Development"
+              }
+            ]
+          },
+          {
+            "label": "Energy & Utilities",
+            "values": [
+              31,
+              7
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Energy & Utilities"
+              }
+            ]
+          },
+          {
+            "label": "Public Works",
+            "values": [
+              28,
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Public Works"
+              }
+            ]
+          },
+          {
+            "label": "Construction Services",
+            "values": [
+              27,
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Construction Services"
+              }
+            ]
+          },
+          {
+            "label": "Technology Campuses",
+            "values": [
+              24,
+              8
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Technology Campuses"
+              }
+            ]
+          },
+          {
+            "label": "Transportation & Logistics",
+            "values": [
+              24,
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Transportation & Logistics"
+              }
+            ]
+          },
+          {
+            "label": "Manufacturing Plants",
+            "values": [
+              22,
+              6
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Manufacturing Plants"
+              }
+            ]
+          },
+          {
+            "label": "Hospitality Properties",
+            "values": [
+              22,
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Hospitality Properties"
+              }
+            ]
+          },
+          {
+            "label": "Infrastructure Projects",
+            "values": [
+              21,
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Infrastructure Projects"
+              }
+            ]
+          },
+          {
+            "label": "Retail Centers",
+            "values": [
+              16,
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Retail Centers"
+              }
+            ]
+          },
+          {
+            "label": "Commercial Real Estate",
+            "values": [
+              11,
+              6
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Commercial Real Estate"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "businessUnit"
+      },
+      {
+        "key": "monthly",
+        "title": "Monthly compliance rate",
+        "type": "line",
+        "seriesNames": [
+          "% compliant"
+        ],
+        "points": [
+          {
+            "label": "Dec 25",
+            "values": [
+              69.2
+            ]
+          },
+          {
+            "label": "Jan 26",
+            "values": [
+              71.1
+            ]
+          },
+          {
+            "label": "Feb 26",
+            "values": [
+              71.8
+            ]
+          },
+          {
+            "label": "Mar 26",
+            "values": [
+              69.4
+            ]
+          },
+          {
+            "label": "Apr 26",
+            "values": [
+              75.5
+            ]
+          },
+          {
+            "label": "May 26",
+            "values": [
+              72
+            ]
+          },
+          {
+            "label": "Jun 26",
+            "values": [
+              77.7
+            ]
+          },
+          {
+            "label": "Jul 26",
+            "values": [
+              72.9
+            ]
+          },
+          {
+            "label": "Aug 26",
+            "values": [
+              75.2
+            ]
+          },
+          {
+            "label": "Sep 26",
+            "values": [
+              74.4
+            ]
+          },
+          {
+            "label": "Oct 26",
+            "values": [
+              76.2
+            ]
+          },
+          {
+            "label": "Nov 26",
+            "values": [
+              79.6
+            ]
+          }
+        ],
+        "format": "percent",
+        "description": "From monthly compliance snapshots (status history) of the vendors in this view."
+      },
+      {
+        "key": "byCategory",
+        "title": "Outstanding deficiencies by category",
+        "type": "bar",
+        "seriesNames": [
+          "Outstanding deficiencies"
+        ],
+        "points": [
+          {
+            "label": "Coverage Limits",
+            "values": [
+              66
+            ],
+            "drillDown": [
+              {
+                "field": "deficiencyCategories",
+                "operator": "contains",
+                "value": "Coverage Limits"
+              }
+            ]
+          },
+          {
+            "label": "Endorsements",
+            "values": [
+              61
+            ],
+            "drillDown": [
+              {
+                "field": "deficiencyCategories",
+                "operator": "contains",
+                "value": "Endorsements"
+              }
+            ]
+          },
+          {
+            "label": "Missing Coverage",
+            "values": [
+              53
+            ],
+            "drillDown": [
+              {
+                "field": "deficiencyCategories",
+                "operator": "contains",
+                "value": "Missing Coverage"
+              }
+            ]
+          },
+          {
+            "label": "Documentation",
+            "values": [
+              49
+            ],
+            "drillDown": [
+              {
+                "field": "deficiencyCategories",
+                "operator": "contains",
+                "value": "Documentation"
+              }
+            ]
+          },
+          {
+            "label": "Expired Coverage",
+            "values": [
+              27
+            ],
+            "drillDown": [
+              {
+                "field": "deficiencyCategories",
+                "operator": "contains",
+                "value": "Expired Coverage"
+              }
+            ]
+          },
+          {
+            "label": "Carrier Rating",
+            "values": [
+              26
+            ],
+            "drillDown": [
+              {
+                "field": "deficiencyCategories",
+                "operator": "contains",
+                "value": "Carrier Rating"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "deficiencyCategories"
+      },
+      {
+        "key": "topVendors",
+        "title": "Top vendors by outstanding deficiencies",
+        "type": "hbar",
+        "seriesNames": [
+          "Outstanding deficiencies"
+        ],
+        "points": [
+          {
+            "label": "Ingram Equipment Rental Co.",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Ingram Equipment Rental Co."
+              }
+            ]
+          },
+          {
+            "label": "Whitfield Fire Protection Inc.",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Whitfield Fire Protection Inc."
+              }
+            ]
+          },
+          {
+            "label": "Yardley Retail Tenant Group",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Yardley Retail Tenant Group"
+              }
+            ]
+          },
+          {
+            "label": "Calloway HVAC Services",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Calloway HVAC Services"
+              }
+            ]
+          },
+          {
+            "label": "Donovan HVAC Co.",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Donovan HVAC Co."
+              }
+            ]
+          },
+          {
+            "label": "McAllister Freight Group",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "McAllister Freight Group"
+              }
+            ]
+          },
+          {
+            "label": "Nash Architecture Co.",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Nash Architecture Co."
+              }
+            ]
+          },
+          {
+            "label": "Whitfield Roofing Co.",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Whitfield Roofing Co."
+              }
+            ]
+          },
+          {
+            "label": "Brightline Excavation Services",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Brightline Excavation Services"
+              }
+            ]
+          },
+          {
+            "label": "Calloway Retail Tenant LLC",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Calloway Retail Tenant LLC"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "vendorName"
+      }
+    ],
+    "reportId": "compliance",
+    "reportName": "Compliance Report",
+    "totalRecords": 368,
+    "kpis": [
+      {
+        "key": "total",
+        "label": "Total vendors",
+        "icon": "storefront",
+        "value": 368,
+        "display": "368",
+        "format": "number",
+        "tone": "neutral"
+      },
+      {
+        "key": "compliant",
+        "label": "Compliant vendors",
+        "icon": "verified",
+        "value": 293,
+        "display": "293",
+        "format": "number",
+        "tone": "good",
+        "drillDown": [
+          {
+            "field": "complianceStatus",
+            "operator": "eq",
+            "value": "Compliant"
+          }
+        ]
+      },
+      {
+        "key": "nonCompliant",
+        "label": "Non-compliant vendors",
+        "icon": "gpp_bad",
+        "value": 75,
+        "display": "75",
+        "format": "number",
+        "tone": "bad",
+        "drillDown": [
+          {
+            "field": "complianceStatus",
+            "operator": "eq",
+            "value": "Non-Compliant"
+          }
+        ]
+      },
+      {
+        "key": "pct",
+        "label": "Compliance rate",
+        "icon": "percent",
+        "value": 79.6,
+        "display": "79.6%",
+        "format": "percent",
+        "tone": "info",
+        "drillDown": [
+          {
+            "field": "complianceStatus",
+            "operator": "eq",
+            "value": "Compliant"
+          }
+        ]
+      },
+      {
+        "key": "outstanding",
+        "label": "Outstanding deficiencies",
+        "icon": "assignment_late",
+        "value": 282,
+        "display": "282",
+        "format": "number",
+        "tone": "warn",
+        "drillDown": [
+          {
+            "field": "outstandingDeficiencies",
+            "operator": "gt",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "key": "expiring",
+        "label": "Certificates expiring ≤ 30 days",
+        "icon": "event",
+        "value": 47,
+        "display": "47",
+        "format": "number",
+        "tone": "warn",
+        "drillDown": [
+          {
+            "field": "daysToExpiration",
+            "operator": "between",
+            "value": "0",
+            "valueTo": "30"
+          }
+        ]
+      }
+    ],
+    "filterSummary": "All records",
+    "sourceRule": "Active accounts (not ARC/CRP). A vendor is Non-Compliant when it has at least one Major deficiency that is not currently waived; waived deficiencies are suppressed.",
+    "generatedAt": "2026-11-30T12:29:07.5929855Z",
+    "isDemoData": true
+  },
+  "defaults": {
+    "charts": [
+      {
+        "key": "byType",
+        "title": "Defaults by insurance type",
+        "type": "bar",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "General Liability",
+            "values": [
+              73
+            ],
+            "drillDown": [
+              {
+                "field": "insuranceType",
+                "operator": "eq",
+                "value": "General Liability"
+              }
+            ]
+          },
+          {
+            "label": "Automobile Liability",
+            "values": [
+              19
+            ],
+            "drillDown": [
+              {
+                "field": "insuranceType",
+                "operator": "eq",
+                "value": "Automobile Liability"
+              }
+            ]
+          },
+          {
+            "label": "Professional Liability",
+            "values": [
+              17
+            ],
+            "drillDown": [
+              {
+                "field": "insuranceType",
+                "operator": "eq",
+                "value": "Professional Liability"
+              }
+            ]
+          },
+          {
+            "label": "Workers Compensation",
+            "values": [
+              16
+            ],
+            "drillDown": [
+              {
+                "field": "insuranceType",
+                "operator": "eq",
+                "value": "Workers Compensation"
+              }
+            ]
+          },
+          {
+            "label": "Pollution Liability",
+            "values": [
+              8
+            ],
+            "drillDown": [
+              {
+                "field": "insuranceType",
+                "operator": "eq",
+                "value": "Pollution Liability"
+              }
+            ]
+          },
+          {
+            "label": "Umbrella / Excess",
+            "values": [
+              8
+            ],
+            "drillDown": [
+              {
+                "field": "insuranceType",
+                "operator": "eq",
+                "value": "Umbrella / Excess"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "insuranceType"
+      },
+      {
+        "key": "byStatus",
+        "title": "Default status distribution",
+        "type": "donut",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Open – Major",
+            "values": [
+              68
+            ],
+            "drillDown": [
+              {
+                "field": "defaultStatus",
+                "operator": "eq",
+                "value": "Open – Major"
+              }
+            ]
+          },
+          {
+            "label": "Open – Minor",
+            "values": [
+              49
+            ],
+            "drillDown": [
+              {
+                "field": "defaultStatus",
+                "operator": "eq",
+                "value": "Open – Minor"
+              }
+            ]
+          },
+          {
+            "label": "Waived",
+            "values": [
+              24
+            ],
+            "drillDown": [
+              {
+                "field": "defaultStatus",
+                "operator": "eq",
+                "value": "Waived"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "defaultStatus"
+      },
+      {
+        "key": "monthly",
+        "title": "Monthly default trend",
+        "type": "line",
+        "seriesNames": [
+          "Default records"
+        ],
+        "points": [
+          {
+            "label": "Dec 25",
+            "values": [
+              0
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2025-12-01",
+                "valueTo": "2025-12-31"
+              }
+            ]
+          },
+          {
+            "label": "Jan 26",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-01-01",
+                "valueTo": "2026-01-31"
+              }
+            ]
+          },
+          {
+            "label": "Feb 26",
+            "values": [
+              8
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-02-01",
+                "valueTo": "2026-02-28"
+              }
+            ]
+          },
+          {
+            "label": "Mar 26",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-03-01",
+                "valueTo": "2026-03-31"
+              }
+            ]
+          },
+          {
+            "label": "Apr 26",
+            "values": [
+              13
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-04-01",
+                "valueTo": "2026-04-30"
+              }
+            ]
+          },
+          {
+            "label": "May 26",
+            "values": [
+              17
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-05-01",
+                "valueTo": "2026-05-31"
+              }
+            ]
+          },
+          {
+            "label": "Jun 26",
+            "values": [
+              14
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-06-01",
+                "valueTo": "2026-06-30"
+              }
+            ]
+          },
+          {
+            "label": "Jul 26",
+            "values": [
+              13
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-07-01",
+                "valueTo": "2026-07-31"
+              }
+            ]
+          },
+          {
+            "label": "Aug 26",
+            "values": [
+              1
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-08-01",
+                "valueTo": "2026-08-31"
+              }
+            ]
+          },
+          {
+            "label": "Sep 26",
+            "values": [
+              22
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-09-01",
+                "valueTo": "2026-09-30"
+              }
+            ]
+          },
+          {
+            "label": "Oct 26",
+            "values": [
+              14
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-10-01",
+                "valueTo": "2026-10-31"
+              }
+            ]
+          },
+          {
+            "label": "Nov 26",
+            "values": [
+              30
+            ],
+            "drillDown": [
+              {
+                "field": "defaultDate",
+                "operator": "between",
+                "value": "2026-11-01",
+                "valueTo": "2026-11-30"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "defaultDate"
+      },
+      {
+        "key": "byBu",
+        "title": "Defaults by business unit",
+        "type": "hbar",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Energy & Utilities",
+            "values": [
+              18
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Energy & Utilities"
+              }
+            ]
+          },
+          {
+            "label": "Technology Campuses",
+            "values": [
+              18
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Technology Campuses"
+              }
+            ]
+          },
+          {
+            "label": "Commercial Real Estate",
+            "values": [
+              16
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Commercial Real Estate"
+              }
+            ]
+          },
+          {
+            "label": "Residential Development",
+            "values": [
+              15
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Residential Development"
+              }
+            ]
+          },
+          {
+            "label": "Healthcare Facilities",
+            "values": [
+              13
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Healthcare Facilities"
+              }
+            ]
+          },
+          {
+            "label": "Retail Centers",
+            "values": [
+              13
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Retail Centers"
+              }
+            ]
+          },
+          {
+            "label": "Construction Services",
+            "values": [
+              11
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Construction Services"
+              }
+            ]
+          },
+          {
+            "label": "Transportation & Logistics",
+            "values": [
+              10
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Transportation & Logistics"
+              }
+            ]
+          },
+          {
+            "label": "Hospitality Properties",
+            "values": [
+              9
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Hospitality Properties"
+              }
+            ]
+          },
+          {
+            "label": "Public Works",
+            "values": [
+              9
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Public Works"
+              }
+            ]
+          },
+          {
+            "label": "Infrastructure Projects",
+            "values": [
+              6
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Infrastructure Projects"
+              }
+            ]
+          },
+          {
+            "label": "Manufacturing Plants",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Manufacturing Plants"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "businessUnit"
+      },
+      {
+        "key": "byCarrier",
+        "title": "Defaults by insurance carrier",
+        "type": "hbar",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Not on file",
+            "values": [
+              51
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Not on file"
+              }
+            ]
+          },
+          {
+            "label": "Hartwell Insurance",
+            "values": [
+              22
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Hartwell Insurance"
+              }
+            ]
+          },
+          {
+            "label": "Pinnacle Casualty",
+            "values": [
+              13
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Pinnacle Casualty"
+              }
+            ]
+          },
+          {
+            "label": "Summit Mutual",
+            "values": [
+              12
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Summit Mutual"
+              }
+            ]
+          },
+          {
+            "label": "Redwood Indemnity",
+            "values": [
+              10
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Redwood Indemnity"
+              }
+            ]
+          },
+          {
+            "label": "Granite State Insurance",
+            "values": [
+              8
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Granite State Insurance"
+              }
+            ]
+          },
+          {
+            "label": "Keystone Underwriters",
+            "values": [
+              8
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Keystone Underwriters"
+              }
+            ]
+          },
+          {
+            "label": "Bluewater Assurance",
+            "values": [
+              6
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Bluewater Assurance"
+              }
+            ]
+          },
+          {
+            "label": "Northstar Specialty",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Northstar Specialty"
+              }
+            ]
+          },
+          {
+            "label": "Liberty Ridge Insurance",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Liberty Ridge Insurance"
+              }
+            ]
+          },
+          {
+            "label": "Atlas General",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Atlas General"
+              }
+            ]
+          },
+          {
+            "label": "Evergreen Fire & Marine",
+            "values": [
+              1
+            ],
+            "drillDown": [
+              {
+                "field": "carrier",
+                "operator": "eq",
+                "value": "Evergreen Fire & Marine"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "carrier"
+      },
+      {
+        "key": "byInsured",
+        "title": "Top insureds by default records",
+        "type": "hbar",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "McAllister Freight Group",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "McAllister Freight Group"
+              }
+            ]
+          },
+          {
+            "label": "Nash Painting Co.",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Nash Painting Co."
+              }
+            ]
+          },
+          {
+            "label": "Whitfield Fire Protection Inc.",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Whitfield Fire Protection Inc."
+              }
+            ]
+          },
+          {
+            "label": "Yardley Courier Services",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Yardley Courier Services"
+              }
+            ]
+          },
+          {
+            "label": "Yardley Retail Tenant Group",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Yardley Retail Tenant Group"
+              }
+            ]
+          },
+          {
+            "label": "Brightline Excavation Services",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Brightline Excavation Services"
+              }
+            ]
+          },
+          {
+            "label": "Calloway HVAC Services",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Calloway HVAC Services"
+              }
+            ]
+          },
+          {
+            "label": "Donovan Freight Co.",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Donovan Freight Co."
+              }
+            ]
+          },
+          {
+            "label": "Donovan HVAC Co.",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Donovan HVAC Co."
+              }
+            ]
+          },
+          {
+            "label": "Hollis HVAC Co.",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "insuredName",
+                "operator": "eq",
+                "value": "Hollis HVAC Co."
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "insuredName"
+      }
+    ],
+    "reportId": "insurance-default",
+    "reportName": "Insurance Default Report",
+    "totalRecords": 141,
+    "kpis": [
+      {
+        "key": "total",
+        "label": "Default records",
+        "icon": "report",
+        "value": 141,
+        "display": "141",
+        "format": "number",
+        "tone": "bad",
+        "description": "Outstanding deficiencies on accounts in default."
+      },
+      {
+        "key": "vendors",
+        "label": "Insureds in default",
+        "icon": "person_alert",
+        "value": 49,
+        "display": "49",
+        "format": "number",
+        "tone": "warn"
+      },
+      {
+        "key": "major",
+        "label": "Open major deficiencies",
+        "icon": "priority_high",
+        "value": 68,
+        "display": "68",
+        "format": "number",
+        "tone": "bad",
+        "drillDown": [
+          {
+            "field": "defaultStatus",
+            "operator": "eq",
+            "value": "Open – Major"
+          }
+        ]
+      },
+      {
+        "key": "waived",
+        "label": "Currently waived",
+        "icon": "verified_user",
+        "value": 24,
+        "display": "24",
+        "format": "number",
+        "tone": "good",
+        "drillDown": [
+          {
+            "field": "waived",
+            "operator": "eq",
+            "value": "Yes"
+          }
+        ]
+      },
+      {
+        "key": "aged",
+        "label": "In default 90+ days",
+        "icon": "hourglass_bottom",
+        "value": 75,
+        "display": "75",
+        "format": "number",
+        "tone": "warn",
+        "drillDown": [
+          {
+            "field": "daysInDefault",
+            "operator": "gte",
+            "value": "90"
+          }
+        ]
+      }
+    ],
+    "filterSummary": "All records",
+    "sourceRule": "Accounts with status ACC where today ≥ status date + notice days (NCNSDays for the vendor type, else 'All'), one row per outstanding deficiency. 'Waived' when today is within a waiver's effective and expiry dates.",
+    "generatedAt": "2026-11-30T12:29:07.8090756Z",
+    "isDemoData": true
+  },
+  "aiStatus": {
+    "mode": "demo",
+    "provider": "demo",
+    "apiKeyConfigured": false,
+    "message": "No Anthropic API key is configured (set ANTHROPIC_API_KEY or Ai:ApiKey on the server). A deterministic built-in parser interprets requests; all data still comes from the database."
+  },
+  "accounts": {
+    "charts": [
+      {
+        "key": "byBu",
+        "title": "Accounts by business unit",
+        "type": "bar",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Residential Development",
+            "values": [
+              53
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Residential Development"
+              }
+            ]
+          },
+          {
+            "label": "Healthcare Facilities",
+            "values": [
+              49
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Healthcare Facilities"
+              }
+            ]
+          },
+          {
+            "label": "Energy & Utilities",
+            "values": [
+              41
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Energy & Utilities"
+              }
+            ]
+          },
+          {
+            "label": "Construction Services",
+            "values": [
+              38
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Construction Services"
+              }
+            ]
+          },
+          {
+            "label": "Technology Campuses",
+            "values": [
+              37
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Technology Campuses"
+              }
+            ]
+          },
+          {
+            "label": "Public Works",
+            "values": [
+              35
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Public Works"
+              }
+            ]
+          },
+          {
+            "label": "Transportation & Logistics",
+            "values": [
+              35
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Transportation & Logistics"
+              }
+            ]
+          },
+          {
+            "label": "Manufacturing Plants",
+            "values": [
+              34
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Manufacturing Plants"
+              }
+            ]
+          },
+          {
+            "label": "Hospitality Properties",
+            "values": [
+              30
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Hospitality Properties"
+              }
+            ]
+          },
+          {
+            "label": "Infrastructure Projects",
+            "values": [
+              30
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Infrastructure Projects"
+              }
+            ]
+          },
+          {
+            "label": "Commercial Real Estate",
+            "values": [
+              25
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Commercial Real Estate"
+              }
+            ]
+          },
+          {
+            "label": "Retail Centers",
+            "values": [
+              25
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Retail Centers"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "businessUnit"
+      },
+      {
+        "key": "byStatus",
+        "title": "Account status distribution",
+        "type": "donut",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Active",
+            "values": [
+              274
+            ],
+            "drillDown": [
+              {
+                "field": "accountStatus",
+                "operator": "eq",
+                "value": "Active"
+              }
+            ]
+          },
+          {
+            "label": "Inactive",
+            "values": [
+              64
+            ],
+            "drillDown": [
+              {
+                "field": "accountStatus",
+                "operator": "eq",
+                "value": "Inactive"
+              }
+            ]
+          },
+          {
+            "label": "Default",
+            "values": [
+              50
+            ],
+            "drillDown": [
+              {
+                "field": "accountStatus",
+                "operator": "eq",
+                "value": "Default"
+              }
+            ]
+          },
+          {
+            "label": "Pending",
+            "values": [
+              27
+            ],
+            "drillDown": [
+              {
+                "field": "accountStatus",
+                "operator": "eq",
+                "value": "Pending"
+              }
+            ]
+          },
+          {
+            "label": "Referral",
+            "values": [
+              17
+            ],
+            "drillDown": [
+              {
+                "field": "accountStatus",
+                "operator": "eq",
+                "value": "Referral"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "accountStatus"
+      },
+      {
+        "key": "monthly",
+        "title": "Monthly account activations",
+        "type": "line",
+        "seriesNames": [
+          "Activations"
+        ],
+        "points": [
+          {
+            "label": "Dec 25",
+            "values": [
+              10
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2025-12-01",
+                "valueTo": "2025-12-31"
+              }
+            ]
+          },
+          {
+            "label": "Jan 26",
+            "values": [
+              13
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-01-01",
+                "valueTo": "2026-01-31"
+              }
+            ]
+          },
+          {
+            "label": "Feb 26",
+            "values": [
+              13
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-02-01",
+                "valueTo": "2026-02-28"
+              }
+            ]
+          },
+          {
+            "label": "Mar 26",
+            "values": [
+              11
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-03-01",
+                "valueTo": "2026-03-31"
+              }
+            ]
+          },
+          {
+            "label": "Apr 26",
+            "values": [
+              8
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-04-01",
+                "valueTo": "2026-04-30"
+              }
+            ]
+          },
+          {
+            "label": "May 26",
+            "values": [
+              10
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-05-01",
+                "valueTo": "2026-05-31"
+              }
+            ]
+          },
+          {
+            "label": "Jun 26",
+            "values": [
+              14
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-06-01",
+                "valueTo": "2026-06-30"
+              }
+            ]
+          },
+          {
+            "label": "Jul 26",
+            "values": [
+              9
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-07-01",
+                "valueTo": "2026-07-31"
+              }
+            ]
+          },
+          {
+            "label": "Aug 26",
+            "values": [
+              12
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-08-01",
+                "valueTo": "2026-08-31"
+              }
+            ]
+          },
+          {
+            "label": "Sep 26",
+            "values": [
+              11
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-09-01",
+                "valueTo": "2026-09-30"
+              }
+            ]
+          },
+          {
+            "label": "Oct 26",
+            "values": [
+              23
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-10-01",
+                "valueTo": "2026-10-31"
+              }
+            ]
+          },
+          {
+            "label": "Nov 26",
+            "values": [
+              28
+            ],
+            "drillDown": [
+              {
+                "field": "activationDate",
+                "operator": "between",
+                "value": "2026-11-01",
+                "valueTo": "2026-11-30"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "activationDate"
+      },
+      {
+        "key": "byCustomer",
+        "title": "Accounts by customer",
+        "type": "hbar",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Sterling Office Parks",
+            "values": [
+              21
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Sterling Office Parks"
+              }
+            ]
+          },
+          {
+            "label": "Apex Development Corp",
+            "values": [
+              20
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Apex Development Corp"
+              }
+            ]
+          },
+          {
+            "label": "Harborview Hospitality",
+            "values": [
+              20
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Harborview Hospitality"
+              }
+            ]
+          },
+          {
+            "label": "Titan Utilities Co",
+            "values": [
+              18
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Titan Utilities Co"
+              }
+            ]
+          },
+          {
+            "label": "Westfield Shopping Group",
+            "values": [
+              18
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Westfield Shopping Group"
+              }
+            ]
+          },
+          {
+            "label": "Golden Gate Retail Trust",
+            "values": [
+              17
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Golden Gate Retail Trust"
+              }
+            ]
+          },
+          {
+            "label": "Juniper Technology Campus",
+            "values": [
+              17
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Juniper Technology Campus"
+              }
+            ]
+          },
+          {
+            "label": "Redstone Industrial Park",
+            "values": [
+              17
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Redstone Industrial Park"
+              }
+            ]
+          },
+          {
+            "label": "Beacon Health System",
+            "values": [
+              16
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Beacon Health System"
+              }
+            ]
+          },
+          {
+            "label": "Quantum Data Centers",
+            "values": [
+              16
+            ],
+            "drillDown": [
+              {
+                "field": "customerName",
+                "operator": "eq",
+                "value": "Quantum Data Centers"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "customerName"
+      }
+    ],
+    "reportId": "active-accounts",
+    "reportName": "Active Account Report",
+    "totalRecords": 432,
+    "kpis": [
+      {
+        "key": "active",
+        "label": "Active accounts",
+        "icon": "how_to_reg",
+        "value": 368,
+        "display": "368",
+        "format": "number",
+        "tone": "good",
+        "description": "Accounts not in ARC/CRP status (legacy definition).",
+        "drillDown": [
+          {
+            "field": "accountStatus",
+            "operator": "in",
+            "values": [
+              "Active",
+              "Default",
+              "Referral",
+              "Pending"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "total",
+        "label": "Total accounts",
+        "icon": "groups",
+        "value": 432,
+        "display": "432",
+        "format": "number",
+        "tone": "neutral"
+      },
+      {
+        "key": "default",
+        "label": "In default",
+        "icon": "report",
+        "value": 50,
+        "display": "50",
+        "format": "number",
+        "tone": "bad",
+        "drillDown": [
+          {
+            "field": "accountStatus",
+            "operator": "eq",
+            "value": "Default"
+          }
+        ]
+      },
+      {
+        "key": "inactive",
+        "label": "Inactive",
+        "icon": "person_off",
+        "value": 64,
+        "display": "64",
+        "format": "number",
+        "tone": "neutral",
+        "drillDown": [
+          {
+            "field": "accountStatus",
+            "operator": "eq",
+            "value": "Inactive"
+          }
+        ]
+      },
+      {
+        "key": "newThisMonth",
+        "label": "Activated this month",
+        "icon": "fiber_new",
+        "value": 28,
+        "display": "28",
+        "format": "number",
+        "tone": "info",
+        "drillDown": [
+          {
+            "field": "activationDate",
+            "operator": "between",
+            "value": "startOfMonth",
+            "valueTo": "endOfMonth"
+          }
+        ]
+      }
+    ],
+    "filterSummary": "All records",
+    "sourceRule": "All insured accounts with their legacy status (InactSusWho): blank = Active, ACC = Default, RFR = Referral, PND = Pending, ARC/CRP = Inactive. 'Active accounts' are those not ARC/CRP.",
+    "generatedAt": "2026-11-30T12:30:38.664705Z",
+    "isDemoData": true
+  },
+  "waivers": {
+    "charts": [
+      {
+        "key": "byBu",
+        "title": "Waived deficiencies by business unit",
+        "type": "bar",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Residential Development",
+            "values": [
+              15
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Residential Development"
+              }
+            ]
+          },
+          {
+            "label": "Public Works",
+            "values": [
+              12
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Public Works"
+              }
+            ]
+          },
+          {
+            "label": "Retail Centers",
+            "values": [
+              10
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Retail Centers"
+              }
+            ]
+          },
+          {
+            "label": "Technology Campuses",
+            "values": [
+              10
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Technology Campuses"
+              }
+            ]
+          },
+          {
+            "label": "Energy & Utilities",
+            "values": [
+              7
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Energy & Utilities"
+              }
+            ]
+          },
+          {
+            "label": "Healthcare Facilities",
+            "values": [
+              7
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Healthcare Facilities"
+              }
+            ]
+          },
+          {
+            "label": "Transportation & Logistics",
+            "values": [
+              7
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Transportation & Logistics"
+              }
+            ]
+          },
+          {
+            "label": "Construction Services",
+            "values": [
+              6
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Construction Services"
+              }
+            ]
+          },
+          {
+            "label": "Hospitality Properties",
+            "values": [
+              6
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Hospitality Properties"
+              }
+            ]
+          },
+          {
+            "label": "Commercial Real Estate",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Commercial Real Estate"
+              }
+            ]
+          },
+          {
+            "label": "Infrastructure Projects",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Infrastructure Projects"
+              }
+            ]
+          },
+          {
+            "label": "Manufacturing Plants",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "businessUnit",
+                "operator": "eq",
+                "value": "Manufacturing Plants"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "businessUnit"
+      },
+      {
+        "key": "byCategory",
+        "title": "Waivers by category",
+        "type": "donut",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Endorsements",
+            "values": [
+              22
+            ],
+            "drillDown": [
+              {
+                "field": "category",
+                "operator": "eq",
+                "value": "Endorsements"
+              }
+            ]
+          },
+          {
+            "label": "Coverage Limits",
+            "values": [
+              21
+            ],
+            "drillDown": [
+              {
+                "field": "category",
+                "operator": "eq",
+                "value": "Coverage Limits"
+              }
+            ]
+          },
+          {
+            "label": "Missing Coverage",
+            "values": [
+              18
+            ],
+            "drillDown": [
+              {
+                "field": "category",
+                "operator": "eq",
+                "value": "Missing Coverage"
+              }
+            ]
+          },
+          {
+            "label": "Documentation",
+            "values": [
+              16
+            ],
+            "drillDown": [
+              {
+                "field": "category",
+                "operator": "eq",
+                "value": "Documentation"
+              }
+            ]
+          },
+          {
+            "label": "Carrier Rating",
+            "values": [
+              6
+            ],
+            "drillDown": [
+              {
+                "field": "category",
+                "operator": "eq",
+                "value": "Carrier Rating"
+              }
+            ]
+          },
+          {
+            "label": "Expired Coverage",
+            "values": [
+              6
+            ],
+            "drillDown": [
+              {
+                "field": "category",
+                "operator": "eq",
+                "value": "Expired Coverage"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "category"
+      },
+      {
+        "key": "monthly",
+        "title": "Monthly waiver trend",
+        "type": "line",
+        "seriesNames": [
+          "Waivers added"
+        ],
+        "points": [
+          {
+            "label": "Dec 25",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2025-12-01",
+                "valueTo": "2025-12-31"
+              }
+            ]
+          },
+          {
+            "label": "Jan 26",
+            "values": [
+              4
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-01-01",
+                "valueTo": "2026-01-31"
+              }
+            ]
+          },
+          {
+            "label": "Feb 26",
+            "values": [
+              0
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-02-01",
+                "valueTo": "2026-02-28"
+              }
+            ]
+          },
+          {
+            "label": "Mar 26",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-03-01",
+                "valueTo": "2026-03-31"
+              }
+            ]
+          },
+          {
+            "label": "Apr 26",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-04-01",
+                "valueTo": "2026-04-30"
+              }
+            ]
+          },
+          {
+            "label": "May 26",
+            "values": [
+              10
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-05-01",
+                "valueTo": "2026-05-31"
+              }
+            ]
+          },
+          {
+            "label": "Jun 26",
+            "values": [
+              14
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-06-01",
+                "valueTo": "2026-06-30"
+              }
+            ]
+          },
+          {
+            "label": "Jul 26",
+            "values": [
+              15
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-07-01",
+                "valueTo": "2026-07-31"
+              }
+            ]
+          },
+          {
+            "label": "Aug 26",
+            "values": [
+              10
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-08-01",
+                "valueTo": "2026-08-31"
+              }
+            ]
+          },
+          {
+            "label": "Sep 26",
+            "values": [
+              7
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-09-01",
+                "valueTo": "2026-09-30"
+              }
+            ]
+          },
+          {
+            "label": "Oct 26",
+            "values": [
+              8
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-10-01",
+                "valueTo": "2026-10-31"
+              }
+            ]
+          },
+          {
+            "label": "Nov 26",
+            "values": [
+              13
+            ],
+            "drillDown": [
+              {
+                "field": "addedDate",
+                "operator": "between",
+                "value": "2026-11-01",
+                "valueTo": "2026-11-30"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "addedDate"
+      },
+      {
+        "key": "topVendors",
+        "title": "Top vendors by waivers",
+        "type": "hbar",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Hollis HVAC Co.",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Hollis HVAC Co."
+              }
+            ]
+          },
+          {
+            "label": "Valencia Excavation Co.",
+            "values": [
+              3
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Valencia Excavation Co."
+              }
+            ]
+          },
+          {
+            "label": "Calloway Roofing LLC",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Calloway Roofing LLC"
+              }
+            ]
+          },
+          {
+            "label": "Donovan Freight Co.",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Donovan Freight Co."
+              }
+            ]
+          },
+          {
+            "label": "Donovan Retail Tenant Group",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Donovan Retail Tenant Group"
+              }
+            ]
+          },
+          {
+            "label": "Fairway Courier Inc.",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Fairway Courier Inc."
+              }
+            ]
+          },
+          {
+            "label": "Fairway Painting Co.",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Fairway Painting Co."
+              }
+            ]
+          },
+          {
+            "label": "McAllister Freight Group",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "McAllister Freight Group"
+              }
+            ]
+          },
+          {
+            "label": "Nash Painting Co.",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Nash Painting Co."
+              }
+            ]
+          },
+          {
+            "label": "Nash Plumbing Co.",
+            "values": [
+              2
+            ],
+            "drillDown": [
+              {
+                "field": "vendorName",
+                "operator": "eq",
+                "value": "Nash Plumbing Co."
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "vendorName"
+      },
+      {
+        "key": "byStatus",
+        "title": "Waiver status distribution",
+        "type": "donut",
+        "seriesNames": [
+          "Records"
+        ],
+        "points": [
+          {
+            "label": "Active",
+            "values": [
+              61
+            ],
+            "drillDown": [
+              {
+                "field": "waiverStatus",
+                "operator": "eq",
+                "value": "Active"
+              }
+            ]
+          },
+          {
+            "label": "Expired",
+            "values": [
+              23
+            ],
+            "drillDown": [
+              {
+                "field": "waiverStatus",
+                "operator": "eq",
+                "value": "Expired"
+              }
+            ]
+          },
+          {
+            "label": "Future",
+            "values": [
+              5
+            ],
+            "drillDown": [
+              {
+                "field": "waiverStatus",
+                "operator": "eq",
+                "value": "Future"
+              }
+            ]
+          }
+        ],
+        "format": "number",
+        "drillField": "waiverStatus"
+      }
+    ],
+    "reportId": "waived-deficiencies",
+    "reportName": "Waived Deficiency Report",
+    "totalRecords": 89,
+    "kpis": [
+      {
+        "key": "total",
+        "label": "Total waived deficiencies",
+        "icon": "verified_user",
+        "value": 89,
+        "display": "89",
+        "format": "number",
+        "tone": "info"
+      },
+      {
+        "key": "active",
+        "label": "Active waivers",
+        "icon": "task_alt",
+        "value": 61,
+        "display": "61",
+        "format": "number",
+        "tone": "good",
+        "drillDown": [
+          {
+            "field": "waiverStatus",
+            "operator": "eq",
+            "value": "Active"
+          }
+        ]
+      },
+      {
+        "key": "expiring",
+        "label": "Expiring ≤ 30 days",
+        "icon": "event",
+        "value": 4,
+        "display": "4",
+        "format": "number",
+        "tone": "warn",
+        "drillDown": [
+          {
+            "field": "daysUntilExpiry",
+            "operator": "between",
+            "value": "0",
+            "valueTo": "30"
+          }
+        ]
+      },
+      {
+        "key": "expired",
+        "label": "Expired waivers",
+        "icon": "event_busy",
+        "value": 23,
+        "display": "23",
+        "format": "number",
+        "tone": "bad",
+        "drillDown": [
+          {
+            "field": "waiverStatus",
+            "operator": "eq",
+            "value": "Expired"
+          }
+        ]
+      },
+      {
+        "key": "vendors",
+        "label": "Vendors with waivers",
+        "icon": "storefront",
+        "value": 73,
+        "display": "73",
+        "format": "number",
+        "tone": "neutral"
+      }
+    ],
+    "filterSummary": "All records",
+    "sourceRule": "All deficiency waivers. Waiver status: Active when today is between the effective and expiry dates, Future when not yet effective, Expired after the expiry date.",
+    "generatedAt": "2026-11-30T12:30:38.8524747Z",
+    "isDemoData": true
+  }
+}

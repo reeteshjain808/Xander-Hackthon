@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "rd.session",
+      "value": "CfDJ8HQFjPaqkBhJpeVlrwNlhnsovIt0qMd9PnaPhVtFukXsdQMtpsDxUowwqObrlpVmw8k7vGKm-T2DrQj0wg4nkcNia6EzttznzRuJWx0uW28_s2j-sEMA4ax_8VajtCo9NoqLPJnG6928Z2fYcJLoO5CWVrsjipQ3JKeKp1iVJFhU2-rvNdUsACSg-G20GPY0InXvQPMaAxKuc8H-PjnopTajMsTd0pF8RUuVfIRdZL6OabV3KZNBAAwxq3IqyWLJ4SqvnBo1JRmN_OlSde1N9hmVQt5K88jNHtP0HBbMH_womUOwyn0M0-DeetsNdLYM0HfsJAYjdRBUoqkeU5H_b8YHdzUgXR1uUveFHcVmUszPA1XuEGTrba9MkXe6CkY3nA20VLGSk1ePi4QOwTbb2m5DHf1l_iAuNV6U8jOzS1hYoNGXT0F3Hp3a9HlYTROZoUcxKhbj8BYAal-0obIc8RJapAq_0E2I96HHUAsctpKi7F56AHCTzw5K7XeOtatYT7JWYyCJCJ6dnROzdGJ2PxjAcsLwnpYTRFGMk4QtKU0Jv8QFnLv3ima1iWMoJJTYHPdB-rwyQqy3hdtU5nEiCFZXhfnf6AQlELqaRBf5i_2-8DWCDPvJUDs4aqENV2-OfW4yWIOcsIxmqHEq3BQP2M-kb0Cr0wvwJZCW-fWpoGkAoSsPKqNeFtNT2CF5LNxHEU7bmItvuXfgWZxTyjaOb80",
+      "domain": "localhost",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    }
+  ],
+  "origins": []
+}
