@@ -306,6 +306,9 @@ export interface BusinessUnitStat {
   nonCompliantVendors: number;
   waivedDeficiencies: number;
   complianceRate: number;
+  highRisk: number;
+  lowRisk: number;
+  riskFree: number;
 }
 
 export interface DashboardSummary {
@@ -339,4 +342,26 @@ export interface ExportRequest {
 
 export function emptyQuery(pageSize = 25): ReportQuery {
   return { search: null, filters: [], sort: [], page: 1, pageSize };
+}
+
+/** A suggested AI search question. kind: "predefined" (curated), "data" (built from current report data) or "recent". */
+export interface AiSuggestion {
+  text: string;
+  reportId?: string | null;
+  reportName?: string | null;
+  kind: 'predefined' | 'data' | 'recent';
+  reason?: string | null;
+}
+
+export interface AiSuggestionGroup {
+  reportId: string;
+  reportName: string;
+  icon: string;
+  suggestions: AiSuggestion[];
+}
+
+export interface AiSuggestions {
+  predefined: AiSuggestionGroup[];
+  data: AiSuggestion[];
+  recent: AiSuggestion[];
 }

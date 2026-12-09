@@ -1,0 +1,23 @@
+[
+  { "id": "intro", "label": "", "caption": "", "speech": "Insight Reports is an AI-powered insurance reporting dashboard. Everything you'll see is the real, running application." },
+  { "id": "login1", "label": "Sign in", "caption": "A modern AI-themed login page. Sign-in is real: credentials are checked by the ASP.NET Core API.", "speech": "It opens on a modern, AI-themed login page. Sign-in is real: credentials are checked by the A S P dot NET Core A P I." },
+  { "id": "login2", "label": "Sign in", "caption": "Validation, Remember me and Forgot password are built in. Passwords are stored only as salted hashes.", "speech": "The form validates input, supports remember me and forgot password, and passwords are stored only as salted hashes." },
+  { "id": "dash1", "label": "Dashboard", "caption": "Live KPIs from SQL Server. Each card opens its report with the matching filter.", "speech": "The dashboard shows live KPIs from SQL Server. Each card opens its report with the matching filter." },
+  { "id": "dash2", "label": "Dashboard", "caption": "12-month trends and compliance rate, plus statistics for every business unit.", "speech": "Below are twelve-month trends, the compliance rate, and statistics for every business unit." },
+  { "id": "rep1", "label": "Report 1 of 4", "caption": "Insurance Default Report: accounts past their notice period, one row per outstanding deficiency.", "speech": "Report one, Insurance Default: accounts past their notice period, with one row per outstanding deficiency." },
+  { "id": "rep2a", "label": "Report 2 of 4", "caption": "Active Account Report: every insured account with its legacy status.", "speech": "Report two, Active Account: every insured account, with its legacy status." },
+  { "id": "rep2b", "label": "Report 2 of 4", "caption": "Report Data: server-side paging, sorting and resizable, reorderable columns.", "speech": "The Report Data tab pages and sorts on the server, with resizable, reorderable columns." },
+  { "id": "rep3", "label": "Report 3 of 4", "caption": "Compliance Report: a vendor is non-compliant when an unwaived Major deficiency exists.", "speech": "Report three, Compliance: a vendor is non-compliant when it has a major deficiency that is not waived." },
+  { "id": "drill", "label": "Drill-down", "caption": "Click any chart or KPI to jump straight to the matching records.", "speech": "Click any chart or KPI to jump straight to the matching records." },
+  { "id": "rep4", "label": "Report 4 of 4", "caption": "Waived Deficiency Report: active, future and expired waivers.", "speech": "Report four, Waived Deficiency: active, future and expired waivers." },
+  { "id": "filter", "label": "Filters", "caption": "Quick filters update the KPIs, charts, data and AI analysis together.", "speech": "Quick filters update the KPIs, charts, data and AI analysis together." },
+  { "id": "ai1", "label": "AI analysis", "caption": "AI Analysis summarises exactly these filtered records. Shown in demo mode: no Anthropic API key is configured.", "speech": "The AI Analysis tab summarizes exactly these filtered records. This server runs in demo mode, without an Anthropic API key." },
+  { "id": "ai2", "label": "AI assistant", "caption": "Ask in plain English. The request becomes a validated query; the AI never writes SQL.", "speech": "Ask in plain English. Each request becomes a validated query, and the AI never writes SQL." },
+  { "id": "ai3", "label": "AI assistant", "caption": "Follow-up questions refine the previous answer.", "speech": "Follow-up questions refine the previous answer." },
+  { "id": "voice", "label": "Voice search", "caption": "Browser speech recognition fills an editable text box. Typed here: a screen recording cannot capture a microphone.", "speech": "Voice search uses the browser's speech recognition to fill an editable text box. Here it's typed, because a recording can't capture a microphone." },
+  { "id": "dl1", "label": "Downloads", "caption": "Downloads follow the current filters, sort and columns: Excel, PDF and CSV.", "speech": "Downloads follow the current filters, sort and columns." },
+  { "id": "dl2", "label": "Downloaded", "caption": "Report data in Excel: {file}", "speech": "Report data in Excel." },
+  { "id": "dl3", "label": "Downloaded", "caption": "Report analytics as PDF (KPIs, charts, AI observations): {file}", "speech": "Analytics as a PDF, with KPIs, charts and AI observations." },
+  { "id": "dl4", "label": "Downloaded", "caption": "Report data as CSV: {file}", "speech": "And the data as CSV." },
+  { "id": "outro", "label": "", "caption": "", "speech": "Insight Reports: four focused reports, analytics you can drill into, and AI answers grounded in your data. Secure, and ready for I I S." }
+]

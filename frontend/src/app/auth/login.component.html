@@ -1,32 +1,9 @@
 <div class="login" [class.reduced]="reducedMotion">
+  <!-- Animated, theme-coloured background (decorative; behind all content) -->
+  <app-ai-backdrop class="login-bg" />
+
   <!-- ======================= Showcase panel ======================= -->
   <section class="showcase" aria-label="About Insight Reports">
-    <div class="glow g1" aria-hidden="true"></div>
-    <div class="glow g2" aria-hidden="true"></div>
-    <svg class="network" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="lk" x1="0" x2="1"><stop offset="0" stop-color="#8b7bff" stop-opacity=".0" /><stop offset=".5" stop-color="#8b7bff" stop-opacity=".55" /><stop offset="1" stop-color="#22d3ee" stop-opacity=".0" /></linearGradient>
-      </defs>
-      <g class="links">
-        <path d="M60 140 L230 210 L410 120 L620 230 L760 160" />
-        <path d="M30 420 L190 360 L360 470 L560 380 L780 470" />
-        <path d="M90 760 L260 640 L470 720 L650 610 L790 700" />
-        <path d="M230 210 L190 360 L260 640" />
-        <path d="M410 120 L360 470 L470 720" />
-        <path d="M620 230 L560 380 L650 610" />
-      </g>
-      <g class="flows">
-        <path class="flow f1" d="M60 140 L230 210 L410 120 L620 230 L760 160" />
-        <path class="flow f2" d="M30 420 L190 360 L360 470 L560 380 L780 470" />
-        <path class="flow f3" d="M90 760 L260 640 L470 720 L650 610 L790 700" />
-      </g>
-      <g class="nodes">
-        @for (n of [[60,140],[230,210],[410,120],[620,230],[760,160],[30,420],[190,360],[360,470],[560,380],[780,470],[90,760],[260,640],[470,720],[650,610],[790,700]]; track $index) {
-          <circle [attr.cx]="n[0]" [attr.cy]="n[1]" r="3.2" [style.animation-delay.s]="$index * 0.37" />
-        }
-      </g>
-    </svg>
-
     <div class="showcase-inner">
       <header class="brand">
         <div class="logo"><mat-icon>insights</mat-icon></div>
@@ -34,61 +11,8 @@
         <span class="ai-live" role="status"><span class="dot"></span>AI Intelligence Active</span>
       </header>
 
-      <div class="pitch">
-        <h1>Smarter Insurance Intelligence.<br /><span class="grad">Powered by AI.</span></h1>
-        <p>Turn insurance defaults, account activity, vendor compliance and waived deficiencies into clear, actionable insight — with natural-language questions, interactive analytics and one-click reporting.</p>
-      </div>
-
-      <!-- Product preview: illustrative sample figures, clearly labelled -->
-      <figure class="preview" aria-label="Illustrative dashboard preview with sample figures">
-        <div class="pv-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="pv-title">Insight Reports · Overview</span>
-          <span class="pv-tag">Sample preview</span>
-        </div>
-        <div class="pv-kpis">
-          <div class="pv-kpi"><span class="k-label"><mat-icon>report</mat-icon>Insurance Defaults</span><strong>141</strong><span class="k-trend down">−8% vs last month</span></div>
-          <div class="pv-kpi"><span class="k-label"><mat-icon>how_to_reg</mat-icon>Active Accounts</span><strong>368</strong><span class="k-trend up">+28 this month</span></div>
-          <div class="pv-kpi"><span class="k-label"><mat-icon>verified</mat-icon>Compliance Rate</span><strong>79.6%</strong><span class="k-trend up">+3.4 pts</span></div>
-          <div class="pv-kpi"><span class="k-label"><mat-icon>verified_user</mat-icon>Waived Deficiencies</span><strong>89</strong><span class="k-trend">61 active</span></div>
-        </div>
-        <div class="pv-charts">
-          <div class="pv-chart line-card">
-            <span class="c-title">Compliance trend</span>
-            <svg viewBox="0 0 220 80" aria-hidden="true">
-              <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".45" /><stop offset="1" stop-color="#7c5cff" stop-opacity="0" /></linearGradient></defs>
-              <path class="grid" d="M0 20 H220 M0 40 H220 M0 60 H220" />
-              <path class="area" d="M0 62 C20 58 30 50 45 52 S70 40 85 44 S110 30 125 34 S150 22 165 26 S195 12 220 10 V80 H0 Z" fill="url(#area)" />
-              <path class="line" d="M0 62 C20 58 30 50 45 52 S70 40 85 44 S110 30 125 34 S150 22 165 26 S195 12 220 10" />
-              <circle class="pt" cx="220" cy="10" r="3.5" />
-            </svg>
-          </div>
-          <div class="pv-chart donut-card">
-            <span class="c-title">Vendor compliance</span>
-            <svg viewBox="0 0 80 80" aria-hidden="true">
-              <circle cx="40" cy="40" r="28" class="track" />
-              <circle cx="40" cy="40" r="28" class="arc ok" pathLength="100" stroke-dasharray="79.6 100" />
-              <circle cx="40" cy="40" r="28" class="arc bad" pathLength="100" stroke-dasharray="20.4 100" stroke-dashoffset="-79.6" />
-              <text x="40" y="44" text-anchor="middle">80%</text>
-            </svg>
-          </div>
-          <div class="pv-chart bar-card">
-            <span class="c-title">Defaults by unit</span>
-            <div class="bars" aria-hidden="true">
-              @for (h of [62, 88, 46, 74, 38, 56]; track $index) { <i [style.height.%]="h" [style.animation-delay.s]="0.1 * $index"></i> }
-            </div>
-          </div>
-        </div>
-      </figure>
-
-      <div class="insight" aria-live="polite">
-        <div class="ai-avatar"><mat-icon>auto_awesome</mat-icon></div>
-        <div class="insight-body">
-          <span class="insight-label">AI insight</span>
-          @let i = insight();
-          <p class="insight-text" [attr.data-key]="insightIndex()"><mat-icon>{{ i.icon }}</mat-icon>{{ i.text }}</p>
-        </div>
-      </div>
+      <!-- Five rotating highlights, each with its own background, heading and visual -->
+      <app-login-carousel />
 
       <ul class="trust" aria-label="Platform safeguards">
         <li><mat-icon>lock</mat-icon>Encrypted sessions</li>

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { defaultLayout, moveColumnByKey } from '../../core/column-layout';
 import { ColumnLayoutItem, SortSpec } from '../../core/models';
 import { COLUMNS, ROWS, stubCanvas } from '../../testing/fixtures';
-import { ReportGridComponent } from './report-grid.component';
+import { ReportGridComponent, headerMinWidth } from './report-grid.component';
 
 describe('ReportGridComponent', () => {
   beforeAll(() => stubCanvas());
@@ -38,9 +38,17 @@ describe('ReportGridComponent', () => {
     await render(moveColumnByKey(defaultLayout(COLUMNS), 'expirationDate', 'vendorName'));
     expect(headers()).toEqual(['Expiration Date', 'Vendor Name', 'Vendor Number', 'Compliance Status']);
     const cols = Array.from(el.querySelectorAll('colgroup col')) as HTMLElement[];
-    expect(cols.map((c) => c.style.width)).toEqual(['130px', '220px', '150px', '150px']);
+    // Layout widths, raised where needed so the longest header word fits (headers wrap only between words).
+    const expected = [['Expiration Date', 130], ['Vendor Name', 220], ['Vendor Number', 150], ['Compliance Status', 150]] as const;
+    expect(cols.map((c) => c.style.width)).toEqual(expected.map(([h, w]) => Math.max(w, headerMinWidth(h)) + 'px'));
     expect(el.querySelectorAll('tbody tr')).toHaveLength(2);
     expect(el.querySelector('tbody td .chip')?.textContent?.trim()).toBe('Non-Compliant');
+  });
+
+  it('never makes a column narrower than its longest header word plus the header controls', () => {
+    expect(headerMinWidth('Outstanding Deficiencies')).toBe(headerMinWidth('Deficiencies'));
+    expect(headerMinWidth('Deficiencies')).toBeGreaterThan(headerMinWidth('Unit'));
+    expect(headerMinWidth('Insured / Account')).toBe(headerMinWidth('Account'));
   });
 
   it('cycles sort asc → desc → none when a header is clicked', async () => {

@@ -86,12 +86,12 @@ import { AiResultComponent } from '../shared/ai-result.component';
     .stage { padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 16px; }
     .unsupported { text-align: center; mat-icon { font-size: 44px; width: 44px; height: 44px; color: var(--rd-muted); } h3 { margin: 6px 0 2px; } }
     .mic-btn { position: relative; width: 104px; height: 104px; border-radius: 50%; border: 0; cursor: pointer; color: white;
-      background: linear-gradient(135deg, #7c5cff, #22d3ee); box-shadow: 0 10px 30px rgba(124, 92, 255, .35); display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--rd-brand-1), var(--rd-brand-2)); box-shadow: 0 10px 30px color-mix(in srgb, var(--rd-brand-1) 35%, transparent); display: grid; place-items: center;
       mat-icon { font-size: 44px; width: 44px; height: 44px; position: relative; z-index: 1; }
       &:focus-visible { outline: 3px solid var(--rd-primary); outline-offset: 4px; }
-      &.listening { background: linear-gradient(135deg, #ef4472, #f59e0b); } }
+      &.listening { background: linear-gradient(135deg, var(--rd-chart-bad), var(--rd-chart-warn)); } }
     .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; opacity: 0; }
-    .listening .ring { animation: ripple 1.6s infinite; color: #ef4472; } .listening .r2 { animation-delay: .8s; }
+    .listening .ring { animation: ripple 1.6s infinite; color: var(--rd-chart-bad); } .listening .r2 { animation-delay: .8s; }
     @keyframes ripple { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(1.7); opacity: 0; } }
     .status { font-size: 15px; } .bad { color: var(--rd-bad); }
     .interim { font-size: 18px; color: var(--rd-muted); font-style: italic; }

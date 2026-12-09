@@ -125,10 +125,37 @@ public class ColumnsController(IColumnPreferenceService prefs) : ApiControllerBa
         OkResponse(await prefs.ResetAsync(reportId, ct), "Column layout reset to default.");
 }
 
+/// <summary>Per-user theme settings (active theme and custom themes), validated and stored server-side for the signed-in user.</summary>
+[Route("api/preferences")]
+public class PreferencesController(IThemePreferenceService themes, IDashboardChartService charts) : ApiControllerBase
+{
+    /// <summary>Which charts the dashboard shows. The same for every user.</summary>
+    [HttpGet("dashboard-charts")]
+    public async Task<ActionResult<ApiResponse<DashboardChartsDto>>> GetDashboardCharts(CancellationToken ct) => OkResponse(await charts.GetAsync(ct));
+
+    /// <summary>Changes the dashboard charts for every user. Administrators only.</summary>
+    [HttpPut("dashboard-charts")]
+    [Authorize(Roles = "Administrator")]
+    public async Task<ActionResult<ApiResponse<DashboardChartsDto>>> SaveDashboardCharts([FromBody] DashboardChartsDto request, CancellationToken ct) =>
+        OkResponse(await charts.SaveAsync(request, ct), "Dashboard charts saved.");
+
+    [HttpGet("theme")]
+    public async Task<ActionResult<ApiResponse<ThemePreferencesDto>>> GetTheme(CancellationToken ct) => OkResponse(await themes.GetAsync(ct));
+
+    [HttpPut("theme")]
+    public async Task<ActionResult<ApiResponse<ThemePreferencesDto>>> SaveTheme([FromBody] ThemePreferencesDto request, CancellationToken ct) =>
+        OkResponse(await themes.SaveAsync(request, ct), "Theme settings saved.");
+}
+
 /// <summary>Natural-language report assistant and data-grounded insights.</summary>
 [Route("api/ai")]
-public class AiController(IAiAssistantService assistant, IReportAiAnalysisService analysis, IAiProviderResolver providers) : ApiControllerBase
+public class AiController(IAiAssistantService assistant, IReportAiAnalysisService analysis, IAiProviderResolver providers, IAiSuggestionService suggestions) : ApiControllerBase
 {
+    /// <summary>Suggested questions: curated ones per report, ones built from current report data (each checked to be answerable) and the user's recent questions.</summary>
+    [HttpGet("suggestions")]
+    public async Task<ActionResult<ApiResponse<AiSuggestionsResponse>>> Suggestions([FromQuery] string? reportId, CancellationToken ct) =>
+        OkResponse(await suggestions.GetAsync(string.IsNullOrWhiteSpace(reportId) ? null : reportId, ct));
+
     /// <summary>Translates a question into a validated report query, runs it, and returns rows, analytics and insights.</summary>
     [HttpPost("query")]
     [EnableRateLimiting("ai")]

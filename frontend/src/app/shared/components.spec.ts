@@ -87,3 +87,14 @@ describe('FilterBarComponent', () => {
     vi.useRealTimers();
   });
 });
+
+describe('chart colours', () => {
+  it('uses theme variables for the palette and adds transparency to resolved colours', async () => {
+    const { CHART_COLORS, withAlpha } = await import('./chart.component');
+    expect(CHART_COLORS[0]).toBe('var(--rd-chart-1)');
+    expect(CHART_COLORS).toHaveLength(10);
+    expect(withAlpha('rgb(37, 99, 235)', 0.13)).toBe('rgba(37, 99, 235, 0.13)');
+    expect(withAlpha('#2563eb', 0.5)).toBe('#2563eb80');
+    expect(withAlpha('hsl(10 50% 50%)', 0.5)).toBe('hsl(10 50% 50%)');
+  });
+});

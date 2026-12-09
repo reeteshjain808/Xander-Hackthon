@@ -8,7 +8,7 @@ namespace ReportingDashboard.Tests;
 public class ApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
     private readonly HttpClient _client = factory.CreateAuthenticatedClient();
-    private static readonly string[] Reports = ["insurance-default", "active-accounts", "compliance", "waived-deficiencies"];
+    private static readonly string[] Reports = ["insurance-default", "active-accounts", "compliance", "waived-deficiencies", "vendor-risk"];
 
     private static async Task<JsonNode> Data(HttpResponseMessage res)
     {
@@ -18,7 +18,7 @@ public class ApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
-    public async Task Lists_the_four_reports_with_record_counts()
+    public async Task Lists_the_reports_with_record_counts()
     {
         var arr = (await Data(await _client.GetAsync("/api/reports"))).AsArray();
         Assert.Equal(Reports, arr.Select(r => r!["id"]!.GetValue<string>()));
@@ -30,6 +30,7 @@ public class ApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     [InlineData("active-accounts")]
     [InlineData("compliance")]
     [InlineData("waived-deficiencies")]
+    [InlineData("vendor-risk")]
     public async Task Each_report_loads_data_summary_analytics_and_ai_analysis(string id)
     {
         var meta = await Data(await _client.GetAsync($"/api/reports/{id}"));
@@ -137,7 +138,7 @@ public class ApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     {
         var dash = await Data(await _client.GetAsync("/api/dashboard/summary"));
         var cards = dash["cards"]!.AsArray();
-        Assert.Equal(5, cards.Count);
+        Assert.Equal(6, cards.Count);
         foreach (var c in cards)
         {
             var reportId = c!["reportId"]!.GetValue<string>();

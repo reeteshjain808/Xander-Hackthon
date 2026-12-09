@@ -12,7 +12,7 @@ public interface IReportCatalog
 }
 
 /// <summary>
-/// The four insurance reports. Selection rules follow the legacy ODS Pro SSRS reports:
+/// The insurance reports. Selection rules follow the legacy ODS Pro SSRS reports:
 /// <list type="bullet">
 /// <item>Insurance Default: InsPolicyMaster.InactSusWho = 'ACC' and today &gt;= InActSusDate + NOTICEPARAM.NCNSDays (by vendor type, else 'All'),
 /// joined to InsDeficiency/DeficiencyMaster/major-minor, waiver shown when today is within the waiver dates (spSQLRptDefaultSuppressDef).</item>
@@ -23,13 +23,13 @@ public interface IReportCatalog
 /// </summary>
 public sealed class ReportCatalog : IReportCatalog
 {
-    public const string InsuranceDefault = "insurance-default", ActiveAccounts = "active-accounts", Compliance = "compliance", WaivedDeficiencies = "waived-deficiencies";
+    public const string InsuranceDefault = "insurance-default", ActiveAccounts = "active-accounts", Compliance = "compliance", WaivedDeficiencies = "waived-deficiencies", VendorRisk = "vendor-risk";
 
     private readonly List<IReportDefinition> _reports;
 
     public ReportCatalog()
     {
-        _reports = [BuildDefault(), BuildActiveAccounts(), BuildCompliance(), BuildWaivers()];
+        _reports = [BuildDefault(), BuildActiveAccounts(), BuildCompliance(), BuildWaivers(), BuildVendorRisk()];
     }
 
     public IReadOnlyList<IReportDefinition> All => _reports;
@@ -432,6 +432,92 @@ public sealed class ReportCatalog : IReportCatalog
             MasterBusinessUnit = w.Deficiency.Insured.BusinessUnit.MasterBusinessUnit != null ? w.Deficiency.Insured.BusinessUnit.MasterBusinessUnit.Name : w.Deficiency.Insured.BusinessUnit.Name,
         }), (row, today) => row.DaysUntilExpiry = (int)(row.ExpirationDate.Date - today.Date).TotalDays);
     }
+
+    // ------------------------------------------------------------------ Vendor risk
+
+    private static IReportDefinition BuildVendorRisk()
+    {
+        var meta = new ReportMetadata
+        {
+            Id = VendorRisk,
+            Name = "Vendor Risk Report",
+            Category = "Insurance Compliance",
+            Icon = "shield",
+            Description = "Risk type for each active vendor: high risk, low risk, or risk-free, with the stored risk class and outstanding deficiencies.",
+            SourceRule = "Active accounts (not ARC/CRP). High risk: risk class High or Elevated, or a major deficiency that is not waived. Risk-free: risk class Low and no outstanding deficiency. Low risk: every other vendor.",
+            PrimaryDateColumn = "lastReviewedDate",
+            DefaultSortColumn = "outstandingDeficiencies",
+            DefaultSortDescending = true,
+            BusinessUnitColumn = "businessUnit",
+            StatusColumn = "riskType",
+            Keywords = ["vendor risk", "risk analysis", "risk type", "high risk", "low risk", "risk-free", "risk free", "risk class"],
+            SampleQuestions = ["Show high risk vendors", "Show low risk vendors", "Show risk-free vendors", "Analyze vendor risk"],
+            Columns =
+            [
+                S("vendorNumber", "Vendor Number", 130, true, false, "vendor no"),
+                S("vendorName", "Vendor Name", 230, true, true, "vendor", "insured"),
+                E("riskType", "Risk Type", RiskTypes.All, 130, true, "risk type", "high risk", "low risk", "risk-free", "risk free"),
+                E("riskClass", "Risk Class", ReferenceData.RiskClasses, 120, true, "risk class", "class"),
+                E("complianceStatus", "Compliance Status", ComplianceLabels.All, 150, true, "compliance", "status"),
+                N("outstandingDeficiencies", "Outstanding Deficiencies", 160, true, "outstanding", "deficiencies"),
+                N("majorDeficiencies", "Major Deficiencies", 140, false, "major"),
+                BusinessUnitCol(),
+                S("vendorType", "Vendor Type", 140, false, true, "vendor type", "trade"),
+                S("customerName", "Customer", 200, false, true, "customer", "client"),
+                D("certificateExpiration", "Certificate Expiration", 150, false, false, "expiration", "certificate"),
+                new ColumnDefinition { Key = "daysToExpiration", Header = "Days to Expiration", Type = ColumnType.Number, DefaultWidth = 130, DefaultVisible = false, DaysUntilColumn = "certificateExpiration", Aliases = ["days to expiration"], Description = "Days until the earliest certificate on file expires (negative = expired)." },
+                D("lastReviewedDate", "Last Reviewed", 130, false, false, "reviewed"),
+                E("accountStatus", "Account Status", [AccountStatusCodes.ActiveLabel, AccountStatusCodes.DefaultLabel, AccountStatusCodes.ReferralLabel, AccountStatusCodes.PendingLabel], 130, false),
+                MasterBuCol(),
+                S("state", "State", 80, false, true),
+            ],
+            Kpis =
+            [
+                new KpiDefinition { Key = "total", Label = "Vendors in view", Icon = "storefront" },
+                new KpiDefinition { Key = "high", Label = "High-risk vendors", Icon = "gpp_bad", Filters = [F("riskType", "eq", RiskTypes.High)], Tone = "bad", Description = "High or elevated risk class, or a major deficiency that is not waived." },
+                new KpiDefinition { Key = "low", Label = "Low-risk vendors", Icon = "gpp_maybe", Filters = [F("riskType", "eq", RiskTypes.Low)], Tone = "warn" },
+                new KpiDefinition { Key = "free", Label = "Risk-free vendors", Icon = "verified_user", Filters = [F("riskType", "eq", RiskTypes.Free)], Tone = "good", Description = "Low risk class and no outstanding deficiency." },
+                new KpiDefinition { Key = "highPct", Label = "High-risk share", Icon = "percent", Kind = KpiKind.Percent, Filters = [F("riskType", "eq", RiskTypes.High)], Format = "percent", Tone = "bad" },
+            ],
+            Charts =
+            [
+                new ChartDefinition { Key = "byType", Title = "Vendors by risk type", Type = "donut", Column = "riskType" },
+                new ChartDefinition { Key = "byClass", Title = "Stored risk class", Type = "donut", Column = "riskClass" },
+                new ChartDefinition { Key = "byBu", Title = "Vendors by business unit", Type = "bar", Column = "businessUnit", Top = 12 },
+                new ChartDefinition { Key = "topVendors", Title = "Vendors with the most outstanding deficiencies", Type = "hbar", Column = "vendorName", MetricColumn = "outstandingDeficiencies", MetricLabel = "Outstanding deficiencies", Top = 10 },
+            ],
+        };
+        return new ReportDefinition<VendorRiskRow>(meta, (db, today) => db.Insureds
+            .Where(i => i.StatusCode != AccountStatusCodes.Archived && i.StatusCode != AccountStatusCodes.Crp)
+            .Select(i => new VendorRiskRow
+            {
+                Id = i.Id,
+                VendorNumber = i.VendorNumber,
+                VendorName = i.Name,
+                VendorType = i.VendorType,
+                CustomerName = i.Customer!.Name,
+                BusinessUnit = i.BusinessUnit!.Name,
+                MasterBusinessUnit = i.BusinessUnit.MasterBusinessUnit != null ? i.BusinessUnit.MasterBusinessUnit.Name : i.BusinessUnit.Name,
+                ComplianceStatus = i.Deficiencies.Any(d => d.DeficiencyMaster!.Severity == "Major" && !d.Waivers.Any(w => w.EffectiveDate <= today && w.ExpirationDate >= today))
+                    ? ComplianceLabels.NonCompliant : ComplianceLabels.Compliant,
+                OutstandingDeficiencies = i.Deficiencies.Count(d => !d.Waivers.Any(w => w.EffectiveDate <= today && w.ExpirationDate >= today)),
+                MajorDeficiencies = i.Deficiencies.Count(d => d.DeficiencyMaster!.Severity == "Major" && !d.Waivers.Any(w => w.EffectiveDate <= today && w.ExpirationDate >= today)),
+                CertificateExpiration = i.Policies.Min(p => (DateTime?)p.ExpirationDate) ?? today,
+                AccountStatus = i.StatusCode == AccountStatusCodes.Active ? AccountStatusCodes.ActiveLabel
+                    : i.StatusCode == AccountStatusCodes.Default ? AccountStatusCodes.DefaultLabel
+                    : i.StatusCode == AccountStatusCodes.Referral ? AccountStatusCodes.ReferralLabel : AccountStatusCodes.PendingLabel,
+                LastReviewedDate = i.LastReviewedDate,
+                RiskClass = i.RiskClass,
+                State = i.State,
+                RiskType = (i.RiskClass == "High" || i.RiskClass == "Elevated"
+                        || i.Deficiencies.Any(d => d.DeficiencyMaster!.Severity == "Major" && !d.Waivers.Any(w => w.EffectiveDate <= today && w.ExpirationDate >= today)))
+                    ? RiskTypes.High
+                    : (i.RiskClass == "Low" && !i.Deficiencies.Any(d => !d.Waivers.Any(w => w.EffectiveDate <= today && w.ExpirationDate >= today)))
+                        ? RiskTypes.Free
+                        : RiskTypes.Low,
+            }),
+            (row, today) => row.DaysToExpiration = (int)(row.CertificateExpiration.Date - today.Date).TotalDays);
+    }
 }
 
 // ---- flat row types (one per report). Property names match column keys. ----
@@ -508,6 +594,27 @@ public sealed class ComplianceRow
     public string AccountStatus { get; set; } = "";
     public DateTime LastReviewedDate { get; set; }
     public string RiskClass { get; set; } = "";
+    public string State { get; set; } = "";
+}
+
+public sealed class VendorRiskRow
+{
+    public int Id { get; set; }
+    public string VendorNumber { get; set; } = "";
+    public string VendorName { get; set; } = "";
+    public string VendorType { get; set; } = "";
+    public string CustomerName { get; set; } = "";
+    public string BusinessUnit { get; set; } = "";
+    public string MasterBusinessUnit { get; set; } = "";
+    public string RiskType { get; set; } = "";
+    public string RiskClass { get; set; } = "";
+    public string ComplianceStatus { get; set; } = "";
+    public int OutstandingDeficiencies { get; set; }
+    public int MajorDeficiencies { get; set; }
+    public DateTime CertificateExpiration { get; set; }
+    public int DaysToExpiration { get; set; }
+    public string AccountStatus { get; set; } = "";
+    public DateTime LastReviewedDate { get; set; }
     public string State { get; set; } = "";
 }
 

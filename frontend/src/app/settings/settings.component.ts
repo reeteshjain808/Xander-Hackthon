@@ -8,13 +8,16 @@ import { AuthService } from '../core/auth.service';
 import { AiStatusService, NotifyService, errorMessage } from '../core/services';
 import { SpeechService } from '../core/speech.service';
 import { ConfirmDialogComponent, ModeBadgeComponent } from '../shared/ui.components';
+import { ThemeSettingsComponent } from './theme-settings.component';
 
 @Component({
   selector: 'app-settings',
-  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, ModeBadgeComponent],
+  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, ModeBadgeComponent, ThemeSettingsComponent],
   template: `
     <div class="page narrow">
-      <div class="page-header"><div><h1>Settings</h1><p>AI provider status, system health and demo data.</p></div></div>
+      <div class="page-header"><div><h1>Settings</h1><p>Theme, AI provider status, system health and demo data.</p></div></div>
+
+      <app-theme-settings />
 
       <section class="card card-pad">
         <h2><mat-icon>auto_awesome</mat-icon>AI provider</h2>
@@ -65,7 +68,7 @@ import { ConfirmDialogComponent, ModeBadgeComponent } from '../shared/ui.compone
     .note { font-size: 12.5px; }
     .howto { background: var(--rd-surface-2); border: 1px solid var(--rd-border); border-radius: 12px; padding: 12px 14px; font-size: 13px; ol { margin: 6px 0 0; padding-left: 18px; line-height: 1.7; } }
     .good { color: var(--rd-good); } .bad { color: var(--rd-bad); }
-    .danger { --mat-button-filled-container-color: var(--rd-bad); --mat-button-filled-label-text-color: #fff; }
+    .danger { --mat-button-filled-container-color: var(--rd-bad); --mat-button-filled-label-text-color: var(--rd-on-primary); }
     .sp { display: inline-block; margin-right: 6px; }
     .lock { font-size: 16px; width: 16px; height: 16px; vertical-align: -3px; }
   `],

@@ -2,7 +2,7 @@ import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import {
-  AiQueryResponse, AiStatus, ApiResponse, ColumnLayoutItem, ColumnPreferences, DashboardSummary, ExportRequest,
+  AiQueryResponse, AiStatus, AiSuggestions, ApiResponse, ColumnLayoutItem, ColumnPreferences, DashboardSummary, ExportRequest,
   AiConversationContext, PagedList, ReportAiAnalysis, ReportAnalytics, ReportFilters, ReportMetadata, ReportQuery, ReportRun, ReportSearchResult, ReportSummary,
   SaveReportRequest, SavedReport,
 } from './models';
@@ -52,6 +52,12 @@ export class ApiService {
 
   resetColumns(reportId: string): Observable<ColumnPreferences> {
     return this.http.delete<ApiResponse<ColumnPreferences>>(`${this.base}/columns/${encodeURIComponent(reportId)}`).pipe(this.unwrap());
+  }
+
+  /** Suggested questions: curated per report, built from current data (checked to be answerable) and the user's recent questions. */
+  aiSuggestions(reportId?: string | null): Observable<AiSuggestions> {
+    const params = reportId ? new HttpParams().set('reportId', reportId) : undefined;
+    return this.http.get<ApiResponse<AiSuggestions>>(`${this.base}/ai/suggestions`, { params }).pipe(this.unwrap());
   }
 
   aiQuery(text: string, source: 'ai' | 'voice' = 'ai', context?: AiConversationContext, pageSize = 25): Observable<AiQueryResponse> {

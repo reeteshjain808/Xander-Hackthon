@@ -78,7 +78,7 @@ export class AnalyticsChartComponent {
   readonly labels = computed(() => this.chart().points.map((p) => p.label));
   readonly series = computed<ChartSeries[]>(() => {
     const c = this.chart();
-    const colors = c.seriesNames.length > 1 ? ['#14b8a6', '#ef4472'] : [CHART_COLORS[0]];
+    const colors = c.seriesNames.length > 1 ? ['var(--rd-chart-good)', 'var(--rd-chart-bad)'] : [CHART_COLORS[0]];
     return c.seriesNames.map((name, i) => ({ label: name, data: c.points.map((p) => p.values[i] ?? 0), color: colors[i], fill: c.type === 'line' }));
   });
   readonly drillable = computed(() => this.chart().points.some((p) => p.drillDown?.length));

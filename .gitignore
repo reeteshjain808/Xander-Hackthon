@@ -23,3 +23,6 @@ appsettings.*.local.json
 .env
 *.zip*.zip
 /build/
+
+# Real connection strings and keys stay out of the repository (configure them on the server)
+backend/ReportingDashboard.API/appsettings.json

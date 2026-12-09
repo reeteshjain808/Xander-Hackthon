@@ -82,7 +82,7 @@ export interface ExportPick { format: ExportFormat; kind: ExportKind; }
       }
     </mat-menu>`,
   styles: [`.grp { font-size: 12px; font-weight: 700; padding: 8px 16px 0; } .grp.sep { border-top: 1px solid var(--rd-border); margin-top: 6px; padding-top: 10px; }
-    .hint { font-size: 11px; color: var(--rd-muted); padding: 0 16px 6px; } .x { color: #16a34a; } .p { color: #dc2626; } .sp { display: inline-block; margin-right: 6px; }`],
+    .hint { font-size: 11px; color: var(--rd-muted); padding: 0 16px 6px; } .x { color: var(--rd-good); } .p { color: var(--rd-bad); } .sp { display: inline-block; margin-right: 6px; }`],
 })
 export class ExportMenuComponent {
   readonly exporter = inject(ExportService);

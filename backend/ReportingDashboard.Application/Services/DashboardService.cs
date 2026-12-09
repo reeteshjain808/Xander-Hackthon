@@ -9,7 +9,7 @@ namespace ReportingDashboard.Application.Services;
 /// <summary>A clickable dashboard card: navigates to <see cref="ReportId"/> with <see cref="Filters"/> applied.</summary>
 public record DashboardCardDto(string Key, string Label, int Value, string Display, string Icon, string Tone, string ReportId, IReadOnlyList<FilterSpec> Filters, string? Hint);
 public record TrendSeriesDto(string Name, string ReportId, IReadOnlyList<decimal> Values, string Format);
-public record BusinessUnitStatDto(string BusinessUnit, string MasterBusinessUnit, int Defaults, int ActiveAccounts, int CompliantVendors, int NonCompliantVendors, int WaivedDeficiencies, decimal ComplianceRate);
+public record BusinessUnitStatDto(string BusinessUnit, string MasterBusinessUnit, int Defaults, int ActiveAccounts, int CompliantVendors, int NonCompliantVendors, int WaivedDeficiencies, decimal ComplianceRate, int HighRisk, int LowRisk, int RiskFree);
 public record ReportUsageDto(string ReportId, string ReportName, int Runs);
 public record ActivityDto(long Id, string Icon, string Title, string Detail, DateTime At, string ReportId, string Source);
 public record RecommendationDto(string Title, string Detail, string Severity, string Icon, string ReportId, ReportQuery Query, int Count);
@@ -70,6 +70,9 @@ public class DashboardService(IAppDbContext db, IReportCatalog catalog, IClock c
         var nonCompliant = await Count(ReportCatalog.Compliance, F("complianceStatus", "eq", ComplianceLabels.NonCompliant));
         var waived = await Count(ReportCatalog.WaivedDeficiencies);
         var activeWaivers = await Count(ReportCatalog.WaivedDeficiencies, F("waiverStatus", "eq", WaiverStatuses.Active));
+        var highRisk = await Count(ReportCatalog.VendorRisk, F("riskType", "eq", RiskTypes.High));
+        var lowRisk = await Count(ReportCatalog.VendorRisk, F("riskType", "eq", RiskTypes.Low));
+        var riskFree = await Count(ReportCatalog.VendorRisk, F("riskType", "eq", RiskTypes.Free));
         var vendors = compliant + nonCompliant;
         var rate = vendors == 0 ? 0 : Math.Round(compliant * 100m / vendors, 1);
 
@@ -80,6 +83,7 @@ public class DashboardService(IAppDbContext db, IReportCatalog catalog, IClock c
             new("compliant", "Compliant vendors", compliant, compliant.ToString("N0", Us), "verified", "good", ReportCatalog.Compliance, [F("complianceStatus", "eq", ComplianceLabels.Compliant)], $"{rate.ToString("0.#", Us)}% compliance rate"),
             new("nonCompliant", "Non-compliant vendors", nonCompliant, nonCompliant.ToString("N0", Us), "gpp_bad", "warn", ReportCatalog.Compliance, [F("complianceStatus", "eq", ComplianceLabels.NonCompliant)], "major deficiency not waived"),
             new("waived", "Waived deficiencies", waived, waived.ToString("N0", Us), "verified_user", "info", ReportCatalog.WaivedDeficiencies, [], $"{activeWaivers:N0} currently active"),
+            new("highRisk", "High-risk vendors", highRisk, highRisk.ToString("N0", Us), "shield", "bad", ReportCatalog.VendorRisk, [F("riskType", "eq", RiskTypes.High)], $"{lowRisk:N0} low risk · {riskFree:N0} risk-free"),
         };
 
         // ---- monthly trends (last 12 months) ----
@@ -115,13 +119,16 @@ public class DashboardService(IAppDbContext db, IReportCatalog catalog, IClock c
         var buCompliant = await Group(ReportCatalog.Compliance, "businessUnit", F("complianceStatus", "eq", ComplianceLabels.Compliant));
         var buNon = await Group(ReportCatalog.Compliance, "businessUnit", F("complianceStatus", "eq", ComplianceLabels.NonCompliant));
         var buWaived = await Group(ReportCatalog.WaivedDeficiencies, "businessUnit");
+        var buHigh = await Group(ReportCatalog.VendorRisk, "businessUnit", F("riskType", "eq", RiskTypes.High));
+        var buLow = await Group(ReportCatalog.VendorRisk, "businessUnit", F("riskType", "eq", RiskTypes.Low));
+        var buFree = await Group(ReportCatalog.VendorRisk, "businessUnit", F("riskType", "eq", RiskTypes.Free));
         var units = await db.BusinessUnits.AsNoTracking().Where(b => b.MasterBusinessUnitId != null)
             .Select(b => new { b.Name, Master = b.MasterBusinessUnit!.Name }).ToListAsync(ct);
         int G(List<GroupResult> g, string bu) => g.FirstOrDefault(x => x.Key == bu)?.Count ?? 0;
         var buStats = units.Select(u =>
         {
             var c = G(buCompliant, u.Name); var n = G(buNon, u.Name);
-            return new BusinessUnitStatDto(u.Name, u.Master, G(buDefaults, u.Name), G(buActive, u.Name), c, n, G(buWaived, u.Name), c + n == 0 ? 0 : Math.Round(c * 100m / (c + n), 1));
+            return new BusinessUnitStatDto(u.Name, u.Master, G(buDefaults, u.Name), G(buActive, u.Name), c, n, G(buWaived, u.Name), c + n == 0 ? 0 : Math.Round(c * 100m / (c + n), 1), G(buHigh, u.Name), G(buLow, u.Name), G(buFree, u.Name));
         }).OrderByDescending(b => b.ActiveAccounts).ToList();
 
         // ---- usage / history ----
@@ -184,6 +191,7 @@ public class DashboardService(IAppDbContext db, IReportCatalog catalog, IClock c
         await Add(ReportCatalog.Compliance, "Request renewal certificates", "{0} vendors have a certificate expiring within 30 days.", "warning", "event", F("daysToExpiration", "between", "0", "30"));
         await Add(ReportCatalog.WaivedDeficiencies, "Review waivers expiring soon", "{0} waivers expire within 30 days.", "warning", "verified_user", F("daysUntilExpiry", "between", "0", "30"));
         await Add(ReportCatalog.InsuranceDefault, "Escalate long-running defaults", "{0} default records have been in default for 90+ days.", "info", "hourglass_bottom", F("daysInDefault", "gte", "90"));
+        await Add(ReportCatalog.VendorRisk, "Review high-risk vendors", "{0} vendors are high risk: elevated or high risk class, or a major deficiency that is not waived.", "critical", "shield", F("riskType", "eq", RiskTypes.High));
         return list;
     }
 }

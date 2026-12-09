@@ -1,0 +1,164 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta name="ProgId" content="Word.Document">
+<title>Insight Reports - Proposal and Plan (Team Xander AI)</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: "Calibri", "Segoe UI", sans-serif; font-size: 11pt; color: #1F2937; line-height: 1.45; }
+  h1 { color: #1E1B4B; font-size: 26pt; margin-bottom: 4pt; }
+  h2 { color: #6D28D9; font-size: 18pt; border-bottom: 2px solid #6D28D9; padding-bottom: 3pt; margin-top: 22pt; }
+  h3 { color: #1E1B4B; font-size: 14pt; margin-top: 14pt; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0; }
+  th { background: #1E1B4B; color: #FFFFFF; text-align: left; padding: 6pt; border: 1px solid #CBD5E1; }
+  td { padding: 6pt; border: 1px solid #CBD5E1; vertical-align: top; }
+  .sub { color: #64748B; }
+  .note { background: #FEF3C7; border: 1px solid #D97706; padding: 8pt; color: #92400E; }
+  .high { color: #E11D48; font-weight: bold; }
+  .low { color: #D97706; font-weight: bold; }
+  .free { color: #0D9488; font-weight: bold; }
+  .box { background: #F5F3FF; border: 1px solid #C4B5FD; padding: 8pt; }
+</style>
+</head>
+<body>
+
+<h1>Insight Reports</h1>
+<p class="sub"><b>Team Xander AI</b> · Proposal and action plan (for presentation to the organization) · December 2026</p>
+
+<h2>1. Summary</h2>
+<p>Hello everyone, we are <b>Team Xander AI</b>. We have rebuilt the legacy ODS Pro SSRS insurance reports as a modern, interactive, AI-assisted dashboard called <b>Insight Reports</b>.</p>
+<ul>
+  <li>The legacy business rules are kept. What changes is how people reach the answer.</li>
+  <li>Five reports now live in one place: Insurance Default, Active Account, Compliance, Waived Deficiency and the new <b>Vendor Risk</b> report.</li>
+  <li>Questions can be typed in plain English or spoken. Answers come only from validated database queries.</li>
+  <li>Next step: <b>Email Notification</b>, which we can start soon.</li>
+</ul>
+
+<h2>2. Benefits over the legacy project</h2>
+<table>
+  <tr><th style="width:20%">Area</th><th style="width:38%">Legacy (ODS Pro SSRS)</th><th style="width:42%">Insight Reports</th></tr>
+  <tr><td>Finding an answer</td><td>Pick a report, set parameters, read rows</td><td>Type or speak in plain English (AI and Voice Search)</td></tr>
+  <tr><td>Exploring numbers</td><td>Mostly table-based</td><td>KPI cards and charts; one click opens the matching records</td></tr>
+  <tr><td>Vendor risk</td><td>No ready view of High, Low and Risk-free vendors</td><td>Dedicated report, dashboard section and direct AI questions</td></tr>
+  <tr><td>Analysis</td><td>Done by the reader</td><td>AI Analysis on every report: findings, risk indicators and recommendations</td></tr>
+  <tr><td>Columns and filters</td><td>Fixed layout per report</td><td>Show, hide, reorder and resize columns; filters and sorting; saved per user</td></tr>
+  <tr><td>Exports</td><td>Report output</td><td>Excel, PDF, CSV, JSON and print; with or without analytics</td></tr>
+  <tr><td>Charts</td><td>-</td><td>51 chart designs (30 modern and 21 bar types) and your own custom charts</td></tr>
+  <tr><td>Alerts</td><td>Someone has to remember to look</td><td>Email Notification (proposed next step)</td></tr>
+  <tr><td>Security</td><td>-</td><td>Hashed passwords, secure session, lockout, rate limits, authentication on every API</td></tr>
+</table>
+<p class="note"><b>Note:</b> We have not quoted any percentage of time or cost saved, because it has not been measured. The pilot will measure the real time saved.</p>
+
+<h2>3. Key features</h2>
+<ul>
+  <li><b>Dashboard:</b> KPI cards, 12-month trends, business unit statistics (3D columns) and a usage chart.</li>
+  <li><b>Five reports:</b> each with Overview, Data and AI Analysis tabs.</li>
+  <li><b>AI Assistant and Voice Search:</b> ask a question, then refine the result with follow-ups.</li>
+  <li><b>Chart Settings:</b> build custom charts by choosing the chart type, the data source (trend, business unit, usage, vendor risk) and the measures.</li>
+  <li><b>Exports:</b> Excel, PDF, CSV, JSON and print; every download is recorded in Report History.</li>
+</ul>
+
+<h3>Current demo data figures (real values captured on 30 November 2026)</h3>
+<table>
+  <tr><th>Indicator</th><th>Value</th></tr>
+  <tr><td>Insurance Default records</td><td>141 (49 insureds in default)</td></tr>
+  <tr><td>Total accounts / Active accounts</td><td>432 / 368</td></tr>
+  <tr><td>Compliant / Non-compliant vendors</td><td>293 / 75</td></tr>
+  <tr><td>Compliance rate</td><td>79.6%</td></tr>
+  <tr><td>Waived deficiencies</td><td>89 (61 currently active)</td></tr>
+</table>
+<p class="sub">These figures come from the seeded demo dataset, not from real production data.</p>
+
+<h2>4. Vendor risk analysis: who is high risk, low risk or risk-free</h2>
+<p>Every vendor falls into exactly one of three categories:</p>
+<table>
+  <tr><th style="width:18%">Category</th><th style="width:50%">Rule</th><th style="width:32%">What to do</th></tr>
+  <tr><td class="high">High Risk</td><td>Risk class <b>High</b> or <b>Elevated</b>, or a Major deficiency that has not been waived</td><td>Act first: review, follow up, escalate</td></tr>
+  <tr><td class="low">Low Risk</td><td>Neither high risk nor risk-free (minor or waived items remain)</td><td>Monitor: watch expiries and waivers</td></tr>
+  <tr><td class="free">Risk-free</td><td>Risk class <b>Low</b> and no outstanding deficiency</td><td>Maintain: nothing to chase</td></tr>
+</table>
+<h3>Where to see it</h3>
+<ul>
+  <li><b>Dashboard:</b> the "Vendor risk analysis" section shows the counts, a donut chart and a stacked bar by business unit. Clicking a slice or bar opens the matching vendors.</li>
+  <li><b>KPI card:</b> "High-risk vendors", with the low-risk and risk-free counts shown beneath.</li>
+  <li><b>Vendor Risk report:</b> each vendor with its category, business unit and risk class.</li>
+  <li><b>Through AI:</b> "Show high risk vendors", "Show low risk vendors", "Show risk-free vendors", "Analyze vendor risk". The AI Analysis adds a high-risk finding plus low-risk and risk-free observations.</li>
+</ul>
+<p class="sub">The AI never writes SQL. It produces a structured query, which the server validates before running it.</p>
+
+<h2>5. Email Notification plan (can start soon)</h2>
+<p class="note"><b>Current status:</b> Email Notification is not built yet. This is a proposed plan. The data behind every alert already exists in the reports, so work can begin straight away.</p>
+<h3>Proposed alerts</h3>
+<ul>
+  <li>Insurance certificates expiring within 30 days</li>
+  <li>Waivers expiring within 30 days</li>
+  <li>Accounts in default for more than 90 days</li>
+  <li>Vendors that newly become High Risk</li>
+  <li>Weekly summary of KPIs and vendor risk counts</li>
+</ul>
+<h3>How it would work</h3>
+<ol>
+  <li>A scheduled job checks the rules at set times.</li>
+  <li>The email is built from a template.</li>
+  <li>It is sent through the company mail server (SMTP).</li>
+  <li>Every send is logged, and the email links back to the filtered report.</li>
+</ol>
+<h3>Controls and security</h3>
+<ul>
+  <li>Each user chooses which alerts to receive and can opt out at any time.</li>
+  <li>Recipients only receive information they are already allowed to see.</li>
+  <li>A record of sent emails supports audit.</li>
+</ul>
+<h3>What we need</h3>
+<ul>
+  <li>Company mail server details (SMTP) and a sender address.</li>
+  <li>A list of pilot users and their roles.</li>
+</ul>
+
+<h2>6. Rollout plan</h2>
+<p class="sub">Durations are a proposal, to be agreed with the organization.</p>
+<table>
+  <tr><th style="width:18%">Phase</th><th style="width:18%">Duration (proposed)</th><th>Work</th></tr>
+  <tr><td><b>Phase 1: Pilot</b></td><td>Weeks 1-2</td><td>Add the Claude API key to switch on live AI answers; real users test the five reports; check the risk rules against legacy results.</td></tr>
+  <tr><td><b>Phase 2: Email Notification</b></td><td>Weeks 3-6</td><td>Build alerts, templates and user preferences; connect to the mail server; test with a small group.</td></tr>
+  <tr><td><b>Phase 3: Organization rollout</b></td><td>Weeks 7-8</td><td>Training and a short user guide; go live for all users; collect feedback and measure the time saved.</td></tr>
+</table>
+<h3>Success measures</h3>
+<ul>
+  <li>Pilot users can reach the right report by asking a question, without help.</li>
+  <li>Vendor risk categories match the legacy results.</li>
+  <li>Time to produce a report is measured before and after.</li>
+  <li>Email alerts arrive on time and users find them useful.</li>
+</ul>
+
+<h2>7. Limitations and cautions (stated honestly)</h2>
+<ul>
+  <li><b>AI is in demo mode:</b> until an Anthropic API key is added, a built-in rule-based parser interprets requests. Data still comes from the database.</li>
+  <li><b>Data:</b> the figures shown are demo data, not real production data.</li>
+  <li><b>Email Notification:</b> not built yet (planning stage).</li>
+  <li><b>Voice Search:</b> needs a microphone and the Edge or Chrome browser.</li>
+  <li><b>New charts and Vendor Risk code:</b> a full build and test run is still pending. It will be completed before the pilot.</li>
+</ul>
+
+<h2>8. Requests to the organization</h2>
+<ol>
+  <li>Approve the pilot.</li>
+  <li>Name the pilot users.</li>
+  <li>Provide the mail server (SMTP) details so Email Notification can start.</li>
+  <li>Approve the Claude API key so live AI answers can be switched on.</li>
+</ol>
+
+<h2>9. Talking points for the presentation</h2>
+<div class="box">
+  <p><b>Opening:</b> "Hello everyone, we are Team Xander AI."</p>
+  <p><b>Problem:</b> in the legacy reports it takes several steps to reach an answer, and there is no ready view of vendor risk.</p>
+  <p><b>Solution:</b> one dashboard, five reports, AI and voice, and Vendor Risk (High / Low / Risk-free).</p>
+  <p><b>Next:</b> Email Notification, the pilot and the rollout.</p>
+  <p><b>Closing:</b> "Thank you."</p>
+</div>
+
+<p class="sub">Companion files: Team_Xander_AI_Presentation.pptx (16 slides; the first says "Hello everyone", the last says "Thank you") and Team_Xander_AI_Plan_Hindi.doc.</p>
+
+</body>
+</html>

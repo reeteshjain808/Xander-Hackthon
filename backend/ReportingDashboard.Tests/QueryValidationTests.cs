@@ -12,9 +12,9 @@ public class QueryValidationTests
     private ReportMetadata Meta(string id) => _catalog.Get(id).Metadata;
 
     [Fact]
-    public void Catalog_has_exactly_the_four_insurance_reports()
+    public void Catalog_has_the_insurance_reports()
     {
-        Assert.Equal(["insurance-default", "active-accounts", "compliance", "waived-deficiencies"], _catalog.All.Select(r => r.Metadata.Id));
+        Assert.Equal(["insurance-default", "active-accounts", "compliance", "waived-deficiencies", "vendor-risk"], _catalog.All.Select(r => r.Metadata.Id));
         Assert.All(_catalog.All, r =>
         {
             Assert.NotEmpty(r.Metadata.Kpis);

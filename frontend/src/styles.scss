@@ -1,10 +1,13 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
 @use '@angular/material' as mat;
 
 /* ---------- Material 3 theme (light/dark via color-scheme) ---------- */
 html {
   color-scheme: light;
   @include mat.theme((
-    color: (primary: mat.$violet-palette, tertiary: mat.$cyan-palette, theme-type: color-scheme),
+    color: (primary: mat.$blue-palette, tertiary: mat.$cyan-palette, theme-type: color-scheme),
     typography: (plain-family: 'Inter, Roboto, "Segoe UI", sans-serif', brand-family: 'Inter, Roboto, "Segoe UI", sans-serif'),
     density: 0,
   ));
@@ -15,16 +18,8 @@ html.density-compact {
 }
 
 /* ---------- App design tokens ---------- */
+/* Shared tokens: status colours and shape. The same in every theme. */
 :root {
-  --rd-bg: light-dark(#f4f6fb, #0f1220);
-  --rd-surface: light-dark(#ffffff, #171b2e);
-  --rd-surface-2: light-dark(#f8f9fd, #1d2238);
-  --rd-border: light-dark(#e6e8f0, #2a3050);
-  --rd-text: light-dark(#1b1e2e, #e7e9f5);
-  --rd-muted: light-dark(#6b7088, #9aa0bd);
-  --rd-primary: light-dark(#5b43d6, #a99bff);
-  --rd-primary-soft: light-dark(#efeaff, #2a2550);
-  --rd-accent: light-dark(#0891b2, #4dd0e1);
   --rd-good: light-dark(#0f8a5f, #4ade80);
   --rd-good-bg: light-dark(#e3f6ee, #12322a);
   --rd-bad: light-dark(#c62845, #ff7b8f);
@@ -33,12 +28,170 @@ html.density-compact {
   --rd-warn-bg: light-dark(#fff3e0, #3a2a10);
   --rd-info: light-dark(#2563eb, #7cb3ff);
   --rd-info-bg: light-dark(#e8f0ff, #172a4a);
-  --rd-sidebar: light-dark(#151833, #0b0d1a);
-  --rd-sidebar-text: #c9cbe6;
+  /* Text on a primary-coloured background (primary is light in dark mode, so the text turns dark). */
+  --rd-on-primary: light-dark(#ffffff, #10131f);
+  /* Status colours used in charts (green = good, red = bad, amber = warning, blue = info). */
+  --rd-chart-good: #14b8a6;
+  --rd-chart-bad: #ef4472;
+  --rd-chart-warn: #f59e0b;
+  --rd-chart-info: #3b82f6;
   --rd-radius: 14px;
-  --rd-shadow: light-dark(0 1px 2px rgba(20, 24, 60, .06), 0 1px 2px rgba(0, 0, 0, .4));
-  --rd-shadow-lg: light-dark(0 8px 30px rgba(30, 35, 90, .08), 0 8px 30px rgba(0, 0, 0, .45));
   --rd-row-h: 44px;
+}
+
+/* Angle used by the animated gradient borders of the theme cards. */
+@property --rd-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+/*
+ * Themes. Each value is (light, dark) or a single value for both; the variant in use is chosen by the
+ * `color-scheme` in effect (html.dark-theme), and the theme by data-palette="<id>" on <html> (or on any element,
+ * e.g. a theme preview). Components use only these variables, so changing the theme restyles everything at once.
+ * Keys:
+ *   bg / surface / surface-2 / border ........ app backgrounds and lines        text / muted ...... text
+ *   primary / primary-soft / accent .......... buttons, links, highlights        shadow-color(-lg)  card shadows
+ *   sidebar(-top/-bottom) / sidebar-* ........ navigation                        brand-1/2/3 ...... logo, avatars, glows
+ *   chart-* .................................. chart colours
+ *   bd-* ..................................... animated sign-in background (gradient stops, glows, particles,
+ *                                              text and glass panels that sit on it)
+ */
+$rd-theme-defaults: (
+  sidebar-text: #c9cbe6, sidebar-strong: #ffffff, sidebar-hover: rgba(255, 255, 255, .07),
+  sidebar-warn: #fcd34d, sidebar-good: #86efac,
+  shadow-color: (rgba(20, 24, 60, .07), rgba(0, 0, 0, .40)),
+  shadow-color-lg: (rgba(30, 35, 90, .12), rgba(0, 0, 0, .50)),
+  bd-text: #eef0ff, bd-muted: #b9bedf, bd-good: #6ee7b7,
+  bd-glass: rgba(255, 255, 255, .07), bd-glass-border: rgba(255, 255, 255, .14), bd-panel: rgba(6, 9, 28, .5),
+  bd-line: rgba(255, 255, 255, .08), bd-sweep: rgba(255, 255, 255, .07), bd-shadow: rgba(2, 4, 18, .55),
+  /* Text on chart tooltips (the tooltip background, chart-tooltip, is dark in every preset). */
+  chart-tooltip-text: #f8fafc,
+);
+
+$rd-palettes: (
+  /* 1. AI Aurora: blue, purple and cyan aurora gradients (default). */
+  "aurora": (
+    bg: (#f3f5fc, #0b0f1f), surface: (#ffffff, #131833), surface-2: (#f7f8fe, #1a2042), border: (#e2e6f3, #283058),
+    text: (#171a2e, #e8eaf8), muted: (#626986, #9ba2c5),
+    primary: (#4357e8, #a3b1ff), primary-soft: (#e9edff, #222c5e), accent: (#0891b2, #4dd8ec),
+    sidebar: (#121637, #090c1d), sidebar-top: (#1b1d4f, #12133a), sidebar-bottom: (#0c1a3a, #071226), sidebar-accent: #a5b4fc,
+    brand-1: #6d5cff, brand-2: #22d3ee, brand-3: #3b82f6,
+    shadow-color: (rgba(40, 50, 140, .08), rgba(0, 0, 0, .45)),
+    chart-text: (#5d6383, #aeb4d2), chart-grid: (rgba(20, 24, 60, .07), rgba(255, 255, 255, .07)), chart-tooltip: (#171a2e, #262c52),
+    chart: (#5b5cf0, #14b8a6, #f59e0b, #ef4472, #06b6d4, #a855f7, #22c55e, #f97316, #3b82f6, #ec4899),
+    bd-1: #070a1f, bd-2: #141447, bd-3: #04223d, bd-blob-1: #6d5cff, bd-blob-2: #22d3ee, bd-blob-3: #3b82f6, bd-particle: #a5b4fc,
+    mat-primary: mat.$blue-palette, mat-tertiary: mat.$cyan-palette,
+  ),
+  /* 2. Midnight Intelligence: near-black surfaces with electric-blue and gold glows. Dark by design. */
+  "midnight": (
+    bg: (#eef1f7, #05070f), surface: (#ffffff, #0c1120), surface-2: (#f5f7fb, #111829), border: (#dce1ec, #1d2840),
+    text: (#0b1020, #e6ebf5), muted: (#566078, #8f9bb5),
+    primary: (#0b5fb0, #5cc8ff), primary-soft: (#e1eefb, #0e2a44), accent: (#9a6a00, #f5c451),
+    sidebar: (#070b17, #03050b), sidebar-top: (#0d1426, #080d1a), sidebar-bottom: (#05070f, #020309), sidebar-accent: #5cc8ff,
+    brand-1: #2f6bff, brand-2: #38d5ff, brand-3: #f5c451,
+    shadow-color: (rgba(8, 14, 34, .09), rgba(0, 0, 0, .6)), shadow-color-lg: (rgba(8, 14, 34, .14), rgba(0, 0, 0, .7)),
+    chart-text: (#566078, #9aa6bf), chart-grid: (rgba(8, 14, 34, .08), rgba(255, 255, 255, .06)), chart-tooltip: (#0b1020, #172035),
+    chart: (#3b9eff, #e0a82e, #8b5cf6, #ec4899, #10b981, #f97316, #6366f1, #d946ef, #14b8a6, #64748b),
+    bd-1: #02040a, bd-2: #071226, bd-3: #0d0f1c, bd-blob-1: #2f5bff, bd-blob-2: #38d5ff, bd-blob-3: #f5c451, bd-particle: #8fd8ff,
+    bd-panel: rgba(2, 4, 12, .6), bd-text: #edf2fb, bd-muted: #a7b2c8,
+    mat-primary: mat.$azure-palette, mat-tertiary: mat.$yellow-palette,
+  ),
+  /* 3. Ocean Flow: flowing blues and teals. */
+  "ocean": (
+    bg: (#f0f6fa, #071521), surface: (#ffffff, #0d1f30), surface-2: (#f5f9fc, #12283c), border: (#d8e5ee, #1f3a52),
+    text: (#0f1f2e, #e1edf7), muted: (#56707f, #8fa9bf),
+    primary: (#0a68c4, #5cc2ff), primary-soft: (#e0f0ff, #0f3150), accent: (#0d9488, #2dd4bf),
+    sidebar: (#0a2338, #051320), sidebar-top: (#0c2f4d, #082036), sidebar-bottom: (#06323a, #04201f), sidebar-accent: #7dd3fc,
+    brand-1: #0ea5e9, brand-2: #14b8a6, brand-3: #2563eb,
+    shadow-color: (rgba(10, 60, 100, .08), rgba(0, 0, 0, .45)),
+    chart-text: (#527083, #a5b9cb), chart-grid: (rgba(12, 30, 51, .08), rgba(255, 255, 255, .07)), chart-tooltip: (#0f1f2e, #1a3550),
+    chart: (#0284c7, #0d9488, #f59e0b, #e11d48, #6366f1, #06b6d4, #16a34a, #ea580c, #1d4ed8, #db2777),
+    bd-1: #021321, bd-2: #04314d, bd-3: #033a3a, bd-blob-1: #0ea5e9, bd-blob-2: #14b8a6, bd-blob-3: #2563eb, bd-particle: #7dd3fc,
+    bd-text: #eaf6ff, bd-muted: #a9c6d8,
+    mat-primary: mat.$azure-palette, mat-tertiary: mat.$cyan-palette,
+  ),
+  /* 4. Neural Purple: purple and indigo. */
+  "neural": (
+    bg: (#f6f3fd, #110b22), surface: (#ffffff, #1a1231), surface-2: (#faf8ff, #22183f), border: (#e6dff7, #342858),
+    text: (#1e1533, #ede8fb), muted: (#6a6086, #aa9fca),
+    primary: (#7c3aed, #c4a5ff), primary-soft: (#f1e9ff, #34205e), accent: (#4f46e5, #a5b4fc),
+    sidebar: (#1c1038, #0e081c), sidebar-top: (#2a1458, #1b0e3c), sidebar-bottom: (#151038, #0c0822), sidebar-accent: #d8b4fe,
+    brand-1: #8b5cf6, brand-2: #6366f1, brand-3: #d946ef,
+    shadow-color: (rgba(70, 30, 140, .09), rgba(0, 0, 0, .45)),
+    chart-text: (#665c80, #b4a9d2), chart-grid: (rgba(40, 20, 80, .08), rgba(255, 255, 255, .07)), chart-tooltip: (#1e1533, #2e2252),
+    chart: (#7c3aed, #0ea5e9, #f59e0b, #e11d48, #14b8a6, #c026d3, #4f46e5, #f97316, #22c55e, #ec4899),
+    bd-1: #0b0520, bd-2: #240c4a, bd-3: #14104a, bd-blob-1: #8b5cf6, bd-blob-2: #6366f1, bd-blob-3: #d946ef, bd-particle: #d8b4fe,
+    bd-text: #f3edff, bd-muted: #c3b6e4,
+    mat-primary: mat.$violet-palette, mat-tertiary: mat.$magenta-palette,
+  ),
+  /* 5. Modern Light: clean white and soft blue, with a light navigation bar. Light by design. */
+  "modern": (
+    bg: (#f6f8fc, #10151e), surface: (#ffffff, #171e2a), surface-2: (#f8fafd, #1d2533), border: (#e3e8f1, #2b3546),
+    text: (#142033, #e6ebf3), muted: (#5d6a7e, #98a4b7),
+    primary: (#2563eb, #8ab4ff), primary-soft: (#e8f0fe, #1d2f4f), accent: (#0284c7, #7dd3fc),
+    sidebar: (#ffffff, #141a25), sidebar-top: (#ffffff, #171e2b), sidebar-bottom: (#f2f6fd, #10151f), sidebar-accent: (#2563eb, #8ab4ff),
+    sidebar-text: (#46536a, #c3cad8), sidebar-strong: (#0f172a, #ffffff), sidebar-hover: (rgba(37, 99, 235, .07), rgba(255, 255, 255, .06)),
+    sidebar-warn: (#a1530a, #fcd34d), sidebar-good: (#15803d, #86efac),
+    brand-1: #2f6fed, brand-2: #38bdf8, brand-3: #818cf8,
+    shadow-color: (rgba(30, 60, 120, .07), rgba(0, 0, 0, .40)), shadow-color-lg: (rgba(30, 60, 120, .11), rgba(0, 0, 0, .50)),
+    chart-text: (#5d6a7e, #a7b2c4), chart-grid: (rgba(15, 30, 60, .07), rgba(255, 255, 255, .07)), chart-tooltip: (#142033, #243045),
+    chart: (#2f6fed, #14b8a6, #f59e0b, #ef4444, #8b5cf6, #0ea5e9, #22c55e, #f97316, #64748b, #ec4899),
+    bd-1: (#f4f8ff, #0c121d), bd-2: (#e3edff, #142039), bd-3: (#e6f6ff, #0d2030),
+    bd-blob-1: (#a9c8ff, #2f6fed), bd-blob-2: (#b9e8ff, #0ea5e9), bd-blob-3: (#d2d8ff, #6366f1), bd-particle: (#3b82f6, #93c5fd),
+    bd-text: (#0f1a2e, #eef2fa), bd-muted: (#4b5870, #aab6c9), bd-good: (#047857, #6ee7b7),
+    bd-glass: (rgba(255, 255, 255, .62), rgba(255, 255, 255, .06)), bd-glass-border: (rgba(47, 111, 237, .18), rgba(255, 255, 255, .12)),
+    bd-panel: (rgba(255, 255, 255, .78), rgba(8, 12, 22, .55)), bd-line: (rgba(47, 111, 237, .12), rgba(255, 255, 255, .07)),
+    bd-sweep: (rgba(255, 255, 255, .55), rgba(255, 255, 255, .06)), bd-shadow: (rgba(30, 60, 120, .14), rgba(0, 0, 0, .5)),
+    mat-primary: mat.$blue-palette, mat-tertiary: mat.$azure-palette,
+  ),
+  /* 6. Emerald Intelligence: deep greens and teals. */
+  "emerald": (
+    bg: (#f1f7f4, #06140f), surface: (#ffffff, #0c1f18), surface-2: (#f6faf8, #112820), border: (#d8e8df, #1d3b30),
+    text: (#0f231b, #e0f0e8), muted: (#536e62, #8fb0a2),
+    primary: (#047857, #5ee0a8), primary-soft: (#ddf4ea, #10392a), accent: (#0f766e, #2dd4bf),
+    sidebar: (#062119, #03110c), sidebar-top: (#08362a, #052419), sidebar-bottom: (#04262a, #03181a), sidebar-accent: #6ee7b7,
+    brand-1: #10b981, brand-2: #06b6d4, brand-3: #a3e635,
+    shadow-color: (rgba(10, 70, 50, .08), rgba(0, 0, 0, .45)),
+    chart-text: (#536e62, #a3b8af), chart-grid: (rgba(13, 35, 29, .08), rgba(255, 255, 255, .07)), chart-tooltip: (#0f231b, #1b3a2f),
+    chart: (#0284c7, #059669, #f59e0b, #e11d48, #7c3aed, #14b8a6, #65a30d, #ea580c, #0891b2, #c026d3),
+    bd-1: #02140f, bd-2: #053525, bd-3: #032c30, bd-blob-1: #10b981, bd-blob-2: #06b6d4, bd-blob-3: #34d399, bd-particle: #6ee7b7,
+    bd-text: #ecfdf5, bd-muted: #a7cfc0,
+    mat-primary: mat.$spring-green-palette, mat-tertiary: mat.$cyan-palette,
+  ),
+);
+
+@mixin rd-palette-tokens($p) {
+  @each $key, $value in map.merge($rd-theme-defaults, $p) {
+    @if $key == chart {
+      @for $i from 1 through list.length($value) { --rd-chart-#{$i}: #{list.nth($value, $i)}; }
+    } @else if $key == mat-primary or $key == mat-tertiary {
+      // used by the Material theme below
+    } @else if meta.type-of($value) == list and list.length($value) == 2 {
+      --rd-#{$key}: light-dark(#{list.nth($value, 1)}, #{list.nth($value, 2)});
+    } @else {
+      --rd-#{$key}: #{$value};
+    }
+  }
+  // Composite tokens. They are declared here, next to the colours they use, so a theme preview (an element with its
+  // own data-palette) gets its own gradients and shadows rather than inheriting the active theme's.
+  --rd-brand-gradient: linear-gradient(135deg, var(--rd-brand-1), var(--rd-brand-2));
+  --rd-header: var(--rd-surface);
+  --rd-sidebar-bg: linear-gradient(180deg, var(--rd-sidebar-top) 0%, var(--rd-sidebar) 55%, var(--rd-sidebar-bottom) 100%);
+  --rd-app-bg:
+    radial-gradient(1100px 520px at 100% -10%, color-mix(in srgb, var(--rd-brand-1) 8%, transparent), transparent 70%),
+    radial-gradient(900px 460px at -10% -5%, color-mix(in srgb, var(--rd-brand-2) 6%, transparent), transparent 70%),
+    var(--rd-bg);
+  --rd-shadow: 0 1px 2px var(--rd-shadow-color), 0 2px 10px var(--rd-shadow-color);
+  --rd-shadow-lg: 0 14px 36px var(--rd-shadow-color-lg);
+  --rd-glow: 0 0 0 1px color-mix(in srgb, var(--rd-brand-1) 35%, transparent), 0 10px 30px color-mix(in srgb, var(--rd-brand-1) 28%, transparent);
+}
+
+/* AI Aurora is the default theme (also used when no data-palette is set). */
+:root { @include rd-palette-tokens(map.get($rd-palettes, "aurora")); }
+@each $id, $p in $rd-palettes {
+  [data-palette="#{$id}"] {
+    @include rd-palette-tokens($p);
+    // Material component colours (buttons, toggles, focus rings, progress bars…) follow the theme too.
+    @include mat.theme((color: (primary: map.get($p, mat-primary), tertiary: map.get($p, mat-tertiary), theme-type: color-scheme)));
+  }
 }
 html.density-compact { --rd-row-h: 34px; }
 

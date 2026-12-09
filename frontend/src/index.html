@@ -15,10 +15,25 @@
     // Apply the saved theme before Angular boots to avoid a flash of the wrong theme.
     (function () {
       try {
-        var p = JSON.parse(localStorage.getItem('rd.preferences') || '{}');
+        var root = document.documentElement;
+        var palettes = ['aurora', 'midnight', 'ocean', 'neural', 'modern', 'emerald'];
+        var legacy = { violet: 'aurora', sunset: 'aurora' };
+        var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        // Last applied theme (written by ThemeService); earlier versions kept it in rd.preferences.
+        var c = JSON.parse(localStorage.getItem('rd.theme.v2') || 'null');
+        var p = c && c.active ? { theme: c.active.mode, palette: c.base } : JSON.parse(localStorage.getItem('rd.preferences') || '{}');
         var t = p.theme || 'system';
-        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark-theme', dark);
+        root.classList.toggle('dark-theme', t === 'dark' || (t === 'system' && sysDark));
+        var id = legacy[p.palette] || p.palette;
+        root.setAttribute('data-palette', palettes.indexOf(id) >= 0 ? id : 'aurora');
+        root.setAttribute('data-bg-anim', c && /^(aurora|network|calm|none)$/.test(c.animation) ? c.animation : 'aurora');
+        // Custom theme colours: only CSS custom properties with safe values are applied.
+        if (c && c.vars && (t !== 'system' || c.dark === sysDark)) {
+          for (var k in c.vars) {
+            var v = String(c.vars[k]);
+            if (/^--[a-z0-9-]+$/.test(k) && /^[#a-z0-9(),.%\s-]+$/i.test(v)) root.style.setProperty(k, v);
+          }
+        }
       } catch (e) { }
     })();
   </script>

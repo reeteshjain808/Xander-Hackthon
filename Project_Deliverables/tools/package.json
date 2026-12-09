@@ -1,0 +1,6 @@
+{
+  "name": "insight-reports-deck-tools",
+  "private": true,
+  "description": "Regenerates and checks Insurance_AI_Dashboard_Presentation.pptx",
+  "dependencies": { "pptxgenjs": "3.12.0" }
+}

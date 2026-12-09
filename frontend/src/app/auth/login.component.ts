@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -10,6 +10,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthConfig, AuthService, loginErrorMessage } from '../core/auth.service';
+import { AiBackdropComponent } from '../shared/ai-backdrop.component';
+import { LoginCarouselComponent } from './login-carousel.component';
 
 /** Accepts an email address, or a user name of letters, digits, dot, dash and underscore. */
 export function emailOrUserName(control: AbstractControl): ValidationErrors | null {
@@ -19,16 +21,9 @@ export function emailOrUserName(control: AbstractControl): ValidationErrors | nu
   return /^[A-Za-z0-9._-]{3,100}$/.test(v) ? null : { emailOrUserName: true };
 }
 
-const INSIGHTS = [
-  { icon: 'insights', text: 'Compliance trends are ready for analysis.' },
-  { icon: 'summarize', text: 'Your insurance reports are available.' },
-  { icon: 'radar', text: 'AI-powered insights help identify emerging risks.' },
-  { icon: 'event_upcoming', text: 'Certificates nearing expiry are flagged automatically.' },
-];
-
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatIconModule, MatButtonModule, MatCheckboxModule, MatProgressSpinnerModule, MatTooltipModule],
+  imports: [AiBackdropComponent, LoginCarouselComponent, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatIconModule, MatButtonModule, MatCheckboxModule, MatProgressSpinnerModule, MatTooltipModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
@@ -37,7 +32,6 @@ export class LoginComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly destroyRef = inject(DestroyRef);
 
   readonly form = this.fb.nonNullable.group({
     userNameOrEmail: ['', [Validators.required, emailOrUserName]],
@@ -52,8 +46,6 @@ export class LoginComponent implements OnInit {
   readonly capsLock = signal(false);
   readonly view = signal<'signin' | 'forgot'>('signin');
   readonly config = signal<AuthConfig | null>(null);
-  readonly insightIndex = signal(0);
-  readonly insight = computed(() => INSIGHTS[this.insightIndex() % INSIGHTS.length]);
   readonly year = new Date().getFullYear();
   readonly adminEmail = computed(() => this.config()?.adminContactEmail ?? null);
   readonly reducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -63,11 +55,6 @@ export class LoginComponent implements OnInit {
     if (reason === 'expired') this.notice.set('Your session has ended. Please sign in again.');
     if (reason === 'signedout') this.notice.set('You have signed out securely.');
     this.auth.config().subscribe({ next: (c) => this.config.set(c), error: () => this.config.set(null) });
-
-    if (!this.reducedMotion) {
-      const id = setInterval(() => this.insightIndex.update((i) => i + 1), 4500);
-      this.destroyRef.onDestroy(() => clearInterval(id));
-    }
   }
 
   fieldError(name: 'userNameOrEmail' | 'password'): string | null {

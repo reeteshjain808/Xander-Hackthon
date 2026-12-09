@@ -3,8 +3,9 @@
 
 .sidebar {
   width: 264px;
-  background: var(--rd-sidebar);
+  background: var(--rd-sidebar-bg);
   color: var(--rd-sidebar-text);
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--rd-sidebar-accent) 12%, transparent);
   border-right: 0;
   display: flex;
   flex-direction: column;
@@ -20,10 +21,10 @@
 .brand { display: flex; align-items: center; gap: 12px; padding: 20px 18px 16px; }
 .logo {
   width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center;
-  background: linear-gradient(135deg, #7c5cff, #22d3ee); color: white; box-shadow: 0 6px 18px rgba(124, 92, 255, .4);
+  background: linear-gradient(135deg, var(--rd-brand-1), var(--rd-brand-2)); color: white; box-shadow: 0 6px 18px color-mix(in srgb, var(--rd-brand-1) 40%, transparent);
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-.brand-text strong { color: white; font-size: 15px; }
+.brand-text strong { color: var(--rd-sidebar-strong); font-size: 15px; }
 .brand-text span { font-size: 11.5px; opacity: .7; }
 
 nav { flex: 1; overflow-y: auto; padding: 4px 10px 12px; }
@@ -33,9 +34,10 @@ nav { flex: 1; overflow-y: auto; padding: 4px 10px 12px; }
   display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 10px; color: var(--rd-sidebar-text);
   text-decoration: none; font-size: 13.5px; font-weight: 500; transition: background .15s, color .15s;
   mat-icon { font-size: 20px; width: 20px; height: 20px; opacity: .85; }
-  &:hover { background: rgba(255, 255, 255, .06); color: white; }
-  &.active { background: linear-gradient(90deg, rgba(124, 92, 255, .35), rgba(124, 92, 255, .12)); color: white; }
-  &.active mat-icon { opacity: 1; color: #c4b5fd; }
+  &:hover { background: var(--rd-sidebar-hover); color: var(--rd-sidebar-strong); }
+  &.active { background: linear-gradient(90deg, color-mix(in srgb, var(--rd-brand-1) 35%, transparent), color-mix(in srgb, var(--rd-brand-1) 12%, transparent)); color: var(--rd-sidebar-strong);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rd-sidebar-accent) 16%, transparent), 0 6px 18px -10px color-mix(in srgb, var(--rd-brand-1) 70%, transparent); }
+  &.active mat-icon { opacity: 1; color: var(--rd-sidebar-accent); }
 }
 .sub-nav { padding-left: 14px; }
 .nav-item.sub { font-size: 12.5px; padding: 7px 12px; mat-icon { font-size: 17px; width: 17px; height: 17px; } }
@@ -43,15 +45,15 @@ nav { flex: 1; overflow-y: auto; padding: 4px 10px 12px; }
 .sidebar-foot { padding: 12px; }
 .ai-pill {
   display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; font-size: 12px;
-  background: rgba(251, 191, 36, .12); color: #fcd34d;
-  &.live { background: rgba(74, 222, 128, .12); color: #86efac; }
+  background: color-mix(in srgb, var(--rd-sidebar-warn) 14%, transparent); color: var(--rd-sidebar-warn);
+  &.live { background: color-mix(in srgb, var(--rd-sidebar-good) 14%, transparent); color: var(--rd-sidebar-good); }
   mat-icon { font-size: 18px; width: 18px; height: 18px; }
 }
 
-.content { display: flex; flex-direction: column; background: var(--rd-bg); }
+.content { display: flex; flex-direction: column; background: var(--rd-app-bg); }
 .topbar {
   position: sticky; top: 0; z-index: 20; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 16px;
-  background: color-mix(in srgb, var(--rd-surface) 88%, transparent); backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--rd-header) 88%, transparent); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rd-border);
 }
 .ask {
@@ -64,7 +66,7 @@ nav { flex: 1; overflow-y: auto; padding: 4px 10px 12px; }
 .mode-badge.top { margin-right: 4px; }
 .avatar {
   width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700;
-  background: linear-gradient(135deg, #7c5cff, #22d3ee); color: white;
+  background: linear-gradient(135deg, var(--rd-brand-1), var(--rd-brand-2)); color: white;
 }
 .menu-user { display: flex; flex-direction: column; padding: 8px 16px 10px; border-bottom: 1px solid var(--rd-border); margin-bottom: 4px; span { font-size: 12px; color: var(--rd-muted); } .role { color: var(--rd-primary); font-weight: 600; } }
 .signout { border-top: 1px solid var(--rd-border); }

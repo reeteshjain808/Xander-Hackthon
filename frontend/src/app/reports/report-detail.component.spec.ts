@@ -20,7 +20,8 @@ const ANALYTICS: ReportAnalytics = {
   ],
 };
 
-describe('ReportDetailComponent', () => {
+// Each test renders the full report page with every overview chart, which is slow when the whole suite runs in parallel.
+describe('ReportDetailComponent', { timeout: 15_000 }, () => {
   beforeAll(() => stubCanvas());
   let http: HttpTestingController;
 

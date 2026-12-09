@@ -6,13 +6,15 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { RouterLink } from '@angular/router';
 import { formatDate } from '../core/format';
 import { DateFormat, PreferencesService } from '../core/preferences.service';
 import { NotifyService } from '../core/services';
+import { ThemeService } from '../core/theme.service';
 
 @Component({
   selector: 'app-preferences',
-  imports: [FormsModule, MatButtonModule, MatButtonToggleModule, MatFormFieldModule, MatSelectModule, MatSlideToggleModule, MatIconModule],
+  imports: [FormsModule, RouterLink, MatButtonModule, MatButtonToggleModule, MatFormFieldModule, MatSelectModule, MatSlideToggleModule, MatIconModule],
   template: `
     @let p = prefs.prefs();
     <div class="page narrow">
@@ -24,12 +26,8 @@ import { NotifyService } from '../core/services';
       <section class="card card-pad">
         <h2>Appearance</h2>
         <div class="pref">
-          <div><strong>Theme</strong><span class="muted">Light, dark or follow your system setting.</span></div>
-          <mat-button-toggle-group [value]="p.theme" (change)="prefs.update({ theme: $event.value })" aria-label="Theme">
-            <mat-button-toggle value="light"><mat-icon>light_mode</mat-icon> Light</mat-button-toggle>
-            <mat-button-toggle value="dark"><mat-icon>dark_mode</mat-icon> Dark</mat-button-toggle>
-            <mat-button-toggle value="system"><mat-icon>contrast</mat-icon> System</mat-button-toggle>
-          </mat-button-toggle-group>
+          <div><strong>Theme</strong><span class="muted">Current theme: {{ themeName() }}. Mode and colour theme are chosen, previewed and applied in Settings.</span></div>
+          <a mat-stroked-button routerLink="/settings"><mat-icon>palette</mat-icon>Theme settings</a>
         </div>
         <div class="pref">
           <div><strong>Density</strong><span class="muted">Compact rows show more data on screen.</span></div>
@@ -61,6 +59,10 @@ import { NotifyService } from '../core/services';
         <div class="pref">
           <div><strong>Generate insights automatically</strong><span class="muted">Refresh AI insights whenever filters change.</span></div>
           <mat-slide-toggle [checked]="p.autoInsights" (change)="prefs.update({ autoInsights: $event.checked })" aria-label="Generate insights automatically" />
+        </div>
+        <div class="pref">
+          <div><strong>Chart settings</strong><span class="muted">Choose which charts appear on the dashboard, or add a custom chart.</span></div>
+          <a mat-stroked-button routerLink="/chart-settings"><mat-icon>insert_chart</mat-icon>Chart settings</a>
         </div>
         <div class="pref">
           <div><strong>Show AI recommendations</strong><span class="muted">Data-driven suggestions on the dashboard.</span></div>
@@ -96,6 +98,8 @@ import { NotifyService } from '../core/services';
 })
 export class PreferencesComponent {
   readonly prefs = inject(PreferencesService);
+  private readonly theme = inject(ThemeService);
+  themeName() { return this.theme.label(); }
   private readonly notify = inject(NotifyService);
   readonly formats: DateFormat[] = ['MM/dd/yyyy', 'yyyy-MM-dd', 'dd MMM yyyy'];
   sample(f: DateFormat) { return formatDate(new Date().toISOString().slice(0, 10), f); }

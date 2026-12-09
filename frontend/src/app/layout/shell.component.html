@@ -45,7 +45,7 @@
       <button mat-icon-button (click)="toggleNav()" aria-label="Toggle navigation"><mat-icon>menu</mat-icon></button>
       <form class="ask" (ngSubmit)="ask()" role="search">
         <mat-icon>auto_awesome</mat-icon>
-        <input name="ask" [(ngModel)]="askText" placeholder="Ask AI: “Find non-compliant vendors in Construction Services”" aria-label="Ask the AI assistant" autocomplete="off" />
+        <input name="ask" [(ngModel)]="askText" placeholder="Ask AI: “Which vendors are high risk, low risk, or risk-free?”" aria-label="Ask the AI assistant" autocomplete="off" />
         <a mat-icon-button routerLink="/voice" matTooltip="Voice search" aria-label="Voice search"><mat-icon>mic</mat-icon></a>
       </form>
       <span class="spacer"></span>
@@ -54,8 +54,8 @@
           <mat-icon>{{ s.mode === 'live' ? 'bolt' : 'science' }}</mat-icon>{{ s.mode === 'live' ? 'Live AI' : 'Demo AI' }}
         </span>
       }
-      <button mat-icon-button (click)="prefs.toggleTheme()" [matTooltip]="prefs.isDark() ? 'Switch to light theme' : 'Switch to dark theme'" aria-label="Toggle theme">
-        <mat-icon>{{ prefs.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      <button mat-icon-button (click)="theme.toggleMode()" [matTooltip]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'" aria-label="Toggle theme">
+        <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
       <button mat-icon-button [matMenuTriggerFor]="userMenu" [attr.aria-label]="'Account menu for ' + (auth.user()?.displayName ?? '')" class="avatar-btn">
         <span class="avatar">{{ initials() }}</span>
@@ -64,6 +64,7 @@
         @if (auth.user(); as u) {
           <div class="menu-user"><strong>{{ u.displayName }}</strong><span>{{ u.email }}</span><span class="role">{{ u.role }}</span></div>
         }
+        <a mat-menu-item routerLink="/chart-settings"><mat-icon>insert_chart</mat-icon>Chart settings</a>
         <a mat-menu-item routerLink="/preferences"><mat-icon>tune</mat-icon>Preferences</a>
         <a mat-menu-item routerLink="/saved"><mat-icon>bookmarks</mat-icon>Saved reports</a>
         <a mat-menu-item routerLink="/settings"><mat-icon>settings</mat-icon>Settings</a>

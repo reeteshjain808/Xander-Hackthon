@@ -1,7 +1,8 @@
 /**
- * Captures real screenshots of the running application and the live figures used in the presentation charts.
+ * Captures real screenshots of the running application and the live figures used in the presentation.
  * Usage: npx tsx e2e/deliverables/capture-screens.ts <baseUrl> <outDir>
  *   e.g. npx tsx e2e/deliverables/capture-screens.ts http://localhost:5200/Reportinsights ../Project_Deliverables/screenshots
+ * A temporary custom theme is created for the theme screenshots and deleted again at the end (theme reset to default).
  */
 import { chromium, Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -18,7 +19,12 @@ async function settle(page: Page, ms = 900) {
 }
 async function shot(page: Page, name: string, keepPointer = false) {
   if (!keepPointer) { await page.mouse.move(1595, 895); await page.waitForTimeout(350); } // no stray hover tooltips
-  await page.screenshot({ path: `${out}/${name}.png` });
+  await page.screenshot({ path: `${out}/${name}.png`, timeout: 60_000 });
+  console.log('captured', name);
+}
+async function elementShot(page: Page, selector: string, name: string) {
+  await page.mouse.move(1595, 895);
+  await page.locator(selector).first().screenshot({ path: `${out}/${name}.png`, timeout: 60_000 });
   console.log('captured', name);
 }
 
@@ -29,21 +35,37 @@ async function shot(page: Page, name: string, keepPointer = false) {
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
-  // Login
-  await page.goto(`${base}/login`);
-  await settle(page, 2800);
-  await shot(page, '01-login');
+  // Sign-in page: all five carousel slides (rotation paused so each slide is captured fully).
+  await page.goto(`${base}/login`, { waitUntil: 'domcontentloaded' });
+  await page.locator('app-login-carousel .slide.active').waitFor();
+  await page.locator('app-login-carousel .play').click();
+  for (let i = 0; i < 5; i++) {
+    await page.locator('app-login-carousel .dot').nth(i).click();
+    await page.mouse.move(1595, 895);
+    await page.waitForTimeout(2600); // entrance, chart drawing and count-up animations finish
+    await shot(page, `01-login-s${i + 1}`);
+  }
   await page.getByLabel('Email or user name').fill('demo.admin');
   await page.locator('input[formcontrolname="password"]').fill(demoPassword());
   await page.getByRole('button', { name: /^Sign in/ }).click();
   await page.waitForURL(/\/dashboard/);
+  await page.request.put(`${base}/api/preferences/theme`, { data: { active: { mode: 'light', palette: 'aurora' }, custom: [] } });
+  await page.reload();
   await page.locator('button.kcard').first().waitFor();
+  await page.getByTestId('ai-search-open').click();
+  await page.locator('[data-kind="predefined"]').first().waitFor({ timeout: 30_000 });
   await settle(page, 1500);
   await shot(page, '02-dashboard');
-  await page.getByText('Business unit statistics').scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 200);
-  await settle(page, 800);
-  await shot(page, '03-dashboard-business-units');
+
+  // Dashboard AI search: suggestions, then an answer with real records
+  await elementShot(page, '[data-testid="ai-search"]', '03-ai-search');
+  await page.locator('[data-kind="predefined"]', { hasText: 'Show compliant and non-compliant vendors' }).click();
+  await page.waitForURL(/\/assistant/);
+  await page.getByText(/matching records/).first().waitFor({ timeout: 60_000 });
+  await settle(page, 1500);
+  await page.evaluate(`window.scrollTo(0, 0)`);
+  await settle(page, 600);
+  await shot(page, '03-ai-search-answer');
 
   // Four reports - overview tab
   for (const id of ['insurance-default', 'active-accounts', 'compliance', 'waived-deficiencies']) {
@@ -88,19 +110,28 @@ async function shot(page: Page, name: string, keepPointer = false) {
   await shot(page, '09-export-menu', true);
   await page.keyboard.press('Escape');
 
-  // AI assistant
-  await page.goto(`${base}/assistant`);
-  await page.getByRole('button', { name: /Find non-compliant vendors/ }).click();
-  await page.locator('app-ai-result').last().getByText('Compliance Status is Non-Compliant').first().waitFor({ timeout: 30_000 });
-  await settle(page, 1200);
-  await shot(page, '10-ai-assistant');
+  // Theme settings: presets, the custom theme editor, and a custom theme applied across the app
+  await page.goto(`${base}/settings`);
+  await page.locator('#theme').waitFor();
+  await settle(page, 1500);
+  await shot(page, '10-theme-presets');
+  await page.getByTestId('create-theme').click();
+  await page.getByTestId('theme-editor').waitFor();
+  await page.getByTestId('theme-name').fill('Slate & Teal');
+  await page.locator('[data-combo="slate-teal"]').click();
+  await page.locator('[data-anim="network"]').click();
+  await page.waitForTimeout(1200);
+  await page.getByTestId('theme-editor').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await shot(page, '11-theme-editor');
+  await page.getByRole('button', { name: 'Save & apply' }).click();
+  await page.waitForTimeout(1500);
+  await page.goto(`${base}/dashboard`);
+  await page.locator('button.kcard').first().waitFor();
+  await settle(page, 2000);
+  await shot(page, '12-custom-theme-dashboard');
 
-  // Voice search page (microphone input itself cannot be captured in an automated browser)
-  await page.goto(`${base}/voice`);
-  await settle(page, 1000);
-  await shot(page, '11-voice-search');
-
-  // Live figures for the presentation charts
+  // Live figures for the presentation
   const api = async (path: string) => (await page.request.get(`${base}/api${path}`)).json();
   const data = {
     capturedAt: new Date().toISOString(),
@@ -108,9 +139,15 @@ async function shot(page: Page, name: string, keepPointer = false) {
     dashboard: (await api('/dashboard/summary')).data,
     compliance: (await api('/reports/compliance/analytics')).data,
     defaults: (await api('/reports/insurance-default/analytics')).data,
+    accounts: (await api('/reports/active-accounts/analytics')).data,
+    waivers: (await api('/reports/waived-deficiencies/analytics')).data,
     aiStatus: (await api('/ai/status')).data,
+    suggestions: (await api('/ai/suggestions')).data,
   };
   writeFileSync(`${out}/live-data.json`, JSON.stringify(data, null, 2));
+
+  // Clean up: remove the temporary custom theme and go back to the default theme.
+  await page.request.put(`${base}/api/preferences/theme`, { data: { active: { mode: 'system', palette: 'aurora' }, custom: [] } });
   console.log('saved live-data.json; console errors:', errors.length ? errors : 'none');
   await browser.close();
 })();

@@ -46,7 +46,11 @@ const out = process.argv[3];
   check('session cookie is HttpOnly, Secure, SameSite=Strict', !!cookie && cookie.httpOnly && cookie.secure && cookie.sameSite === 'Strict');
   await page.goto(`${base}/dashboard`);
   await page.locator('button.kcard').first().waitFor();
-  check('dashboard loads with data', (await page.locator('button.kcard').count()) === 5, await page.locator('h1').first().innerText());
+  // The summary KPI cards (in .cards) must match what the dashboard API returns; other sections add their own kcards.
+  const summary = await (await page.request.get(`${base}/api/dashboard/summary`)).json();
+  const expectedCards = summary?.data?.cards?.length ?? -1;
+  const shownCards = await page.locator('.cards button.kcard').count();
+  check('dashboard loads with data', expectedCards > 0 && shownCards === expectedCards, `${shownCards} of ${expectedCards} KPI cards · ${await page.locator('h1').first().innerText()}`);
   if (out) await page.screenshot({ path: `${out}/package-dashboard.png` });
   await page.getByRole('button', { name: /Account menu/ }).click();
   await page.getByRole('menuitem', { name: 'Sign out' }).click();

@@ -11,7 +11,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, map } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import { ReportSummary } from '../core/models';
-import { PreferencesService } from '../core/preferences.service';
+import { ThemeService } from '../core/theme.service';
 import { AuthService } from '../core/auth.service';
 import { AiStatusService } from '../core/services';
 
@@ -27,7 +27,7 @@ export class ShellComponent implements OnInit {
   private readonly breakpoints = inject(BreakpointObserver);
   private readonly router = inject(Router);
   private readonly api = inject(ApiService);
-  readonly prefs = inject(PreferencesService);
+  readonly theme = inject(ThemeService);
   readonly ai = inject(AiStatusService);
   readonly auth = inject(AuthService);
   readonly initials = computed(() => (this.auth.user()?.displayName ?? '?').split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase());
@@ -57,6 +57,7 @@ export class ShellComponent implements OnInit {
     ] },
     { title: 'Configure', items: [
       { label: 'Column Configuration', icon: 'view_column', link: '/columns' },
+      { label: 'Chart settings', icon: 'insert_chart', link: '/chart-settings' },
       { label: 'Preferences', icon: 'tune', link: '/preferences' },
       { label: 'Settings', icon: 'settings', link: '/settings' },
     ] },

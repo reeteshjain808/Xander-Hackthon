@@ -1,11 +1,15 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, effect, inject, signal } from '@angular/core';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
+export type ThemePalette = 'aurora' | 'midnight' | 'ocean' | 'neural' | 'modern' | 'emerald';
 export type DateFormat = 'MM/dd/yyyy' | 'yyyy-MM-dd' | 'dd MMM yyyy';
 
 export interface UserPreferences {
+  /** Light/dark mode of the theme. Applied through ThemeService. */
   theme: ThemeMode;
+  /** Colour palette of the theme. Applied through ThemeService. */
+  palette: ThemePalette;
   density: 'comfortable' | 'compact';
   defaultPageSize: number;
   dateFormat: DateFormat;
@@ -16,6 +20,7 @@ export interface UserPreferences {
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
   theme: 'system',
+  palette: 'aurora',
   density: 'comfortable',
   defaultPageSize: 25,
   dateFormat: 'MM/dd/yyyy',
@@ -26,26 +31,18 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
 
 const STORAGE_KEY = 'rd.preferences';
 
-/** Per-viewer UI preferences stored in the browser (theme, density, formats). Report column layouts are stored server-side. */
+/**
+ * Per-viewer UI preferences stored in the browser (theme, density, formats). Report column layouts are stored server-side.
+ * Theme handling (dark mode, palette, OS preference) lives in ThemeService.
+ */
 @Injectable({ providedIn: 'root' })
 export class PreferencesService {
   private readonly document = inject(DOCUMENT);
-  private readonly media = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  private readonly systemDark = signal(this.media?.matches ?? false);
 
   readonly prefs = signal<UserPreferences>(this.load());
-  readonly isDark = computed(() => {
-    const t = this.prefs().theme;
-    return t === 'dark' || (t === 'system' && this.systemDark());
-  });
 
   constructor() {
-    this.media?.addEventListener?.('change', (e) => this.systemDark.set(e.matches));
-    effect(() => {
-      const root = this.document.documentElement;
-      root.classList.toggle('dark-theme', this.isDark());
-      root.classList.toggle('density-compact', this.prefs().density === 'compact');
-    });
+    effect(() => this.document.documentElement.classList.toggle('density-compact', this.prefs().density === 'compact'));
   }
 
   update(patch: Partial<UserPreferences>): void {
@@ -55,10 +52,6 @@ export class PreferencesService {
     } catch {
       /* storage unavailable (private mode) — preferences stay in memory */
     }
-  }
-
-  toggleTheme(): void {
-    this.update({ theme: this.isDark() ? 'light' : 'dark' });
   }
 
   reset(): void {

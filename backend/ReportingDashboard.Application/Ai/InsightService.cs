@@ -144,6 +144,11 @@ public class ReportAiAnalysisService(IReportAnalyticsService analytics, IClock c
                 if (K("pct") < 85) Risk("Compliance rate below 85%", $"Only {Pct(K("pct"))} of vendors in this view are compliant ({K("nonCompliant"):N0} non-compliant).", K("pct") < 70 ? "critical" : "warning", "gpp_bad", Drill("nonCompliant"), "Focus remediation on non-compliant vendors");
                 if (K("expiring") > 0) Risk("Certificates expiring soon", $"{K("expiring"):N0} vendors have a certificate expiring within 30 days.", "warning", "event", Drill("expiring"), "Request renewal certificates before expiry");
                 break;
+            case ReportCatalog.VendorRisk:
+                if (K("high") > 0) Risk("High-risk vendors", $"{K("high"):N0} of {total:N0} vendors are high risk ({Pct(total == 0 ? 0 : K("high") * 100 / total)}). A vendor is high risk when the risk class is High or Elevated, or a major deficiency is not waived.", K("highPct") >= 25 ? "critical" : "warning", "gpp_bad", Drill("high"), "Review high-risk vendors first and clear unwaived major deficiencies");
+                risks.Add(new InsightItem { Title = "Low-risk vendors", Detail = $"{K("low"):N0} vendors are low risk: not high risk, and not clear enough to be risk-free.", Severity = "info", Icon = "gpp_maybe", Metric = K("low").ToString("N0", Us), DrillDown = Drill("low")?.ToList() });
+                risks.Add(new InsightItem { Title = "Risk-free vendors", Detail = $"{K("free"):N0} vendors are risk-free: risk class Low and no outstanding deficiency.", Severity = "success", Icon = "verified_user", Metric = K("free").ToString("N0", Us), DrillDown = Drill("free")?.ToList() });
+                break;
             case ReportCatalog.WaivedDeficiencies:
                 if (K("expiring") > 0) Risk("Waivers expiring within 30 days", $"{K("expiring"):N0} waivers expire in the next 30 days; the deficiencies will become outstanding again.", "warning", "event", Drill("expiring"), "Review expiring waivers: renew, resolve or let lapse");
                 if (K("expired") > 0) Risk("Expired waivers", $"{K("expired"):N0} waivers have already expired.", "info", "event_busy", Drill("expired"), "Confirm the deficiencies behind expired waivers were resolved");

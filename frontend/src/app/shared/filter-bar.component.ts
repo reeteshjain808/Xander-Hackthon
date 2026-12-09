@@ -150,7 +150,7 @@ interface DraftFilter extends FilterSpec { uid: number; }
       &:focus-within { border-color: var(--rd-primary); }
       .x { border: 0; background: none; cursor: pointer; color: var(--rd-muted); display: flex; padding: 2px; } }
     .active { background: var(--rd-primary-soft); }
-    .count { background: var(--rd-primary); color: white; border-radius: 10px; padding: 0 7px; font-size: 11px; margin-left: 6px; line-height: 18px; }
+    .count { background: var(--rd-primary); color: var(--rd-on-primary); border-radius: 10px; padding: 0 7px; font-size: 11px; margin-left: 6px; line-height: 18px; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .clear { font-size: 12.5px; }
     .editor { padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--rd-shadow-lg); }

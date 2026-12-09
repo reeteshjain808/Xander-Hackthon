@@ -1,0 +1,164 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta name="ProgId" content="Word.Document">
+<title>Insight Reports - प्रस्ताव एवं योजना (Team Xander AI)</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: "Mangal", "Nirmala UI", "Calibri", sans-serif; font-size: 12pt; color: #1F2937; line-height: 1.5; }
+  h1 { color: #1E1B4B; font-size: 26pt; margin-bottom: 4pt; }
+  h2 { color: #6D28D9; font-size: 18pt; border-bottom: 2px solid #6D28D9; padding-bottom: 3pt; margin-top: 22pt; }
+  h3 { color: #1E1B4B; font-size: 14pt; margin-top: 14pt; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0; }
+  th { background: #1E1B4B; color: #FFFFFF; text-align: left; padding: 6pt; border: 1px solid #CBD5E1; }
+  td { padding: 6pt; border: 1px solid #CBD5E1; vertical-align: top; }
+  .sub { color: #64748B; font-size: 12pt; }
+  .note { background: #FEF3C7; border: 1px solid #D97706; padding: 8pt; color: #92400E; }
+  .high { color: #E11D48; font-weight: bold; }
+  .low { color: #D97706; font-weight: bold; }
+  .free { color: #0D9488; font-weight: bold; }
+  .box { background: #F5F3FF; border: 1px solid #C4B5FD; padding: 8pt; }
+</style>
+</head>
+<body>
+
+<h1>Insight Reports</h1>
+<p class="sub"><b>Team Xander AI</b> · प्रस्ताव एवं कार्य-योजना (Organization के सामने प्रस्तुति हेतु) · दिसंबर 2026</p>
+
+<h2>1. सारांश</h2>
+<p>नमस्ते, हम <b>Team Xander AI</b> हैं। हमने पुराने (Legacy) ODS Pro SSRS इंश्योरेंस रिपोर्ट्स को एक आधुनिक, इंटरैक्टिव और AI-सहायता वाले डैशबोर्ड <b>"Insight Reports"</b> के रूप में तैयार किया है।</p>
+<ul>
+  <li>पुराने बिज़नेस नियम (rules) वही रखे गए हैं; बदला है उत्तर तक पहुँचने का तरीका।</li>
+  <li>अब 5 रिपोर्ट्स एक ही जगह: Insurance Default, Active Account, Compliance, Waived Deficiency और नई <b>Vendor Risk</b> रिपोर्ट।</li>
+  <li>सवाल हिंदी/अंग्रेज़ी में टाइप करके या आवाज़ (voice) से पूछे जा सकते हैं; जवाब केवल सत्यापित (validated) डेटाबेस क्वेरी से आते हैं।</li>
+  <li>अगला चरण: <b>Email Notification</b>, जिसे हम जल्द शुरू कर सकते हैं।</li>
+</ul>
+
+<h2>2. Legacy प्रोजेक्ट की तुलना में लाभ</h2>
+<table>
+  <tr><th style="width:20%">क्षेत्र</th><th style="width:38%">Legacy (ODS Pro SSRS)</th><th style="width:42%">Insight Reports</th></tr>
+  <tr><td>उत्तर खोजना</td><td>रिपोर्ट चुनें, पैरामीटर भरें, पंक्तियाँ (rows) पढ़ें</td><td>सामान्य भाषा में टाइप करें या बोलें (AI और Voice Search)</td></tr>
+  <tr><td>आँकड़े समझना</td><td>मुख्यतः तालिका (table) आधारित</td><td>KPI कार्ड और चार्ट; क्लिक करते ही संबंधित रिकॉर्ड खुलते हैं</td></tr>
+  <tr><td>Vendor Risk</td><td>High, Low और Risk-free वेंडर का तैयार दृश्य उपलब्ध नहीं</td><td>अलग रिपोर्ट, डैशबोर्ड सेक्शन और AI से सीधे प्रश्न</td></tr>
+  <tr><td>विश्लेषण</td><td>पाठक स्वयं करता है</td><td>हर रिपोर्ट पर AI Analysis: निष्कर्ष, जोखिम संकेत और सुझाव</td></tr>
+  <tr><td>कॉलम और फ़िल्टर</td><td>हर रिपोर्ट के लिए निश्चित लेआउट</td><td>कॉलम दिखाना/छिपाना/क्रम बदलना, फ़िल्टर, सॉर्ट; हर उपयोगकर्ता के लिए सुरक्षित</td></tr>
+  <tr><td>Export</td><td>रिपोर्ट आउटपुट</td><td>Excel, PDF, CSV, JSON और Print; डेटा के साथ या विश्लेषण (analytics) के साथ</td></tr>
+  <tr><td>चार्ट</td><td>-</td><td>51 चार्ट डिज़ाइन (30 आधुनिक + 21 बार), अपने कस्टम चार्ट बनाने की सुविधा</td></tr>
+  <tr><td>अलर्ट</td><td>किसी को याद रखकर देखना पड़ता है</td><td>Email Notification (प्रस्तावित, अगला चरण)</td></tr>
+  <tr><td>सुरक्षा</td><td>-</td><td>Hashed पासवर्ड, सुरक्षित session, lockout, rate limit, हर API पर प्रमाणीकरण</td></tr>
+</table>
+<p class="note"><b>ध्यान दें:</b> समय या लागत की बचत के कोई प्रतिशत आँकड़े हमने नहीं दिए हैं, क्योंकि उन्हें अभी मापा नहीं गया है। पायलट के दौरान हम वास्तविक समय-बचत मापेंगे।</p>
+
+<h2>3. प्रमुख सुविधाएँ</h2>
+<ul>
+  <li><b>Dashboard:</b> KPI कार्ड, 12 महीने के ट्रेंड, Business Unit आँकड़े (3D कॉलम), उपयोग चार्ट।</li>
+  <li><b>5 रिपोर्ट्स:</b> हर रिपोर्ट में Overview, Data और AI Analysis टैब।</li>
+  <li><b>AI Assistant और Voice Search:</b> सवाल पूछें, फ़ॉलो-अप से परिणाम सीमित करें।</li>
+  <li><b>Chart Settings:</b> चार्ट का प्रकार, डेटा स्रोत (trend, business unit, usage, vendor risk) और measures चुनकर कस्टम चार्ट।</li>
+  <li><b>Export:</b> Excel, PDF, CSV, JSON, Print; हर डाउनलोड Report History में दर्ज।</li>
+</ul>
+
+<h3>वर्तमान डेमो डेटा के आँकड़े (असली मान, 30 नवंबर 2026 को लिए गए)</h3>
+<table>
+  <tr><th>सूचक</th><th>मान</th></tr>
+  <tr><td>Insurance Default रिकॉर्ड</td><td>141 (49 insureds default में)</td></tr>
+  <tr><td>कुल अकाउंट / Active अकाउंट</td><td>432 / 368</td></tr>
+  <tr><td>Compliant / Non-compliant वेंडर</td><td>293 / 75</td></tr>
+  <tr><td>Compliance दर</td><td>79.6%</td></tr>
+  <tr><td>Waived Deficiencies</td><td>89 (61 अभी सक्रिय)</td></tr>
+</table>
+<p class="sub">ये आँकड़े seeded डेमो डेटा के हैं, असली उत्पादन (production) डेटा के नहीं।</p>
+
+<h2>4. Vendor Risk विश्लेषण: कौन High, कौन Low और कौन Risk-free</h2>
+<p>हर वेंडर को नीचे दिए नियमों से तीन में से एक श्रेणी मिलती है:</p>
+<table>
+  <tr><th style="width:18%">श्रेणी</th><th style="width:50%">नियम</th><th style="width:32%">क्या करना है</th></tr>
+  <tr><td class="high">High Risk</td><td>Risk class <b>High</b> या <b>Elevated</b>, या ऐसी Major deficiency जो waive नहीं की गई</td><td>पहले कार्रवाई: समीक्षा, फ़ॉलो-अप, escalation</td></tr>
+  <tr><td class="low">Low Risk</td><td>जो High भी नहीं और Risk-free भी नहीं (छोटी या waive की हुई कमियाँ बाकी)</td><td>निगरानी: expiry और waivers पर नज़र</td></tr>
+  <tr><td class="free">Risk-free</td><td>Risk class <b>Low</b> और कोई भी बकाया deficiency नहीं</td><td>बनाए रखें: कुछ करने की ज़रूरत नहीं</td></tr>
+</table>
+<h3>कहाँ और कैसे देखें</h3>
+<ul>
+  <li><b>Dashboard:</b> "Vendor risk analysis" सेक्शन में तीनों के आँकड़े, डोनट चार्ट और Business Unit के अनुसार stacked बार। किसी हिस्से पर क्लिक करने से संबंधित वेंडर की सूची खुलती है।</li>
+  <li><b>KPI कार्ड:</b> "High-risk vendors" कार्ड के साथ Low risk और Risk-free की गिनती।</li>
+  <li><b>Vendor Risk रिपोर्ट:</b> हर वेंडर की श्रेणी, Business Unit और Risk class के साथ।</li>
+  <li><b>AI से:</b> "Show high risk vendors", "Show low risk vendors", "Show risk-free vendors", "Analyze vendor risk"। AI Analysis में High risk का निष्कर्ष और Low/Risk-free की टिप्पणियाँ जुड़ती हैं।</li>
+</ul>
+<p class="sub">AI कभी SQL नहीं लिखता; वह एक structured क्वेरी बनाता है जिसे सर्वर जाँचकर ही चलाता है।</p>
+
+<h2>5. Email Notification योजना (जल्द शुरू की जा सकती है)</h2>
+<p class="note"><b>वर्तमान स्थिति:</b> Email Notification अभी बनी हुई नहीं है। यह प्रस्तावित योजना है। हर अलर्ट के लिए ज़रूरी डेटा रिपोर्ट्स में पहले से उपलब्ध है, इसलिए काम तुरंत शुरू हो सकता है।</p>
+<h3>प्रस्तावित अलर्ट</h3>
+<ul>
+  <li>30 दिन के भीतर समाप्त होने वाले Insurance Certificates</li>
+  <li>30 दिन के भीतर समाप्त होने वाले Waivers</li>
+  <li>90 दिन से अधिक समय से Default में खाते</li>
+  <li>जो वेंडर नए सिरे से High Risk बनें</li>
+  <li>साप्ताहिक सारांश: KPI और Vendor Risk की गिनती</li>
+</ul>
+<h3>कैसे काम करेगा</h3>
+<ol>
+  <li>निर्धारित समय पर शेड्यूल्ड जॉब नियम जाँचेगा।</li>
+  <li>टेम्पलेट से ईमेल तैयार होगा।</li>
+  <li>कंपनी के मेल सर्वर (SMTP) से भेजा जाएगा।</li>
+  <li>हर ईमेल का लॉग रहेगा और ईमेल में फ़िल्टर की हुई रिपोर्ट का लिंक होगा।</li>
+</ol>
+<h3>नियंत्रण और सुरक्षा</h3>
+<ul>
+  <li>हर उपयोगकर्ता चुन सकेगा कि कौन से अलर्ट चाहिए और कभी भी बंद कर सकेगा।</li>
+  <li>प्राप्तकर्ता वही जानकारी पाएँगे जो वे पहले से देखने के अधिकारी हैं।</li>
+  <li>ऑडिट के लिए भेजे गए ईमेल का रिकॉर्ड।</li>
+</ul>
+<h3>इसके लिए हमें चाहिए</h3>
+<ul>
+  <li>कंपनी के मेल सर्वर की जानकारी (SMTP) और भेजने वाला पता।</li>
+  <li>पायलट उपयोगकर्ताओं की सूची और उनकी भूमिकाएँ।</li>
+</ul>
+
+<h2>6. क्रियान्वयन योजना (Rollout)</h2>
+<p class="sub">अवधि केवल प्रस्ताव है; संगठन की सहमति से तय होगी।</p>
+<table>
+  <tr><th style="width:16%">चरण</th><th style="width:20%">अवधि (प्रस्तावित)</th><th>काम</th></tr>
+  <tr><td><b>चरण 1: पायलट</b></td><td>सप्ताह 1-2</td><td>Claude API key लगाकर लाइव AI उत्तर चालू करना; असली उपयोगकर्ताओं द्वारा 5 रिपोर्ट्स का परीक्षण; Risk नियमों का Legacy परिणामों से मिलान।</td></tr>
+  <tr><td><b>चरण 2: Email Notification</b></td><td>सप्ताह 3-6</td><td>अलर्ट, टेम्पलेट और उपयोगकर्ता प्राथमिकताएँ बनाना; मेल सर्वर से जोड़ना; छोटे समूह में परीक्षण।</td></tr>
+  <tr><td><b>चरण 3: संगठन में रोलआउट</b></td><td>सप्ताह 7-8</td><td>प्रशिक्षण और संक्षिप्त उपयोगकर्ता गाइड; सभी उपयोगकर्ताओं के लिए लाइव; फ़ीडबैक लेना और समय-बचत मापना।</td></tr>
+</table>
+<h3>सफलता के मापदंड</h3>
+<ul>
+  <li>पायलट उपयोगकर्ता बिना सहायता के सवाल पूछकर सही रिपोर्ट तक पहुँच सकें।</li>
+  <li>Vendor Risk की श्रेणियाँ Legacy परिणामों से मेल खाएँ।</li>
+  <li>रिपोर्ट तैयार करने में लगने वाला समय पहले और बाद में मापा जाए।</li>
+  <li>Email अलर्ट समय पर पहुँचें और उपयोगकर्ता उन्हें उपयोगी पाएँ।</li>
+</ul>
+
+<h2>7. सीमाएँ और सावधानियाँ (ईमानदारी से)</h2>
+<ul>
+  <li><b>AI अभी डेमो मोड में:</b> Anthropic API key लगाने तक सर्वर में बना नियम-आधारित parser सवाल समझता है। डेटा फिर भी डेटाबेस से ही आता है।</li>
+  <li><b>डेटा:</b> दिखाए गए आँकड़े डेमो डेटा के हैं, असली production डेटा के नहीं।</li>
+  <li><b>Email Notification:</b> अभी बनी नहीं है (योजना चरण में)।</li>
+  <li><b>Voice Search:</b> माइक्रोफ़ोन और Edge या Chrome ब्राउज़र चाहिए।</li>
+  <li><b>नए चार्ट और Vendor Risk कोड:</b> इन्हें build और test से पूरी तरह जाँचना अभी बाकी है; पायलट से पहले यह जाँच की जाएगी।</li>
+</ul>
+
+<h2>8. संगठन से अनुरोध</h2>
+<ol>
+  <li>पायलट को मंज़ूरी।</li>
+  <li>पायलट उपयोगकर्ताओं के नाम।</li>
+  <li>मेल सर्वर (SMTP) की जानकारी, ताकि Email Notification शुरू हो सके।</li>
+  <li>Claude API key की स्वीकृति, ताकि लाइव AI उत्तर मिलें।</li>
+</ol>
+
+<h2>9. प्रस्तुति के लिए संक्षिप्त बिंदु</h2>
+<div class="box">
+  <p><b>शुरुआत:</b> "Hello everyone, हम Team Xander AI हैं।"</p>
+  <p><b>समस्या:</b> पुराने रिपोर्ट्स में जवाब तक पहुँचने में कई कदम लगते हैं और जोखिम का तैयार दृश्य नहीं है।</p>
+  <p><b>समाधान:</b> एक डैशबोर्ड, पाँच रिपोर्ट्स, AI और Voice, तथा Vendor Risk (High / Low / Risk-free)।</p>
+  <p><b>अगला कदम:</b> Email Notification, पायलट और रोलआउट।</p>
+  <p><b>समापन:</b> "Thank you."</p>
+</div>
+
+<p class="sub">साथ की फ़ाइल: Team_Xander_AI_Presentation.pptx (16 स्लाइड; पहली स्लाइड "Hello everyone", अंतिम "Thank you")।</p>
+
+</body>
+</html>

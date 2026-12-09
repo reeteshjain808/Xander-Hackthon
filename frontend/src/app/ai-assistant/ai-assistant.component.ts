@@ -95,16 +95,16 @@ const EXAMPLES = [
     .demo-note { display: flex; gap: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; background: var(--rd-warn-bg); border-color: transparent; mat-icon { color: var(--rd-warn); } }
     .thread { flex: 1; display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }
     .welcome { text-align: center; padding: 32px 20px; }
-    .wicon { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 8px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, #7c5cff, #22d3ee); }
+    .wicon { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 8px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--rd-brand-1), var(--rd-brand-2)); }
     .welcome h2 { margin: 6px 0 2px; }
     .examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-top: 18px; text-align: left; }
     .ex { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rd-border); background: var(--rd-surface-2); font-size: 13px;
       mat-icon { font-size: 16px; width: 16px; height: 16px; color: var(--rd-primary); } &:hover, &:focus-visible { border-color: var(--rd-primary); background: var(--rd-primary-soft); } }
     .msg { display: flex; gap: 10px; }
     .msg.user { justify-content: flex-end; }
-    .bubble { background: var(--rd-primary); color: white; padding: 10px 14px; border-radius: 16px 16px 4px 16px; max-width: 70%; font-size: 14px; display: flex; gap: 6px; align-items: center; }
+    .bubble { background: var(--rd-primary); color: var(--rd-on-primary); padding: 10px 14px; border-radius: 16px 16px 4px 16px; max-width: 70%; font-size: 14px; display: flex; gap: 6px; align-items: center; }
     .src { font-size: 16px; width: 16px; height: 16px; }
-    .avatar { width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center; color: white; background: linear-gradient(135deg, #7c5cff, #22d3ee); mat-icon { font-size: 18px; width: 18px; height: 18px; } }
+    .avatar { width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--rd-brand-1), var(--rd-brand-2)); mat-icon { font-size: 18px; width: 18px; height: 18px; } }
     .bot-body { flex: 1; min-width: 0; }
     .err { display: flex; gap: 6px; align-items: center; color: var(--rd-bad); }
     .composer { position: sticky; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 8px; box-shadow: var(--rd-shadow-lg);

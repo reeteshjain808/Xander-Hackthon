@@ -34,8 +34,8 @@ export class KpiCardComponent {
   readonly value = input.required<string | number>();
   readonly icon = input('insights');
   readonly hint = input<string>('');
-  readonly color = input('#6d5dfc');
-  readonly tint = input('rgba(109,93,252,.12)');
+  readonly color = input('var(--rd-primary)');
+  readonly tint = input('var(--rd-primary-soft)');
 }
 
 /** "Demo" vs "Live AI" badge. Demo output is always clearly labelled. */
@@ -66,7 +66,7 @@ export interface ConfirmData { title: string; message: string; confirm?: string;
       <button mat-button mat-dialog-close>Cancel</button>
       <button mat-flat-button [mat-dialog-close]="true" [class.danger]="data.danger">{{ data.confirm ?? 'Confirm' }}</button>
     </mat-dialog-actions>`,
-  styles: [`.danger { --mat-button-filled-container-color: var(--rd-bad); --mat-button-filled-label-text-color: #fff; }`],
+  styles: [`.danger { --mat-button-filled-container-color: var(--rd-bad); --mat-button-filled-label-text-color: var(--rd-on-primary); }`],
 })
 export class ConfirmDialogComponent {
   readonly data = inject<ConfirmData>(MAT_DIALOG_DATA);

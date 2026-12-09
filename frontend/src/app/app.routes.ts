@@ -20,6 +20,7 @@ export const routes: Routes = [
       { path: 'saved', title: 'Saved Reports · Insight Reports', loadComponent: () => import('./saved-reports/saved-reports.component').then((m) => m.SavedReportsComponent) },
       { path: 'columns', title: 'Column Configuration · Insight Reports', loadComponent: () => import('./settings/column-config.component').then((m) => m.ColumnConfigComponent) },
       { path: 'preferences', title: 'Preferences · Insight Reports', loadComponent: () => import('./settings/preferences.component').then((m) => m.PreferencesComponent) },
+      { path: 'chart-settings', title: 'Chart settings · Insight Reports', loadComponent: () => import('./settings/chart-settings.component').then((m) => m.ChartSettingsComponent) },
       { path: 'settings', title: 'Settings · Insight Reports', loadComponent: () => import('./settings/settings.component').then((m) => m.SettingsComponent) },
     ],
   },

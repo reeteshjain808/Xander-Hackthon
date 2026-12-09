@@ -18,7 +18,7 @@ thead th {
 }
 .th-btn {
   all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 4px; width: 100%;
-  height: var(--rd-row-h); padding: 0 14px 0 6px; cursor: grab; color: inherit;
+  min-height: var(--rd-row-h); padding: 6px 14px 6px 6px; cursor: grab; color: inherit;
   &.sortable { cursor: pointer; }
   &:focus-visible { outline: 2px solid var(--rd-primary); outline-offset: -2px; border-radius: 4px; }
   &:hover { color: var(--rd-text); }
@@ -28,10 +28,11 @@ th.num .th-btn { justify-content: flex-end; }
 th.num .th-label { order: 2; }
 th.num .sort-icon, th.num .sort-idx { order: 1; }
 .grip { font-size: 16px; width: 16px; height: 16px; opacity: .18; flex: none; cursor: grab; }
-.th-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Full column names: wrap onto further lines instead of truncating with an ellipsis. */
+.th-label { min-width: 0; white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
 .sort-icon { font-size: 16px; width: 16px; height: 16px; flex: none; color: var(--rd-primary); &.ghost { color: inherit; opacity: 0; } }
 .th-btn:hover .sort-icon.ghost { opacity: .4; }
-.sort-idx { font-size: 10px; background: var(--rd-primary); color: white; border-radius: 8px; padding: 0 5px; line-height: 15px; }
+.sort-idx { font-size: 10px; background: var(--rd-primary); color: var(--rd-on-primary); border-radius: 8px; padding: 0 5px; line-height: 15px; }
 
 .resize-handle {
   position: absolute; top: 0; right: 0; width: 8px; height: 100%; cursor: col-resize; z-index: 3; touch-action: none;
@@ -40,15 +41,18 @@ th.num .sort-icon, th.num .sort-idx { order: 1; }
   &:focus-visible { outline: none; }
 }
 
+/* Values wrap within their column so the full value is visible; the row grows only when it needs to.
+   (height on a table cell acts as a minimum.) */
 tbody td {
-  height: var(--rd-row-h); padding: 0 14px; border-bottom: 1px solid var(--rd-border);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px;
+  height: var(--rd-row-h); padding: 8px 14px; border-bottom: 1px solid var(--rd-border); vertical-align: middle;
+  white-space: normal; overflow-wrap: break-word; line-height: 1.35; font-size: 13px;
   &.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
+tbody td .chip { white-space: nowrap; }
 tbody tr { transition: background .1s; }
 tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--rd-surface-2) 55%, transparent); }
 tbody tr:hover td { background: var(--rd-primary-soft); }
-.cell { overflow: hidden; text-overflow: ellipsis; }
+.cell { display: inline; }
 .days { font-weight: 600; font-variant-numeric: tabular-nums;
   &.bad { color: var(--rd-bad); } &.warn { color: var(--rd-warn); } &.info { color: var(--rd-info); }
 }

@@ -231,6 +231,16 @@ public static class WaiverStatuses
     public static readonly string[] All = [Active, Expired, Future];
 }
 
+/// <summary>
+/// Computed vendor risk type. High wins over the others: an elevated or high risk class, or a major deficiency that is not waived.
+/// Risk-free is a low risk class with nothing outstanding. Every other vendor is low risk.
+/// </summary>
+public static class RiskTypes
+{
+    public const string High = "High", Low = "Low", Free = "Risk-free";
+    public static readonly string[] All = [High, Low, Free];
+}
+
 public static class RunSources
 {
     public const string Grid = "grid", Ai = "ai", Voice = "voice", Export = "export", Saved = "saved";

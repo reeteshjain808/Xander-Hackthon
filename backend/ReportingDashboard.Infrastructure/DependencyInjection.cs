@@ -49,6 +49,9 @@ public static class DependencyInjection
         services.AddScoped<IHistoryService, HistoryService>();
         services.AddScoped<IReportService, ReportService>();
         services.AddScoped<IColumnPreferenceService, ColumnPreferenceService>();
+        services.AddScoped<IThemePreferenceService, ThemePreferenceService>();
+        services.AddScoped<IDashboardChartService, DashboardChartService>();
+        services.AddScoped<IAiSuggestionService, AiSuggestionService>();
         services.AddScoped<ISavedReportService, SavedReportService>();
         services.AddScoped<IDashboardService, DashboardService>();
         services.AddScoped<IReportAnalyticsService, ReportAnalyticsService>();

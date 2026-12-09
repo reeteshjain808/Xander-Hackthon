@@ -58,7 +58,7 @@ export class ReportGridComponent {
   readonly dateFormat = computed(() => this.prefs.prefs().dateFormat);
 
   width(c: GridColumn): number {
-    return this.liveWidths()[c.def.key] ?? c.layout.width;
+    return Math.max(this.liveWidths()[c.def.key] ?? c.layout.width, headerMinWidth(c.def.header));
   }
 
   sortIndex(key: string): number {
@@ -199,6 +199,21 @@ export class ReportGridComponent {
   }
 
   trackRow = (index: number, row: ReportRow) => row.id ?? index;
+}
+
+/**
+ * Narrowest width at which a header still wraps only between words: its longest word plus the header chrome
+ * (6px + 14px padding, 16px drag grip, 16px sort icon, two 4px gaps, 2px rounding slack).
+ */
+const headerMinCache = new Map<string, number>();
+export function headerMinWidth(header: string): number {
+  let w = headerMinCache.get(header);
+  if (w === undefined) {
+    const longest = Math.max(...header.split(/[\s/]+/).filter(Boolean).map((word) => measureText(word, true)), 0);
+    w = Math.ceil(longest + 62);
+    headerMinCache.set(header, w);
+  }
+  return w;
 }
 
 let canvas: HTMLCanvasElement | null = null;

@@ -1,14 +1,44 @@
-<div class="page">
-  <div class="page-header">
-    <div>
+<div class="page dash">
+  <div class="page-header dash-hero" [class.wrapped]="!heroExpanded()" (mouseenter)="onHeroEnter()" (mouseleave)="onHeroLeave()" (click)="pinHeroFromUse($event)">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="orbit" aria-hidden="true"><span></span><span></span><i></i></div>
+    <div class="wrap-bar" [class.is-off]="heroExpanded()">
+      <span class="pulse" aria-hidden="true"></span>
+      <strong>{{ greeting() }}{{ auth.user() ? ", " + auth.user()!.displayName : "" }}</strong>
+      <span class="spacer"></span>
+      <a mat-stroked-button routerLink="/assistant"><mat-icon>auto_awesome</mat-icon>Ask AI</a>
+      <button type="button" mat-icon-button class="wrap-open" data-wrap-toggle (click)="toggleHero($event)" [attr.aria-expanded]="heroExpanded()" aria-label="Open" matTooltip="Open">
+        <mat-icon>expand_more</mat-icon>
+      </button>
+    </div>
+    <div class="hero-full" [class.is-off]="!heroExpanded()">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse" aria-hidden="true"></span>AI reporting workspace</div>
       <h1>{{ greeting() }}{{ auth.user() ? ", " + auth.user()!.displayName : "" }}</h1>
-      <p>Insurance compliance overview — defaults, active accounts, vendor compliance and waivers.
+      <p>Insurance compliance overview — defaults, active accounts, vendor compliance, waivers and vendor risk.
         <span class="chip warn demo" matTooltip="Deterministic sample records shaped like the ODS Pro tables — not a production database"><mat-icon>science</mat-icon>Demo data</span></p>
+      @if (data(); as snap) {
+        <div class="hero-stats">
+          <span class="stat"><mat-icon>query_stats</mat-icon>{{ snap.runsLast30Days.toLocaleString() }} runs · 30 days</span>
+          <span class="stat"><mat-icon>bookmarks</mat-icon>{{ snap.savedReports.toLocaleString() }} saved</span>
+          <span class="stat"><mat-icon>priority_high</mat-icon>{{ snap.recommendations.length }} to review</span>
+          @if (weakest(); as w) {
+            <button type="button" class="stat action" (click)="openBu(w.businessUnit, 'compliance')">
+              <mat-icon>trending_down</mat-icon>Lowest compliance · {{ w.businessUnit }} {{ w.complianceRate }}%
+            </button>
+          }
+        </div>
+      }
     </div>
     <div class="actions">
       <a mat-stroked-button routerLink="/assistant"><mat-icon>auto_awesome</mat-icon>Ask AI</a>
       <a mat-flat-button routerLink="/reports"><mat-icon>table_chart</mat-icon>All reports</a>
       <button mat-icon-button (click)="load()" matTooltip="Refresh" aria-label="Refresh dashboard"><mat-icon>refresh</mat-icon></button>
+      <button type="button" mat-icon-button class="wrap-open" data-wrap-toggle (click)="toggleHero($event)" [attr.aria-expanded]="heroExpanded()" [attr.aria-label]="heroToggleLabel()" [matTooltip]="heroToggleLabel()">
+        <mat-icon>{{ heroToggleLabel() === 'Hide' ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
+    </div>
+    <app-ai-search class="in-hero" embedded />
     </div>
   </div>
 
@@ -22,34 +52,72 @@
 
   @if (data(); as d) {
     @let c = charts();
-    <div class="cards">
-      @for (card of d.cards; track card.key) {
-        <button class="kcard card" [class]="card.tone" (click)="openCard(card)" [attr.aria-label]="card.label + ': ' + card.display + '. Open report.'">
-          <span class="ic"><mat-icon>{{ card.icon }}</mat-icon></span>
-          <span class="txt">
-            <span class="label">{{ card.label }}</span>
-            <span class="value">{{ card.display }}</span>
-            @if (card.hint) { <span class="hint">{{ card.hint }}</span> }
-          </span>
-          <mat-icon class="go">arrow_forward</mat-icon>
-        </button>
+    <section class="portfolio card" [class.wrapped]="!portfolioExpanded()" (mouseenter)="onPortfolioEnter()" (mouseleave)="onPortfolioLeave()" (click)="pinPortfolioFromUse($event)">
+      <div class="portfolio-head">
+        <div class="section-kicker"><mat-icon>auto_awesome</mat-icon>Portfolio at a glance</div>
+        <div class="row">
+          @if (prefs.prefs().showRecommendations && portfolioExpanded()) { <app-mode-badge mode="demo" label="Rule-based" /> }
+          <button type="button" mat-icon-button class="wrap-open" data-wrap-toggle (click)="togglePortfolio($event)" [attr.aria-expanded]="portfolioExpanded()" [attr.aria-label]="portfolioToggleLabel()" [matTooltip]="portfolioToggleLabel()">
+            <mat-icon>{{ portfolioToggleLabel() === 'Hide' ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+        </div>
+      </div>
+      <div class="portfolio-body" [class.is-off]="!portfolioExpanded()">
+      <div class="cards">
+        @for (card of d.cards; track card.key) {
+          <button class="kcard card" [class]="card.tone" (click)="openCard(card)" [attr.aria-label]="card.label + ': ' + card.display + '. Open report.'">
+            <span class="ic"><mat-icon>{{ card.icon }}</mat-icon></span>
+            <span class="txt">
+              <span class="label">{{ card.label }}</span>
+              <span class="value">{{ card.display }}</span>
+              @if (card.hint) { <span class="hint">{{ card.hint }}</span> }
+            </span>
+            <mat-icon class="go">arrow_forward</mat-icon>
+          </button>
+        }
+      </div>
+      @if (prefs.prefs().showRecommendations) {
+        <div class="strip-grid">
+          @for (r of d.recommendations; track r.title) {
+            <button class="rec" [class]="r.severity" (click)="open(r.reportId, [], 'data', r.query)">
+              <div class="ic"><mat-icon>{{ r.icon }}</mat-icon></div>
+              <div class="txt"><strong>{{ r.title }}</strong><span>{{ r.detail }}</span></div>
+              <span class="count">{{ r.count }}</span>
+            </button>
+          } @empty { <div class="muted empty-rec">Nothing needs attention right now.</div> }
+        </div>
+      } @else {
+        <p class="muted rec-off">AI recommendations are turned off in <a routerLink="/preferences">Preferences</a>.</p>
+      }
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div class="section-kicker"><mat-icon>show_chart</mat-icon>Trends and charts</div>
+      <a routerLink="/chart-settings" class="link">Chart settings</a>
+    </div>
+    @if (chartsOn('monthly-trends') || chartsOn('compliance-rate')) {
+    <div class="row-a">
+      @if (chartsOn('monthly-trends')) {
+      <section class="card card-pad panel chart-card">
+        <div class="card-title"><span class="row"><mat-icon class="title-ic">show_chart</mat-icon>Monthly report trends</span> <span class="sub">Last 12 months · click a point to open those records</span></div>
+        <app-chart type="line" [labels]="c.trendLabels" [series]="c.trendSeries" [height]="340" [live]="true" [clickable]="true" (pointClick)="onTrendClick($event)" ariaLabel="Monthly trends" />
+      </section>
+      }
+      @if (chartsOn('compliance-rate')) {
+      <section class="card card-pad panel chart-card">
+        <div class="card-title"><span class="row"><mat-icon class="title-ic">speed</mat-icon>Compliance rate trend</span> <span class="sub">Monthly snapshots</span></div>
+        <app-chart type="line" [labels]="c.trendLabels" [series]="c.rateSeries" [percent]="true" [legend]="false" [live]="true" [height]="340" ariaLabel="Compliance rate trend" />
+      </section>
       }
     </div>
+    }
 
-    <div class="row-a">
-      <section class="card card-pad">
-        <div class="card-title">Monthly report trends <span class="sub">Last 12 months · click a point to open those records</span></div>
-        <app-chart type="line" [labels]="c.trendLabels" [series]="c.trendSeries" [height]="280" [clickable]="true" (pointClick)="onTrendClick($event)" ariaLabel="Monthly trends" />
-      </section>
-      <section class="card card-pad">
-        <div class="card-title">Compliance rate trend <span class="sub">Monthly snapshots</span></div>
-        <app-chart type="line" [labels]="c.trendLabels" [series]="c.rateSeries" [percent]="true" [legend]="false" [height]="280" ariaLabel="Compliance rate trend" />
-      </section>
-    </div>
-
-    <section class="card card-pad bu">
-      <div class="card-title">Business unit statistics <span class="sub">Click a bar or a number to open the matching records</span></div>
-      <app-chart type="bar" [labels]="c.buLabels" [series]="c.buSeries" [height]="300" [clickable]="true" (pointClick)="onBuClick($event)" ariaLabel="Business unit statistics" />
+    <section class="card card-pad bu panel chart-card">
+      <div class="card-title"><span class="row"><mat-icon class="title-ic">apartment</mat-icon>Business unit statistics</span> <span class="sub">Click a bar or a number to open the matching records</span></div>
+      @if (chartsOn('business-units')) {
+      <app-chart-bars-3d [labels]="c.buLabels" [series]="c.buSeries" [height]="360" [clickable]="true" (pointClick)="onBuClick($event)" ariaLabel="Business unit statistics" />
+      }
       <div class="table-wrap">
         <table class="tbl">
           <thead><tr><th>Business unit</th><th>Region</th><th class="num">Defaults</th><th class="num">Active accounts</th><th class="num">Compliant</th><th class="num">Non-compliant</th><th class="num">Compliance %</th><th class="num">Waivers</th></tr></thead>
@@ -71,9 +139,53 @@
       </div>
     </section>
 
+    <section class="card card-pad panel chart-card">
+      <div class="card-title"><span class="row"><mat-icon class="title-ic">shield</mat-icon>Vendor risk analysis</span> <span class="sub">High risk, low risk and risk-free, from the vendor records</span></div>
+      <div class="risk-actions">
+        <a mat-stroked-button routerLink="/reports/vendor-risk"><mat-icon>table_chart</mat-icon>Open risk report</a>
+        <a mat-stroked-button routerLink="/assistant" [queryParams]="{ q: riskQuestion }"><mat-icon>auto_awesome</mat-icon>AI risk analysis</a>
+      </div>
+      <div class="risk-picks">
+        <button type="button" class="kcard bad" (click)="open('vendor-risk', [{ field: 'riskType', operator: 'eq', value: 'High' }])">
+          <span class="ic"><mat-icon>gpp_bad</mat-icon></span>
+          <span class="txt"><span class="label">High risk</span><span class="value">{{ risk().high.toLocaleString() }}</span><span class="hint">Elevated class or an open major deficiency</span></span>
+        </button>
+        <button type="button" class="kcard warn" (click)="open('vendor-risk', [{ field: 'riskType', operator: 'eq', value: 'Low' }])">
+          <span class="ic"><mat-icon>gpp_maybe</mat-icon></span>
+          <span class="txt"><span class="label">Low risk</span><span class="value">{{ risk().low.toLocaleString() }}</span><span class="hint">Not high risk, and not fully clear</span></span>
+        </button>
+        <button type="button" class="kcard good" (click)="open('vendor-risk', [{ field: 'riskType', operator: 'eq', value: 'Risk-free' }])">
+          <span class="ic"><mat-icon>verified_user</mat-icon></span>
+          <span class="txt"><span class="label">Risk-free</span><span class="value">{{ risk().free.toLocaleString() }}</span><span class="hint">Low risk class and nothing outstanding</span></span>
+        </button>
+      </div>
+      @if (chartsOn('vendor-risk-mix') || chartsOn('vendor-risk-by-unit')) {
+      <div class="row-a">
+        @if (chartsOn('vendor-risk-mix')) {
+        <app-chart-gallery type="donut" [labels]="risk().donutLabels" [series]="risk().donutSeries" [height]="300" [clickable]="true" (pointClick)="onRiskSlice($event)" ariaLabel="Vendors by risk type" />
+        }
+        @if (chartsOn('vendor-risk-by-unit')) {
+        <app-chart-gallery type="stacked-bar" [labels]="risk().labels" [series]="risk().series" [height]="300" [clickable]="true" (pointClick)="onRiskBar($event)" ariaLabel="Vendor risk by business unit" />
+        }
+      </div>
+      }
+    </section>
+
+    @if (addedCharts().length) {
+      <div class="section-kicker"><mat-icon>bookmark_added</mat-icon>More charts <a class="kicker-link" routerLink="/chart-settings">Chart settings</a></div>
+      <div class="row-a">
+        @for (chart of addedCharts(); track chart.id) {
+          <section class="card card-pad panel chart-card">
+            <div class="card-title"><span class="row"><mat-icon class="title-ic">{{ chart.visual === 'line' ? 'show_chart' : 'bar_chart' }}</mat-icon>{{ chart.title }}</span> <span class="sub">{{ chart.subtitle }}</span></div>
+            <app-chart-gallery [type]="chart.visual" [labels]="chart.labels" [series]="chart.series" [percent]="chart.percent" [height]="340" [clickable]="true" (pointClick)="onBoardClick(chart, $event)" [ariaLabel]="chart.title" />
+          </section>
+        }
+      </div>
+    }
+
     <div class="row-c">
-      <section class="card card-pad">
-        <div class="card-title">Recently accessed reports <a routerLink="/history" class="link">History</a></div>
+      <section class="card card-pad panel">
+        <div class="card-title"><span class="row"><mat-icon class="title-ic">history</mat-icon>Recently accessed reports</span> <a routerLink="/history" class="link">History</a></div>
         <div class="list">
           @for (r of d.recentlyAccessed; track r.id) {
             <button class="li" (click)="open(r.reportId, [], 'data', r.query)">
@@ -85,8 +197,8 @@
           } @empty { <div class="muted">No reports opened yet.</div> }
         </div>
       </section>
-      <section class="card card-pad">
-        <div class="card-title">Recently generated reports <span class="sub">Downloads</span></div>
+      <section class="card card-pad panel">
+        <div class="card-title"><span class="row"><mat-icon class="title-ic">download</mat-icon>Recently generated reports</span> <span class="sub">Downloads</span></div>
         <div class="list">
           @for (r of d.recentlyGenerated; track r.id) {
             <button class="li" (click)="open(r.reportId, [], 'data', r.query)">
@@ -97,22 +209,12 @@
           } @empty { <div class="muted">No exports yet.</div> }
         </div>
       </section>
-      <section class="card card-pad recs">
-        <div class="card-title"><span class="row"><mat-icon class="spark">auto_awesome</mat-icon>Needs attention</span><app-mode-badge mode="demo" label="Rule-based" /></div>
-        @if (prefs.prefs().showRecommendations) {
-          @for (r of d.recommendations; track r.title) {
-            <button class="rec" [class]="r.severity" (click)="open(r.reportId, [], 'data', r.query)">
-              <div class="ic"><mat-icon>{{ r.icon }}</mat-icon></div>
-              <div class="txt"><strong>{{ r.title }}</strong><span>{{ r.detail }}</span></div>
-              <span class="count">{{ r.count }}</span>
-            </button>
-          } @empty { <div class="muted">Nothing needs attention right now.</div> }
-        } @else {
-          <div class="muted">Recommendations are turned off in <a routerLink="/preferences">Preferences</a>.</div>
-        }
-        <div class="card-title mt">Report usage <span class="sub">30 days</span></div>
-        <app-chart type="bar" [horizontal]="true" [labels]="c.usageLabels" [series]="c.usageSeries" [legend]="false" [height]="150" ariaLabel="Report usage" />
+      @if (chartsOn('report-usage')) {
+      <section class="card card-pad panel usage">
+        <div class="card-title"><span class="row"><mat-icon class="title-ic">bar_chart</mat-icon>Report usage</span> <span class="sub">30 days</span></div>
+        <app-chart type="bar" [horizontal]="true" [labels]="c.usageLabels" [series]="c.usageSeries" [legend]="false" [height]="220" ariaLabel="Report usage" />
       </section>
+      }
     </div>
   }
 </div>

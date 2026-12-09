@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using ReportingDashboard.Application.Reports;
+using ReportingDashboard.Domain.Entities;
 
 namespace ReportingDashboard.Application.Ai;
 
@@ -41,7 +42,7 @@ public static partial class DemoQueryParser
         if (report is null)
         {
             plan.Confidence = "low";
-            plan.Interpretation = "I couldn't tell which report you mean. Try mentioning insurance defaults, active accounts, compliance / vendors, or waived deficiencies.";
+            plan.Interpretation = "I couldn't tell which report you mean. Try mentioning insurance defaults, active accounts, compliance / vendors, waived deficiencies, or vendor risk.";
             return plan;
         }
         plan.ReportId = report.Id;
@@ -134,6 +135,9 @@ public static partial class DemoQueryParser
         }
 
         // Domain disambiguation (order matters: "waived deficiencies" is a waiver question, not compliance).
+        // Risk phrases are checked before the general vendor/compliance rule so "high risk vendors" opens Vendor Risk.
+        if (Regex.IsMatch(text, @"\brisk[-\s]?free\b|\b(high|low)[-\s]?risk\b|\brisk (analysis|type|class)\b|\bvendor risk\b"))
+            return Pick(ctx, ReportCatalog.VendorRisk, ref score);
         if (Regex.IsMatch(text, @"\bwaiv\w*")) return Pick(ctx, ReportCatalog.WaivedDeficiencies, ref score);
         if (Regex.IsMatch(text, @"\b(default|defaults|defaulted|in default)\b")) return Pick(ctx, ReportCatalog.InsuranceDefault, ref score);
         if (Regex.IsMatch(text, @"\b(vendors?|coi|certificates?|compliance|compliant|non-compliant|subcontractors?|deficienc\w*|out of compliance)\b"))
@@ -213,6 +217,24 @@ public static partial class DemoQueryParser
         {
             plan.Filters.Add(new FilterSpec { Field = "coiStatus", Operator = FilterOperators.Eq, Value = "Missing" });
             text = Regex.Replace(text, @"\b(missing|no) (certificates?|cois?)\b", " ");
+        }
+        if (report.Column("riskType") is not null)
+        {
+            if (Regex.IsMatch(text, @"\brisk[-\s]?free\b"))
+            {
+                plan.Filters.Add(new FilterSpec { Field = "riskType", Operator = FilterOperators.Eq, Value = RiskTypes.Free });
+                text = Regex.Replace(text, @"\brisk[-\s]?free\b", " ");
+            }
+            else if (Regex.IsMatch(text, @"\bhigh[-\s]?risk\b"))
+            {
+                plan.Filters.Add(new FilterSpec { Field = "riskType", Operator = FilterOperators.Eq, Value = RiskTypes.High });
+                text = Regex.Replace(text, @"\bhigh[-\s]?risk\b", " ");
+            }
+            else if (Regex.IsMatch(text, @"\blow[-\s]?risk\b"))
+            {
+                plan.Filters.Add(new FilterSpec { Field = "riskType", Operator = FilterOperators.Eq, Value = RiskTypes.Low });
+                text = Regex.Replace(text, @"\blow[-\s]?risk\b", " ");
+            }
         }
         if (report.Column("riskCategory") is not null && Regex.IsMatch(text, @"\bhigh[- ]risk\b") && !Regex.IsMatch(text, @"\bcritical\b"))
         {

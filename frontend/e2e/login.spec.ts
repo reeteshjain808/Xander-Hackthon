@@ -25,7 +25,9 @@ test.describe('Login & session', () => {
     await page.goto('/');
     await expect(page).toHaveURL(/\/login\?returnUrl=%2Fdashboard$/); // "/" opens the dashboard, which requires sign-in
     await expect(page.getByRole('heading', { name: 'Welcome Back' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Smarter Insurance Intelligence/ })).toBeVisible();
+    // The carousel rotates every 5 s, so check the slide that is shown and that slide 1 exists.
+    await expect(page.locator('app-login-carousel .slide.active h1')).toBeVisible();
+    await expect(page.locator('#login-slide-0 h1')).toContainText('Smarter Insurance.');
     await expect(page.locator('.ai-live')).toBeVisible();
     await page.waitForLoadState('networkidle');
     expect(errors).toEqual([]);

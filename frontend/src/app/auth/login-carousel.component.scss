@@ -1,0 +1,158 @@
+/*
+ * Sign-in carousel: backgrounds, slide transitions, copy, shared card styles and controls.
+ * Slide visuals: login-carousel-visuals(-2).scss. Responsive and reduced-motion rules: login-carousel-responsive.scss (last).
+ * The host stays statically positioned so the slide backgrounds (.bgs) cover the whole presentation panel
+ * (the nearest positioned ancestor, .showcase). Content sits above them.
+ */
+:host { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 14px; --ease: cubic-bezier(.2, .7, .2, 1); }
+
+/* ---------- per-slide identity: own accents, blended with the active theme (tokens only) ---------- */
+.k-intelligence { --s1: #6d5cff; --s2: #3b82f6; --s3: #22d3ee; }
+.k-compliance  { --s1: #14b8a6; --s2: #0ea5e9; --s3: #2dd4bf; }
+.k-analytics   { --s1: #22d3ee; --s2: #1e3a8a; --s3: #38bdf8; }
+.k-risk        { --s1: #8b5cf6; --s2: #4f46e5; --s3: #c084fc; }
+.k-platform    { --s1: #10b981; --s2: #3b82f6; --s3: #14b8a6; }
+.bg, .slide {
+  --a1: color-mix(in oklab, var(--s1) 72%, var(--rd-brand-1));
+  --a2: color-mix(in oklab, var(--s2) 72%, var(--rd-brand-2));
+  --a3: color-mix(in oklab, var(--s3) 72%, var(--rd-brand-3));
+  --t1: color-mix(in oklab, var(--a1) 62%, var(--rd-bd-text));
+  --t2: color-mix(in oklab, var(--a2) 55%, var(--rd-bd-text));
+  --t3: color-mix(in oklab, var(--a3) 62%, var(--rd-bd-text));
+}
+/* Infinite animations keep their place but stop while their slide is not shown. */
+.bg:not(.active) *, .slide:not(.active) *, .slide:not(.active) *::before, .slide:not(.active) *::after { animation-play-state: paused !important; }
+
+/* ---------- animated backgrounds ---------- */
+.bgs { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  /* Fade out towards the sign-in side so there is no visible edge. */
+  -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 100%); mask-image: linear-gradient(90deg, #000 60%, transparent 100%); }
+/* Inactive backgrounds stay rasterised at opacity 0 (no re-raster spike when they come back); their loops are paused. */
+.bg { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease;
+  background: radial-gradient(110% 80% at 0% 0%, color-mix(in srgb, var(--a2) 24%, transparent), transparent 62%),
+    radial-gradient(90% 70% at 85% 100%, color-mix(in srgb, var(--a1) 18%, transparent), transparent 70%); }
+.bg.active { opacity: 1; }
+.bg i { position: absolute; display: block; will-change: transform; }
+/* Moving accent glows: the continuously animated gradient. */
+.orb { width: 62%; aspect-ratio: 1; border-radius: 50%; opacity: .6; }
+.o1 { top: -20%; left: -15%; background: radial-gradient(circle, var(--a1), transparent 65%); animation: orb-a 12s ease-in-out infinite alternate; }
+.o2 { bottom: -25%; right: -15%; background: radial-gradient(circle, var(--a2), transparent 65%); animation: orb-b 14s ease-in-out infinite alternate; }
+.o3 { top: 30%; left: 30%; width: 44%; opacity: .36; background: radial-gradient(circle, var(--a3), transparent 65%); animation: orb-c 10s ease-in-out infinite alternate; }
+@keyframes orb-a { to { transform: translate(28%, 22%) scale(1.2); } }
+@keyframes orb-b { to { transform: translate(-26%, -20%) scale(1.15); } }
+@keyframes orb-c { from { transform: translate(-22%, 14%) scale(.85); } to { transform: translate(24%, -22%) scale(1.2); } }
+/* A light beam sweeping diagonally across the panel. */
+.beam { top: -40%; bottom: -40%; left: 0; width: 26%; rotate: 18deg; animation: sweep 8s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--a3) 20%, transparent) 50%, transparent); }
+@keyframes sweep { from { transform: translateX(-160%); } to { transform: translateX(520%); } }
+/* Rising data particles. */
+.pt { width: 10px; height: 10px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, var(--t3) 0 2px, color-mix(in srgb, var(--a3) 45%, transparent) 2.5px, transparent 70%);
+  animation: rise 7s linear infinite; animation-delay: calc(var(--d) * -1s); }
+.pt:nth-child(3n) { animation-duration: 9s; }
+.pt:nth-child(4n) { animation-duration: 5.5s; }
+@keyframes rise { 0% { opacity: 0; transform: none; } 15% { opacity: .9; } 80% { opacity: .6; } 100% { opacity: 0; transform: translate(26px, -190px); } }
+@keyframes spin { to { transform: rotate(1turn); } }
+/* Overscan only where each drift needs it; no own mask (an extra offscreen pass), the panel mask already fades it. */
+.pattern { inset: -80px -30px -30px -170px; opacity: .45; }
+/* 1 — drifting dot field */
+.bg.k-intelligence .pattern { background: radial-gradient(circle at 2px 2px, color-mix(in srgb, var(--a3) 70%, transparent) 1.4px, transparent 2px) 0 0 / 34px 34px; animation: drift-diag 12s linear infinite; }
+/* 2 — breathing monitoring rings */
+.bg.k-compliance .pattern { background: repeating-radial-gradient(circle at 70% 62%, transparent 0 38px, color-mix(in srgb, var(--a1) 30%, transparent) 38px 39px); animation: breathe 5s ease-in-out infinite alternate; }
+/* 3 — deep navy with a moving perspective data floor */
+.bg.k-analytics::before { content: ''; position: absolute; inset: 0; background: linear-gradient(170deg, color-mix(in oklab, var(--s2) 34%, transparent), transparent 75%); }
+.bg.k-analytics .pattern { inset: 45% -25% -40%; opacity: .8; transform-origin: 50% 0; animation: floor 2.2s linear infinite;
+  background: linear-gradient(color-mix(in srgb, var(--a1) 40%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, color-mix(in srgb, var(--a1) 40%, transparent) 1px, transparent 1px) 0 0 / 56px 56px;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+@keyframes floor { from { transform: perspective(420px) rotateX(64deg) translateY(0); } to { transform: perspective(420px) rotateX(64deg) translateY(56px); } }
+/* 4 — drifting neural lattice */
+.bg.k-risk .pattern { animation: drift-side 14s linear infinite; background:
+    repeating-linear-gradient(60deg, transparent 0 46px, color-mix(in srgb, var(--a3) 24%, transparent) 46px 47px),
+    repeating-linear-gradient(-60deg, transparent 0 46px, color-mix(in srgb, var(--a3) 24%, transparent) 46px 47px); }
+/* 5 — sliding light bands */
+.bg.k-platform .pattern { opacity: .55; animation: drift-side 9s linear infinite;
+  background: repeating-linear-gradient(115deg, transparent 0 90px, color-mix(in srgb, var(--a3) 15%, transparent) 90px 150px); }
+@keyframes drift-diag { to { transform: translate(68px, 68px); } }
+@keyframes drift-side { to { transform: translateX(160px); } }
+@keyframes breathe { from { transform: scale(.94); } to { transform: scale(1.1); } }
+
+/* ---------- slides: slide + crossfade, direction-aware ---------- */
+.stage { position: relative; z-index: 1; flex: 1; min-height: 520px; }
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 18px; opacity: 0; visibility: hidden; pointer-events: none; }
+.slide.active { opacity: 1; visibility: visible; pointer-events: auto; animation: in-f .8s var(--ease) both; }
+.slide.leaving { animation: out-f .45s ease both; }
+:host(.back) .slide.active { animation-name: in-b; }
+:host(.back) .slide.leaving { animation-name: out-b; }
+/* The entering slide only slides (no whole-slide opacity, which would need a full-size offscreen pass); its copy, scene and
+   cards fade in individually. */
+@keyframes in-f { from { transform: translateX(56px); } }
+@keyframes in-b { from { transform: translateX(-56px); } }
+@keyframes out-f { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; transform: translateX(-56px); } }
+@keyframes out-b { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; transform: translateX(56px); } }
+
+.copy { flex: none; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; letter-spacing: .02em; padding: 5px 12px 5px 9px; border-radius: 999px;
+  color: var(--rd-bd-text); background: color-mix(in srgb, var(--a1) 16%, transparent); border: 1px solid color-mix(in srgb, var(--a1) 40%, transparent);
+  mat-icon { font-size: 16px; width: 16px; height: 16px; color: var(--t3); }
+}
+h1 { font-size: clamp(28px, 3vw, 42px); line-height: 1.12; letter-spacing: -.03em; margin: 14px 0 12px; color: var(--rd-bd-text); font-weight: 700; }
+.lead, .accent { display: block; }
+.accent { padding-bottom: .06em; -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-image: linear-gradient(90deg, var(--t1), var(--t3) 55%, var(--t2)); }
+.copy p { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.6; color: var(--rd-bd-muted); }
+/* Text entrance, staggered */
+.slide.active {
+  .eyebrow { animation: from-left .6s var(--ease) .1s both; }
+  .lead { animation: rise .7s var(--ease) .18s both; }
+  .accent { animation: wipe 1s var(--ease) .3s both; }
+  .copy p { animation: rise .7s var(--ease) .45s both; }
+  .scene { animation: fade-in .7s ease .15s both; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes wipe { from { opacity: 0; transform: translateX(-12px); clip-path: inset(-20% 100% -30% 0); } to { clip-path: inset(-20% -5% -30% 0); } }
+
+/* ---------- visual: a 640 × 400 scene scaled to the space left under the copy (1 design px = var(--u), set by the component) ---------- */
+.visual { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; --u: 1px; /* set by the component to fit */ }
+.scene { position: relative; flex: none; width: calc(640 * var(--u)); height: calc(400 * var(--u));
+  font-size: max(10px, calc(12 * var(--u))); line-height: 1.3; color: var(--rd-bd-text); }
+.scene svg { display: block; overflow: visible; }
+.tile { position: absolute; box-sizing: border-box; border-radius: calc(14 * var(--u)); padding: calc(11 * var(--u)) calc(13 * var(--u));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--a1) 12%, transparent), transparent 55%), var(--rd-bd-panel);
+  border: 1px solid var(--rd-bd-glass-border); box-shadow: 0 12px 26px -14px var(--rd-bd-shadow), inset 0 1px 0 var(--rd-bd-glass-border); }
+.tile small, .scene small { color: var(--rd-bd-muted); }
+.sample { position: absolute; z-index: 2; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px;
+  color: var(--rd-bd-muted); background: var(--rd-bd-panel); border: 1px solid var(--rd-bd-glass-border); white-space: nowrap; }
+/* A figure that counts up keeps the width of its final value (no layout shift). */
+.num { display: inline-flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+.num::after { content: attr(data-v); height: 0; overflow: hidden; visibility: hidden; }
+/* Staggered entrance (--d) and gentle floating (individual `translate`, so it combines with the entrance transform). */
+.fl { animation: bob 6s ease-in-out calc(var(--d, 0) * -1.7s) infinite alternate; }
+.slide.active .fl { animation: pop .8s var(--ease) calc(.3s + var(--d, 0) * .12s) both, bob 6s ease-in-out calc(var(--d, 0) * -1.7s) infinite alternate; }
+.slide.active .pop { animation: pop .8s var(--ease) calc(.3s + var(--d, 0) * .12s) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(22px) scale(.94); } }
+@keyframes bob { from { translate: 0 -6px; } to { translate: 0 6px; } }
+
+/* ---------- controls ---------- */
+.controls { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
+.dots { display: flex; align-items: center; gap: 8px; }
+.dot { all: unset; box-sizing: border-box; position: relative; width: 10px; height: 10px; border-radius: 999px; cursor: pointer; overflow: hidden;
+  background: color-mix(in srgb, var(--rd-bd-text) 28%, transparent); transition: width .35s var(--ease), background .3s;
+  &:hover { background: color-mix(in srgb, var(--rd-bd-text) 50%, transparent); }
+  &:focus-visible { outline: 2px solid var(--rd-bd-text); outline-offset: 3px; }
+  &.active { width: 42px; background: color-mix(in srgb, var(--rd-bd-text) 22%, transparent); } }
+.fill { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; border-radius: inherit; background: linear-gradient(90deg, var(--rd-brand-1), var(--rd-brand-2)); }
+.dot.active .fill { animation: progress linear forwards; }
+:host(.paused) .dot.active .fill { animation-play-state: paused; }
+@keyframes progress { to { transform: scaleX(1); } }
+.counter { font-size: 12px; color: var(--rd-bd-muted); font-variant-numeric: tabular-nums; letter-spacing: .04em; b { color: var(--rd-bd-text); font-weight: 600; } }
+.nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.ctl { all: unset; box-sizing: border-box; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--rd-bd-text);
+  background: var(--rd-bd-glass); border: 1px solid var(--rd-bd-glass-border); transition: background .2s, transform .2s;
+  &:hover { background: color-mix(in srgb, var(--rd-bd-text) 14%, transparent); }
+  &:active { transform: scale(.92); }
+  &:focus-visible { outline: 2px solid var(--rd-bd-text); outline-offset: 2px; }
+  mat-icon { font-size: 20px; width: 20px; height: 20px; } }
+.play mat-icon { font-size: 18px; width: 18px; height: 18px; }

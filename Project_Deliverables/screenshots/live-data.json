@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-30T12:29:06.967Z",
+  "capturedAt": "2026-11-30T16:08:43.294Z",
   "reports": [
     {
       "id": "insurance-default",
@@ -10,8 +10,8 @@
       "columnCount": 25,
       "defaultVisibleColumns": 9,
       "totalRecords": 141,
-      "lastRunAt": "2026-11-30T12:28:34.6219471",
-      "runCount": 33
+      "lastRunAt": "2026-11-30T16:08:13.9886546",
+      "runCount": 42
     },
     {
       "id": "active-accounts",
@@ -22,8 +22,8 @@
       "columnCount": 18,
       "defaultVisibleColumns": 8,
       "totalRecords": 432,
-      "lastRunAt": "2026-11-30T12:28:37.9203152",
-      "runCount": 32
+      "lastRunAt": "2026-11-30T16:08:17.1295731",
+      "runCount": 47
     },
     {
       "id": "compliance",
@@ -34,8 +34,8 @@
       "columnCount": 17,
       "defaultVisibleColumns": 8,
       "totalRecords": 368,
-      "lastRunAt": "2026-11-30T12:29:01.7278436",
-      "runCount": 54
+      "lastRunAt": "2026-11-30T16:08:38.5800941",
+      "runCount": 104
     },
     {
       "id": "waived-deficiencies",
@@ -46,8 +46,8 @@
       "columnCount": 20,
       "defaultVisibleColumns": 9,
       "totalRecords": 89,
-      "lastRunAt": "2026-11-30T12:28:53.9185883",
-      "runCount": 40
+      "lastRunAt": "2026-11-30T16:08:31.0400732",
+      "runCount": 55
     }
   ],
   "dashboard": {
@@ -361,7 +361,7 @@
     ],
     "recentlyAccessed": [
       {
-        "id": 159,
+        "id": 248,
         "reportId": "compliance",
         "reportName": "Compliance Report",
         "source": "ai",
@@ -379,12 +379,12 @@
           "pageSize": 25
         },
         "recordCount": 75,
-        "durationMs": 171,
-        "runAt": "2026-11-30T12:29:01.7278436Z",
+        "durationMs": 45,
+        "runAt": "2026-11-30T16:08:38.5800941Z",
         "userName": "demo.admin"
       },
       {
-        "id": 158,
+        "id": 247,
         "reportId": "waived-deficiencies",
         "reportName": "Waived Deficiency Report",
         "source": "grid",
@@ -401,12 +401,12 @@
           "pageSize": 25
         },
         "recordCount": 6,
-        "durationMs": 49,
-        "runAt": "2026-11-30T12:28:53.9185883Z",
+        "durationMs": 19,
+        "runAt": "2026-11-30T16:08:31.0400732Z",
         "userName": "demo.admin"
       },
       {
-        "id": 157,
+        "id": 246,
         "reportId": "waived-deficiencies",
         "reportName": "Waived Deficiency Report",
         "source": "grid",
@@ -417,12 +417,12 @@
           "pageSize": 25
         },
         "recordCount": 89,
-        "durationMs": 52,
-        "runAt": "2026-11-30T12:28:44.3603018Z",
+        "durationMs": 13,
+        "runAt": "2026-11-30T16:08:23.0749355Z",
         "userName": "demo.admin"
       },
       {
-        "id": 156,
+        "id": 245,
         "reportId": "compliance",
         "reportName": "Compliance Report",
         "source": "grid",
@@ -433,12 +433,12 @@
           "pageSize": 25
         },
         "recordCount": 368,
-        "durationMs": 60,
-        "runAt": "2026-11-30T12:28:41.0986674Z",
+        "durationMs": 33,
+        "runAt": "2026-11-30T16:08:20.0891196Z",
         "userName": "demo.admin"
       },
       {
-        "id": 155,
+        "id": 244,
         "reportId": "active-accounts",
         "reportName": "Active Account Report",
         "source": "grid",
@@ -449,12 +449,12 @@
           "pageSize": 25
         },
         "recordCount": 432,
-        "durationMs": 54,
-        "runAt": "2026-11-30T12:28:37.9203152Z",
+        "durationMs": 39,
+        "runAt": "2026-11-30T16:08:17.1295731Z",
         "userName": "demo.admin"
       },
       {
-        "id": 154,
+        "id": 243,
         "reportId": "insurance-default",
         "reportName": "Insurance Default Report",
         "source": "grid",
@@ -465,49 +465,61 @@
           "pageSize": 25
         },
         "recordCount": 141,
-        "durationMs": 78,
-        "runAt": "2026-11-30T12:28:34.6219471Z",
+        "durationMs": 12,
+        "runAt": "2026-11-30T16:08:13.9886546Z",
         "userName": "demo.admin"
       },
       {
-        "id": 73,
-        "reportId": "active-accounts",
-        "reportName": "Active Account Report",
-        "source": "grid",
+        "id": 238,
+        "reportId": "waived-deficiencies",
+        "reportName": "Waived Deficiency Report",
+        "source": "voice",
+        "naturalLanguageQuery": "show all waived deficiencies",
         "query": {
           "filters": [],
           "sort": [],
           "page": 1,
           "pageSize": 25
         },
-        "recordCount": 157,
-        "durationMs": 226,
-        "runAt": "2026-11-30T01:02:45.1612391Z",
-        "userName": "demo.user"
+        "recordCount": 89,
+        "durationMs": 10,
+        "runAt": "2026-11-30T16:04:49.2166229Z",
+        "userName": "demo.admin"
       },
       {
-        "id": 136,
+        "id": 237,
         "reportId": "compliance",
         "reportName": "Compliance Report",
         "source": "ai",
-        "naturalLanguageQuery": "Find non-compliant vendors",
+        "naturalLanguageQuery": "only the ones in Construction Services",
         "query": {
-          "filters": [],
+          "filters": [
+            {
+              "field": "complianceStatus",
+              "operator": "eq",
+              "value": "Non-Compliant"
+            },
+            {
+              "field": "businessUnit",
+              "operator": "eq",
+              "value": "Construction Services"
+            }
+          ],
           "sort": [],
           "page": 1,
           "pageSize": 25
         },
-        "recordCount": 65,
-        "durationMs": 48,
-        "runAt": "2026-11-29T23:13:45.1621775Z",
-        "userName": "demo.user"
+        "recordCount": 5,
+        "durationMs": 137,
+        "runAt": "2026-11-30T16:04:42.5996135Z",
+        "userName": "demo.admin"
       }
     ],
     "recentlyGenerated": [
       {
-        "id": 66,
-        "reportId": "insurance-default",
-        "reportName": "Insurance Default Report",
+        "id": 242,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
         "source": "export",
         "exportFormat": "csv",
         "query": {
@@ -516,100 +528,33 @@
           "page": 1,
           "pageSize": 25
         },
-        "recordCount": 231,
-        "durationMs": 61,
-        "runAt": "2026-11-30T01:44:45.1611281Z",
-        "userName": "demo.manager"
+        "recordCount": 368,
+        "durationMs": 212,
+        "runAt": "2026-11-30T16:05:20.27919Z",
+        "userName": "demo.admin"
       },
       {
-        "id": 89,
-        "reportId": "waived-deficiencies",
-        "reportName": "Waived Deficiency Report",
-        "source": "export",
-        "exportFormat": "pdf",
-        "query": {
-          "filters": [],
-          "sort": [],
-          "page": 1,
-          "pageSize": 25
-        },
-        "recordCount": 299,
-        "durationMs": 47,
-        "runAt": "2026-11-29T08:11:45.1614231Z",
-        "userName": "demo.manager"
-      },
-      {
-        "id": 59,
-        "reportId": "waived-deficiencies",
-        "reportName": "Waived Deficiency Report",
-        "source": "export",
-        "exportFormat": "pdf",
-        "query": {
-          "filters": [],
-          "sort": [],
-          "page": 1,
-          "pageSize": 25
-        },
-        "recordCount": 138,
-        "durationMs": 81,
-        "runAt": "2026-11-29T03:48:45.1609949Z",
-        "userName": "demo.user"
-      },
-      {
-        "id": 70,
+        "id": 241,
         "reportId": "compliance",
         "reportName": "Compliance Report",
         "source": "export",
         "exportFormat": "pdf",
+        "naturalLanguageQuery": "Analytics export",
         "query": {
           "filters": [],
           "sort": [],
           "page": 1,
           "pageSize": 25
         },
-        "recordCount": 307,
-        "durationMs": 131,
-        "runAt": "2026-11-26T04:49:45.161195Z",
-        "userName": "demo.manager"
+        "recordCount": 368,
+        "durationMs": 2652,
+        "runAt": "2026-11-30T16:05:11.9627887Z",
+        "userName": "demo.admin"
       },
       {
-        "id": 51,
+        "id": 240,
         "reportId": "compliance",
         "reportName": "Compliance Report",
-        "source": "export",
-        "exportFormat": "pdf",
-        "query": {
-          "filters": [],
-          "sort": [],
-          "page": 1,
-          "pageSize": 25
-        },
-        "recordCount": 221,
-        "durationMs": 134,
-        "runAt": "2026-11-19T22:34:45.1608853Z",
-        "userName": "demo.user"
-      },
-      {
-        "id": 102,
-        "reportId": "insurance-default",
-        "reportName": "Insurance Default Report",
-        "source": "export",
-        "exportFormat": "pdf",
-        "query": {
-          "filters": [],
-          "sort": [],
-          "page": 1,
-          "pageSize": 25
-        },
-        "recordCount": 77,
-        "durationMs": 255,
-        "runAt": "2026-11-17T17:27:45.1617261Z",
-        "userName": "demo.manager"
-      },
-      {
-        "id": 6,
-        "reportId": "active-accounts",
-        "reportName": "Active Account Report",
         "source": "export",
         "exportFormat": "xlsx",
         "query": {
@@ -618,15 +563,50 @@
           "page": 1,
           "pageSize": 25
         },
-        "recordCount": 199,
-        "durationMs": 86,
-        "runAt": "2026-11-15T17:47:45.1599506Z",
-        "userName": "demo.user"
+        "recordCount": 368,
+        "durationMs": 3313,
+        "runAt": "2026-11-30T16:05:02.1676918Z",
+        "userName": "demo.admin"
       },
       {
-        "id": 126,
-        "reportId": "insurance-default",
-        "reportName": "Insurance Default Report",
+        "id": 223,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "export",
+        "exportFormat": "csv",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 368,
+        "durationMs": 96,
+        "runAt": "2026-11-30T15:53:49.1189848Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 222,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "export",
+        "exportFormat": "pdf",
+        "naturalLanguageQuery": "Analytics export",
+        "query": {
+          "filters": [],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 368,
+        "durationMs": 577,
+        "runAt": "2026-11-30T15:53:40.3596873Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 221,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
         "source": "export",
         "exportFormat": "xlsx",
         "query": {
@@ -635,122 +615,170 @@
           "page": 1,
           "pageSize": 25
         },
-        "recordCount": 60,
-        "durationMs": 89,
-        "runAt": "2026-11-13T22:47:45.1620103Z",
-        "userName": "demo.manager"
+        "recordCount": 368,
+        "durationMs": 404,
+        "runAt": "2026-11-30T15:53:33.4492564Z",
+        "userName": "demo.admin"
+      },
+      {
+        "id": 206,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "export",
+        "exportFormat": "csv",
+        "naturalLanguageQuery": "Analytics export",
+        "query": {
+          "filters": [
+            {
+              "field": "complianceStatus",
+              "operator": "eq",
+              "value": "Non-Compliant"
+            }
+          ],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 75,
+        "durationMs": 435,
+        "runAt": "2026-11-30T14:51:26.0799509Z",
+        "userName": "demo.user"
+      },
+      {
+        "id": 205,
+        "reportId": "compliance",
+        "reportName": "Compliance Report",
+        "source": "export",
+        "exportFormat": "pdf",
+        "naturalLanguageQuery": "Analytics export",
+        "query": {
+          "filters": [
+            {
+              "field": "complianceStatus",
+              "operator": "eq",
+              "value": "Non-Compliant"
+            }
+          ],
+          "sort": [],
+          "page": 1,
+          "pageSize": 25
+        },
+        "recordCount": 75,
+        "durationMs": 1069,
+        "runAt": "2026-11-30T14:51:24.9627237Z",
+        "userName": "demo.user"
       }
     ],
     "usageByReport": [
       {
         "reportId": "insurance-default",
         "reportName": "Insurance Default Report",
-        "runs": 33
+        "runs": 42
       },
       {
         "reportId": "active-accounts",
         "reportName": "Active Account Report",
-        "runs": 32
+        "runs": 47
       },
       {
         "reportId": "compliance",
         "reportName": "Compliance Report",
-        "runs": 54
+        "runs": 104
       },
       {
         "reportId": "waived-deficiencies",
         "reportName": "Waived Deficiency Report",
-        "runs": 40
+        "runs": 55
       }
     ],
     "recentActivity": [
       {
-        "id": 159,
+        "id": 248,
         "icon": "auto_awesome",
         "title": "AI query on Compliance Report",
         "detail": "“Find non-compliant vendors” · 75 records",
-        "at": "2026-11-30T12:29:01.7278436Z",
+        "at": "2026-11-30T16:08:38.5800941Z",
         "reportId": "compliance",
         "source": "ai"
       },
       {
-        "id": 158,
+        "id": 247,
         "icon": "table_view",
         "title": "Viewed Waived Deficiency Report",
         "detail": "6 records",
-        "at": "2026-11-30T12:28:53.9185883Z",
+        "at": "2026-11-30T16:08:31.0400732Z",
         "reportId": "waived-deficiencies",
         "source": "grid"
       },
       {
-        "id": 157,
+        "id": 246,
         "icon": "table_view",
         "title": "Viewed Waived Deficiency Report",
         "detail": "89 records",
-        "at": "2026-11-30T12:28:44.3603018Z",
+        "at": "2026-11-30T16:08:23.0749355Z",
         "reportId": "waived-deficiencies",
         "source": "grid"
       },
       {
-        "id": 156,
+        "id": 245,
         "icon": "table_view",
         "title": "Viewed Compliance Report",
         "detail": "368 records",
-        "at": "2026-11-30T12:28:41.0986674Z",
+        "at": "2026-11-30T16:08:20.0891196Z",
         "reportId": "compliance",
         "source": "grid"
       },
       {
-        "id": 155,
+        "id": 244,
         "icon": "table_view",
         "title": "Viewed Active Account Report",
         "detail": "432 records",
-        "at": "2026-11-30T12:28:37.9203152Z",
+        "at": "2026-11-30T16:08:17.1295731Z",
         "reportId": "active-accounts",
         "source": "grid"
       },
       {
-        "id": 154,
+        "id": 243,
         "icon": "table_view",
         "title": "Viewed Insurance Default Report",
         "detail": "141 records",
-        "at": "2026-11-30T12:28:34.6219471Z",
+        "at": "2026-11-30T16:08:13.9886546Z",
         "reportId": "insurance-default",
         "source": "grid"
       },
       {
-        "id": 153,
-        "icon": "table_view",
-        "title": "Viewed Compliance Report",
+        "id": 242,
+        "icon": "download",
+        "title": "Exported Compliance Report (CSV)",
         "detail": "368 records",
-        "at": "2026-11-30T12:28:05.9613773Z",
+        "at": "2026-11-30T16:05:20.27919Z",
         "reportId": "compliance",
-        "source": "grid"
+        "source": "export"
       },
       {
-        "id": 152,
-        "icon": "table_view",
-        "title": "Viewed Compliance Report",
-        "detail": "368 records",
-        "at": "2026-11-30T12:25:09.8374205Z",
+        "id": 241,
+        "icon": "download",
+        "title": "Exported Compliance Report (PDF)",
+        "detail": "“Analytics export” · 368 records",
+        "at": "2026-11-30T16:05:11.9627887Z",
         "reportId": "compliance",
-        "source": "grid"
+        "source": "export"
       },
       {
-        "id": 151,
-        "icon": "table_view",
-        "title": "Viewed Compliance Report",
+        "id": 240,
+        "icon": "download",
+        "title": "Exported Compliance Report (XLSX)",
         "detail": "368 records",
-        "at": "2026-11-30T12:24:23.7424969Z",
+        "at": "2026-11-30T16:05:02.1676918Z",
         "reportId": "compliance",
-        "source": "grid"
+        "source": "export"
       },
       {
-        "id": 150,
+        "id": 239,
         "icon": "table_view",
         "title": "Viewed Compliance Report",
         "detail": "368 records",
-        "at": "2026-11-30T12:23:49.2456676Z",
+        "at": "2026-11-30T16:04:54.7826825Z",
         "reportId": "compliance",
         "source": "grid"
       }
@@ -840,8 +868,8 @@
       }
     ],
     "savedReports": 0,
-    "runsLast30Days": 159,
-    "generatedAt": "2026-11-30T12:29:07.0385064Z",
+    "runsLast30Days": 248,
+    "generatedAt": "2026-11-30T16:08:43.3632217Z",
     "isDemoData": true
   },
   "compliance": {
@@ -1479,7 +1507,7 @@
     ],
     "filterSummary": "All records",
     "sourceRule": "Active accounts (not ARC/CRP). A vendor is Non-Compliant when it has at least one Major deficiency that is not currently waived; waived deficiencies are suppressed.",
-    "generatedAt": "2026-11-30T12:29:07.5929855Z",
+    "generatedAt": "2026-11-30T16:08:43.8583014Z",
     "isDemoData": true
   },
   "defaults": {
@@ -2358,14 +2386,8 @@
     ],
     "filterSummary": "All records",
     "sourceRule": "Accounts with status ACC where today ≥ status date + notice days (NCNSDays for the vendor type, else 'All'), one row per outstanding deficiency. 'Waived' when today is within a waiver's effective and expiry dates.",
-    "generatedAt": "2026-11-30T12:29:07.8090756Z",
+    "generatedAt": "2026-11-30T16:08:43.9491848Z",
     "isDemoData": true
-  },
-  "aiStatus": {
-    "mode": "demo",
-    "provider": "demo",
-    "apiKeyConfigured": false,
-    "message": "No Anthropic API key is configured (set ANTHROPIC_API_KEY or Ai:ApiKey on the server). A deterministic built-in parser interprets requests; all data still comes from the database."
   },
   "accounts": {
     "charts": [
@@ -3024,7 +3046,7 @@
     ],
     "filterSummary": "All records",
     "sourceRule": "All insured accounts with their legacy status (InactSusWho): blank = Active, ACC = Default, RFR = Referral, PND = Pending, ARC/CRP = Inactive. 'Active accounts' are those not ARC/CRP.",
-    "generatedAt": "2026-11-30T12:30:38.664705Z",
+    "generatedAt": "2026-11-30T16:08:44.0080781Z",
     "isDemoData": true
   },
   "waivers": {
@@ -3735,7 +3757,13 @@
     ],
     "filterSummary": "All records",
     "sourceRule": "All deficiency waivers. Waiver status: Active when today is between the effective and expiry dates, Future when not yet effective, Expired after the expiry date.",
-    "generatedAt": "2026-11-30T12:30:38.8524747Z",
+    "generatedAt": "2026-11-30T16:08:44.070734Z",
     "isDemoData": true
+  },
+  "aiStatus": {
+    "mode": "demo",
+    "provider": "demo",
+    "apiKeyConfigured": false,
+    "message": "No Anthropic API key is configured (set ANTHROPIC_API_KEY or Ai:ApiKey on the server). A deterministic built-in parser interprets requests; all data still comes from the database."
   }
 }

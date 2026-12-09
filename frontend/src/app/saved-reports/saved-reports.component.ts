@@ -66,7 +66,7 @@ import { ConfirmDialogComponent, SaveReportData, SaveReportDialogComponent } fro
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
     .scard { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
     .top { display: flex; align-items: center; gap: 2px; }
-    .fav { color: #f59e0b; font-variation-settings: 'FILL' 1; }
+    .fav { color: var(--rd-chart-warn); font-variation-settings: 'FILL' 1; }
     h3 { margin: 0; font-size: 16px; } .desc { margin: 0; font-size: 13px; }
     .filters { display: flex; gap: 6px; flex-wrap: wrap; min-height: 26px; }
     .foot { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--rd-border); padding-top: 10px; margin-top: auto; }

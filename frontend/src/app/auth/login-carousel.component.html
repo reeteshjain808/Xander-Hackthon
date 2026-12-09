@@ -1,0 +1,213 @@
+<!-- Per-slide animated backgrounds (cover the whole presentation panel; decorative) -->
+<div class="bgs" aria-hidden="true">
+  @for (s of slides; track s.id; let i = $index) {
+    <div class="bg k-{{ s.id }}" [class.active]="i === index()">
+      <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="pattern"></i><i class="beam"></i>
+      @for (p of particles; track $index) { <i class="pt" [style.left.%]="p[0]" [style.top.%]="p[1]" [style.--d]="p[2]"></i> }
+    </div>
+  }
+</div>
+
+<div class="stage" #stage id="login-carousel-stage" role="region" aria-roledescription="carousel" aria-label="Insight Reports highlights" [attr.aria-live]="running() ? 'off' : 'polite'">
+  @for (s of slides; track s.id; let i = $index) {
+    <div class="slide k-{{ s.id }}" [class.active]="i === index()" [class.leaving]="i === previous() && i !== index()" role="tabpanel"
+      [id]="'login-slide-' + i" aria-roledescription="slide" [attr.aria-label]="(i + 1) + ' of ' + slides.length + ': ' + s.eyebrow"
+      [attr.aria-hidden]="i !== index()" [inert]="i !== index()" [attr.data-slide]="s.id">
+      <div class="copy">
+        <span class="eyebrow"><mat-icon>{{ s.icon }}</mat-icon>{{ s.eyebrow }}</span>
+        <h1><span class="lead">{{ s.lead }}</span>&ngsp;<span class="accent">{{ s.accent }}</span></h1>
+        <p>{{ s.description }}</p>
+      </div>
+
+      <div class="visual" #visual aria-hidden="true">
+        @switch (s.id) {
+          <!-- 1. AI core: a neural network feeding a living core, floating AI cards -->
+          @case ('intelligence') {
+            <div class="scene s-ai">
+              <!-- static links (never repainted) and, on their own layer, the moving pulses -->
+              <svg class="net" viewBox="0 0 640 400">
+                <path class="wire" [attr.d]="aiWires" />
+                @for (n of aiNodes; track $index) { <circle class="nd" [attr.cx]="n[0]" [attr.cy]="n[1]" r="3.5" /> }
+              </svg>
+              <svg class="net" viewBox="0 0 640 400">
+                @for (p of aiPulses; track $index) { <path class="pulse" [attr.d]="p" pathLength="100" [style.--d]="$index" /> }
+              </svg>
+              <div class="ctr core">
+                <i class="halo"></i><i class="ripple"></i><i class="ripple"></i>
+                <i class="orbit oa"><b></b><b></b></i><i class="orbit ob"><b></b></i>
+                <i class="viz">@for (b of vizBars; track b) { <i [style.--r]="b"></i> }</i>
+                <span class="ai-ball"><mat-icon>auto_awesome</mat-icon></span>
+              </div>
+              <div class="tile c-conf fl" style="--d: 1">
+                <small>Model confidence</small>
+                <b class="big num" data-v="94.2%">{{ count(i, 94.2, 1) }}%</b>
+                <span class="meter"><i></i></span>
+              </div>
+              <div class="tile c-sig fl" style="--d: 2">
+                <span class="hd"><i class="live"></i><small>Live data signals</small></span>
+                <b class="big"><span class="num" data-v="1,284">{{ count(i, 1284) }}</span>&ngsp;<small>/ min</small></b>
+                <span class="eq">@for (h of eq; track $index) { <i [style.--h]="h" [style.--d]="$index"></i> }</span>
+              </div>
+              <div class="tile c-ins fl" style="--d: 3">
+                <span class="avatar"><mat-icon>auto_awesome</mat-icon></span>
+                <span>@let ins = insight();
+                  <span class="hd"><small>AI insight</small></span>
+                  <p><mat-icon>{{ ins.icon }}</mat-icon>{{ ins.text }}</p>
+                </span>
+              </div>
+              <span class="sample">Sample preview</span>
+            </div>
+          }
+
+          <!-- 2. Compliance: a vendor moving Pending → Under review → Compliant, progress rings, status rows and a pipeline -->
+          @case ('compliance') {
+            <div class="scene s-comp">
+              <div class="tile vendor fl" style="--d: 0">
+                <span class="v-head">
+                  <span class="v-ic"><mat-icon>apartment</mat-icon></span>
+                  <span class="v-name"><b>Harbor Services</b><small>Vendor review · COI</small></span>
+                  <span class="state"><em class="st s-p">Pending</em><em class="st s-r">Under review</em><em class="st s-c">Compliant</em></span>
+                </span>
+                <div class="v-body">
+                  <div class="v-ring">
+                    <svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42" />
+                      <circle class="arc st s-p" cx="50" cy="50" r="42" pathLength="100" /><circle class="arc st s-r" cx="50" cy="50" r="42" pathLength="100" /><circle class="arc st s-c" cx="50" cy="50" r="42" pathLength="100" /></svg>
+                    <span class="v-pct"><b class="st s-p">30%</b><b class="st s-r">65%</b><b class="st s-c">100%</b></span>
+                  </div>
+                  <ul class="checks">
+                    @for (c of checks; track c) {
+                      <li [style.--d]="$index"><span class="ck"><mat-icon class="ck-w">schedule</mat-icon><mat-icon class="ck-ok">check_circle</mat-icon></span>{{ c }}</li>
+                    }
+                  </ul>
+                </div>
+                <span class="v-foot"><mat-icon>auto_awesome</mat-icon>Verified by AI · next review in 30 days</span>
+                <i class="scan"></i>
+              </div>
+              <div class="tile rings fl" style="--d: 1">
+                @for (r of rings; track r.label) {
+                  <div class="ring" [style.--p]="r.value" [style.--d]="$index">
+                    <span><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42" /><circle class="arc" cx="50" cy="50" r="42" pathLength="100" /></svg>
+                      <b class="num" [attr.data-v]="r.value + '%'">{{ count(i, r.value) }}%</b></span>
+                    <small>{{ r.label }}</small>
+                  </div>
+                }
+              </div>
+              <div class="tile row row1 fl tone-bad" style="--d: 2"><mat-icon>gpp_maybe</mat-icon><span><b>Northgate Builders</b><small>2 deficiencies · GL limit low</small></span><em>Deficient</em></div>
+              <div class="tile row row2 fl tone-good" style="--d: 3"><mat-icon>verified</mat-icon><span><b>Whitfield Property</b><small>All requirements met</small></span><em>Compliant</em></div>
+              <div class="tile pipe pop" style="--d: 4">
+                <span class="hd"><small>Compliance pipeline · live</small><span class="sample">Sample data</span></span>
+                <div class="p-track">
+                  <i class="p-line"></i>
+                  @for (t of tokens; track t) { <i class="mover" [style.--d]="t"><b class="tok"></b></i> }
+                  <span class="p-node n1 tone-warn"><i></i><span><b>Pending</b>&ngsp;<em>24</em></span></span>
+                  <span class="p-node n2 tone-info"><i></i><span><b>Under review</b>&ngsp;<em>12</em></span></span>
+                  <span class="p-node n3 tone-good"><i></i><span><b>Compliant</b>&ngsp;<em>368</em></span></span>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- 3. Analytics: drawing line and bar charts, moving data streams, floating KPI cards -->
+          @case ('analytics') {
+            <div class="scene s-anl">
+              @for (st of streams; track $index) { <i class="stream" [style.top.%]="st[0]" [style.--d]="st[1]" [style.--t.s]="st[2]"><b></b></i> }
+              <div class="tile chart fl" style="--d: 0">
+                <span class="hd"><b>Report activity · 12 months</b><span class="sample">Sample data</span></span>
+                <span class="legend"><i class="l1"></i>Defaults<i class="l2"></i>Activations</span>
+                <svg class="lines" viewBox="0 0 394 132">
+                  <path class="grid-l" d="M0 33 H394 M0 66 H394 M0 99 H394" />
+                  <path class="area" d="M0 112 C40 105 59 82 99 86 S158 58 197 63 S256 35 296 42 S354 16 394 14 V132 H0 Z" />
+                  <path class="ln l1" pathLength="100" d="M0 82 C40 88 69 68 108 77 S168 95 207 82 S266 60 305 75 S365 56 394 65" />
+                  <path class="ln l2" pathLength="100" d="M0 112 C40 105 59 82 99 86 S158 58 197 63 S256 35 296 42 S354 16 394 14" />
+                  <path class="pulse tp" pathLength="100" d="M0 112 C40 105 59 82 99 86 S158 58 197 63 S256 35 296 42 S354 16 394 14" />
+                </svg>
+                <div class="a-bars">@for (h of analyticsBars; track $index) { <i [style.height.%]="h" [style.--d]="$index"></i> }</div>
+              </div>
+              <div class="tile k1 fl" style="--d: 1"><small>Records analysed</small><b class="big num" data-v="12,480">{{ count(i, 12480) }}</b><em class="up"><mat-icon>trending_up</mat-icon>+12% QoQ</em></div>
+              <div class="tile k2 fl" style="--d: 2"><small>Avg. time to resolve</small><b class="big"><span class="num" data-v="4.2">{{ count(i, 4.2, 1) }}</span> days</b><em class="up"><mat-icon>trending_down</mat-icon>−0.8 days</em></div>
+              <div class="tile k3 fl" style="--d: 3">
+                <span class="donut"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="40" /><circle class="arc" cx="50" cy="50" r="40" pathLength="100" /></svg><b class="num" data-v="68%">{{ count(i, 68) }}%</b></span>
+                <span><b>Resolved on time</b><small>61% last quarter</small></span>
+              </div>
+              <div class="tile ticker pop" style="--d: 4">
+                <div class="tk">@for (rep of [0, 1]; track rep) { @for (t of ticker; track t.k) { <span>{{ t.k }}&ngsp;<em [class.dn]="!t.up">{{ t.v }}</em></span> } }</div>
+              </div>
+            </div>
+          }
+
+          <!-- 4. Risk: a neural network with travelling pulses, a scanning beam, an anomaly, risk score and alerts -->
+          @case ('risk') {
+            <div class="scene s-risk">
+              <svg class="net nn" viewBox="0 0 640 400">
+                <path class="wire" [attr.d]="nnWires" />
+                @for (n of nnNodes; track $index) { <circle class="nd" [attr.cx]="n[0]" [attr.cy]="n[1]" r="6" /> }
+                <circle class="nd bad" [attr.cx]="nnAnomaly[0]" [attr.cy]="nnAnomaly[1]" r="8" />
+                <circle class="nd out" cx="372" cy="190" r="12" />
+              </svg>
+              <svg class="net nn" viewBox="0 0 640 400">
+                @for (p of nnPulses; track $index) { <path class="pulse" [attr.d]="p" pathLength="100" [style.--d]="$index" /> }
+              </svg>
+              <div class="ctr anom"><i class="rip"></i><i class="rip"></i></div>
+              <span class="sweep"><i></i></span>
+              <div class="tile alert r1 fl tone-bad" style="--d: 1"><span class="adot"></span><span><b>High risk detected</b><small>3 insureds with lapsed general liability</small></span></div>
+              <div class="tile alert r2 fl tone-warn" style="--d: 2"><span class="adot"></span><span><b>Unusual pattern</b><small>Defaults up 18% in Construction</small></span></div>
+              <div class="tile gauge fl" style="--d: 3">
+                <svg viewBox="0 0 120 70"><path class="g-trk" d="M10 62 A50 50 0 0 1 110 62" /><path class="g-arc" d="M10 62 A50 50 0 0 1 110 62" pathLength="100" />
+                  <g class="ndl-w"><line class="ndl" x1="60" y1="62" x2="60" y2="22" /></g><circle class="pivot" cx="60" cy="62" r="5" /></svg>
+                <span class="g-t"><small>Risk score</small><b class="big num" data-v="72">{{ count(i, 72) }}</b><em class="chip tone-warn">Elevated</em></span>
+                <div class="rbars">
+                  @for (r of riskBars; track r.k) { <span class="rb tone-{{ r.tone }}" [style.--d]="$index"><small>{{ r.k }}</small><i><b [style.--v]="r.v / 100"></b></i></span> }
+                </div>
+              </div>
+              <span class="sample">Sample data</span>
+            </div>
+          }
+
+          <!-- 5. Platform: four report cards connected to a central hub, figures counting up -->
+          @case ('platform') {
+            <div class="scene s-hub">
+              <svg class="net" viewBox="0 0 640 400">
+                @for (l of hubLinks; track $index) { <path class="wire hw" [attr.d]="l" /> }
+              </svg>
+              <svg class="net" viewBox="0 0 640 400">
+                @for (l of hubLinks; track $index) { <path class="flow" [attr.d]="l" /><path class="pulse" [attr.d]="l" pathLength="100" [style.--d]="$index" /> }
+              </svg>
+              <div class="ctr hub">
+                <i class="halo"></i><i class="ripple"></i><i class="ripple"></i>
+                <i class="orbit oa"><b></b><b></b></i><i class="orbit ob"><b></b></i>
+                <span class="hub-logo"><mat-icon>insights</mat-icon></span>
+              </div>
+              @for (r of reports; track r.name) {
+                <div class="tile rc rc{{ $index }} tone-{{ r.tone }}" [style.--d]="$index">
+                  <span class="ri"><mat-icon>{{ r.icon }}</mat-icon></span>
+                  <span class="rt"><b>{{ r.name }}</b><small>{{ r.metric }}</small></span>
+                  <b class="rv num" [attr.data-v]="r.label">{{ count(i, r.value, r.decimals) }}{{ r.suffix }}</b>
+                  <svg class="spark" viewBox="0 0 124 32"><path [attr.d]="r.spark" pathLength="100" /></svg>
+                </div>
+              }
+              <span class="sample">Sample data</span>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<div class="controls">
+  <div class="dots" role="tablist" aria-label="Choose a highlight" (keydown)="onDotKey($event)">
+    @for (s of slides; track s.id; let i = $index) {
+      <button #dot type="button" role="tab" class="dot" [class.active]="i === index()" [attr.aria-selected]="i === index()"
+        [attr.aria-controls]="'login-slide-' + i" [tabIndex]="i === index() ? 0 : -1" [attr.aria-label]="'Slide ' + (i + 1) + ' of ' + slides.length + ': ' + s.eyebrow"
+        (click)="goTo(i)"><span class="fill" [style.animation-duration.ms]="interval"></span></button>
+    }
+  </div>
+  <span class="counter" aria-hidden="true"><b>{{ index() + 1 }}</b> / {{ slides.length }}</span>
+  <div class="nav">
+    <button type="button" class="ctl prev" (click)="prev()" aria-label="Previous slide" aria-controls="login-carousel-stage"><mat-icon>chevron_left</mat-icon></button>
+    <button type="button" class="ctl play" (click)="togglePlay()" [attr.aria-label]="userPaused() ? 'Play slides' : 'Pause slides'" [attr.aria-pressed]="userPaused()">
+      <mat-icon>{{ userPaused() ? 'play_arrow' : 'pause' }}</mat-icon>
+    </button>
+    <button type="button" class="ctl next" (click)="next()" aria-label="Next slide" aria-controls="login-carousel-stage"><mat-icon>chevron_right</mat-icon></button>
+  </div>
+</div>
